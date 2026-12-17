@@ -485,12 +485,13 @@
 
         <label class="label" style="margin-top:12px;">情感语气 <span id="qualityBadge" class="quality-badge">原生音色</span></label>
         <div class="seg" id="emotionVoice">
-          <button class="on" data-rate="1" data-pitch="1">平静</button>
-          <button data-rate="1.08" data-pitch="1.15">愉快</button>
-          <button data-rate="0.88" data-pitch="0.85">温柔</button>
-          <button data-rate="1.15" data-pitch="1.1">激昂</button>
-          <button data-rate="0.9" data-pitch="0.9">沉稳</button>
+          <button class="on" data-emotion="calm">平静</button>
+          <button data-emotion="joy">愉快</button>
+          <button data-emotion="gentle">温柔</button>
+          <button data-emotion="excited">激昂</button>
+          <button data-emotion="steady">沉稳</button>
         </div>
+        <p class="hint" id="emotionHint" style="text-align:left;margin-top:8px;font-size:12px;">语气通过语速、音调与音色切换实现。部分音色不支持音调调节，此时以语速和音色差异为主。</p>
 
         <label class="label" style="margin-top:14px;">实际应用场景</label>
         <div class="seg" id="ttsScene">
@@ -1593,8 +1594,7 @@
     u.volume=parseFloat(volume.value);
     return u;
   }
-  // 场景对语气参数的微调
-  var sceneTune={plain:{r:0,p:0},news:{r:0.1,p:0.02},story:{r:-0.12,p:-0.05},teach:{r:-0.06,p:0.03},notice:{r:0.05,p:0}};
+  // 场景仅用于载入示例文本，不再叠加语速/音调（避免抵消情感语气设置）
   var currentScene='plain';
   function speakLong(text){
     // 按停顿强度把文本切成短句，逐句朗读以获得自然的停顿感
@@ -1609,9 +1609,6 @@
     (function next(){
       if(i>=parts.length){ setPlaying(false); speakHint.textContent='朗读完成'; return; }
       var u=buildUtterance(parts[i]);
-      var tune=sceneTune[currentScene]||sceneTune.plain;
-      u.rate=Math.max(0.1,u.rate+tune.r);
-      u.pitch=Math.max(0,u.pitch+tune.p);
       u.onend=function(){
         i++;
         if(i<parts.length && boundary>0.08) setTimeout(next, Math.round(boundary*260));
@@ -1649,15 +1646,40 @@
   });
   voiceSelect.addEventListener('change',updateQualityBadge);
 
-  // 情感语气分段
+  // 情感语气：差异明显的参数组合 + 尽量切换音色（多数音色会忽略 pitch，语速差异是主要感知来源）
+  var EMOTION_PARAMS={
+    calm:{rate:1.0,pitch:1.0,boundary:0.35,scene:'plain'},
+    joy:{rate:1.35,pitch:1.4,boundary:0.25,scene:'news'},
+    gentle:{rate:0.78,pitch:0.7,boundary:0.6,scene:'story'},
+    excited:{rate:1.5,pitch:1.5,boundary:0.2,scene:'news'},
+    steady:{rate:0.8,pitch:0.65,boundary:0.5,scene:'teach'}
+  };
+  var currentEmotion='calm';
   $('emotionVoice').addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return;
     Array.prototype.forEach.call(this.querySelectorAll('button'),function(x){x.classList.remove('on');});
     b.classList.add('on');
-    rate.value=b.dataset.rate; pitch.value=b.dataset.pitch;
-    rateVal.textContent=parseFloat(b.dataset.rate).toFixed(1)+'×';
-    pitchVal.textContent=parseFloat(b.dataset.pitch).toFixed(1);
-    speakHint.textContent='语气设为「'+b.textContent+'」，可再微调语速音调';
+    var key=b.dataset.emotion, p=EMOTION_PARAMS[key]||EMOTION_PARAMS.calm;
+    currentEmotion=key;
+    rate.value=p.rate; pitch.value=p.pitch;
+    $('boundary').value=p.boundary;
+    rateVal.textContent=p.rate.toFixed(1)+'×';
+    pitchVal.textContent=p.pitch.toFixed(1);
+    $('boundaryVal').textContent=p.boundary<=0.08?'紧凑':p.boundary<=0.35?'自然':p.boundary<=0.7?'舒缓':'很慢';
+    currentScene=p.scene;
+    // 同步场景按钮高亮
+    Array.prototype.forEach.call($('ttsScene').querySelectorAll('button'),function(x){
+      x.classList.toggle('on', x.dataset.scene===p.scene);
+    });
+    // 尽量切换到一个不同的音色，强化差异（若系统有多个语音）
+    if(voices.length>1){
+      var target=null;
+      if(key==='gentle'||key==='steady') target=voices.find(function(v){return /^zh/i.test(v.lang)&&!isNaturalVoice(v);});
+      if(!target && (key==='joy'||key==='excited')) target=voices.find(isNaturalVoice);
+      if(target){ voiceSelect.value=target.name; updateQualityBadge(); }
+    }
+    var note=(voices.length>1?'（已尝试切换音色）':'（当前仅一种音色，主要靠语速区分）');
+    speakHint.textContent='语气设为「'+b.textContent+'」：语速 '+p.rate+'×、音调 '+p.pitch+note;
   });
   // 实际应用场景
   $('ttsScene').addEventListener('click',function(e){
