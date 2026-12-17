@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>清扫行动局 · 扫地机器人机器行动实验室</title>
+<meta name="description" content="从真实场景到路径算法，从技术原理到互动游戏，用一个网站读懂扫地机器人如何思考与行动。">
+<style>
+:root{
+  --bg:#080d18;--bg2:#0d1526;--panel:#111c30;--panel2:#16233c;
+  --line:rgba(120,160,220,.16);--line2:rgba(120,160,220,.3);
+  --txt:#e8f0fb;--mut:#9db0cc;--dim:#6e83a4;
+  --cy:#22d3ee;--cy2:#0ea5e9;--am:#fbbf24;--gr:#34d399;--rd:#fb7185;--pu:#a78bfa;
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:"SF Mono",Consolas,"Roboto Mono",monospace}
+
+/* ambient bg */
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(700px 500px at 12% 8%,rgba(34,211,238,.10),transparent 60%),
+  radial-gradient(600px 500px at 88% 22%,rgba(167,139,250,.09),transparent 60%),
+  radial-gradient(700px 600px at 50% 100%,rgba(14,165,233,.07),transparent 60%);}
+.grid-bg{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(120,160,220,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,220,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(8,13,24,.78);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.5px;font-size:16px}
+.brand .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--cy),var(--cy2));display:grid;place-items:center;box-shadow:0 0 22px rgba(34,211,238,.45)}
+.brand .logo svg{width:20px;height:20px}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{padding:8px 14px;border-radius:9px;color:var(--mut);font-size:14px;transition:.2s}
+.nav-links a:hover{color:var(--txt);background:var(--panel)}
+.nav-links a.cta{background:linear-gradient(135deg,var(--cy),var(--cy2));color:#04121b;font-weight:700}
+.nav-links a.cta:hover{filter:brightness(1.1)}
+.menu-btn{display:none;background:none;border:1px solid var(--line2);color:var(--txt);border-radius:9px;padding:8px 12px;font-size:14px}
+
+/* hero */
+.hero{padding:74px 0 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:2px;color:var(--cy);border:1px solid var(--line2);padding:7px 14px;border-radius:30px;background:rgba(34,211,238,.06)}
+.tag i{width:7px;height:7px;background:var(--cy);border-radius:50%;box-shadow:0 0 10px var(--cy);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.16;margin:22px 0 18px;font-weight:800;letter-spacing:-1px}
+.hero h1 .g{background:linear-gradient(120deg,var(--cy),var(--pu));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:17px;color:var(--mut);max-width:540px}
+.hero-btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{padding:13px 24px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid transparent;transition:.2s;display:inline-flex;align-items:center;gap:9px}
+.btn-p{background:linear-gradient(135deg,var(--cy),var(--cy2));color:#04121b;box-shadow:0 10px 26px rgba(34,211,238,.28)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(34,211,238,.4)}
+.btn-g{background:var(--panel);color:var(--txt);border-color:var(--line2)}
+.btn-g:hover{background:var(--panel2);border-color:var(--cy)}
+
+/* hero stage */
+.stage{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stage-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12px;color:var(--mut)}
+.stage-hd .dots{display:flex;gap:6px}.stage-hd .dots i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.stage-hd .dots i:first-child{background:var(--rd)}.stage-hd .dots i:nth-child(2){background:var(--am)}.stage-hd .dots i:nth-child(3){background:var(--gr)}
+#heroGrid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(8,1fr);gap:3px;aspect-ratio:12/8;background:rgba(8,13,24,.6);border-radius:12px;padding:8px;border:1px solid var(--line)}
+#heroGrid .hc{border-radius:3px;background:rgba(120,160,220,.07);transition:background .25s}
+#heroGrid .hc.done{background:rgba(34,211,238,.28)}
+#heroGrid .hc.robot{background:var(--cy);box-shadow:0 0 12px var(--cy),0 0 0 2px #fff inset;border-radius:50%}
+.stage-ft{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--dim)}
+.stage-ft b{color:var(--cy);font-size:15px}
+
+/* sections */
+section{padding:78px 0;border-top:1px solid var(--line)}
+.sec-hd{max-width:760px;margin-bottom:42px}
+.sec-no{font-size:13px;color:var(--cy);letter-spacing:3px;font-weight:700}
+.sec-hd h2{font-size:clamp(27px,3.6vw,40px);margin:10px 0 14px;letter-spacing:-.5px}
+.sec-hd p{color:var(--mut);font-size:16px}
+
+/* scenario tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{padding:10px 18px;border-radius:11px;background:var(--panel);border:1px solid var(--line);color:var(--mut);cursor:pointer;font-size:14px;transition:.2s}
+.tab:hover{border-color:var(--line2);color:var(--txt)}
+.tab.on{background:linear-gradient(135deg,rgba(34,211,238,.2),rgba(14,165,233,.12));border-color:var(--cy);color:var(--cy);font-weight:700}
+.sc-panel{display:grid;grid-template-columns:300px 1fr;gap:26px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.floor{border-radius:14px;background:var(--bg2);border:1px solid var(--line);padding:14px;min-height:240px}
+.floor-grid{display:grid;gap:4px;height:210px}
+.fc{border-radius:3px;background:rgba(120,160,220,.08)}
+.fc.wall{background:rgba(148,163,184,.28)}
+.fc.path{background:rgba(34,211,238,.32)}
+.fc.obj{background:rgba(251,191,36,.55);border-radius:50%}
+.sc-info h3{font-size:22px;margin-bottom:6px}
+.sc-info .sc-sub{color:var(--cy);font-size:13px;margin-bottom:16px}
+.sc-info p{color:var(--mut);margin-bottom:16px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.metric{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.metric .v{font-size:22px;font-weight:800;color:var(--cy)}
+.metric .l{font-size:12px;color:var(--dim);margin-top:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;padding:6px 12px;border-radius:30px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);color:var(--gr)}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;transition:.25s}
+.card:hover{border-color:var(--line2);transform:translateY(-3px);box-shadow:var(--shadow)}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px;background:rgba(34,211,238,.1);border:1px solid var(--line2)}
+.card .ic svg{width:22px;height:22px;stroke:var(--cy)}
+.card h4{font-size:17px;margin-bottom:8px}
+.card p{color:var(--mut);font-size:14px}
+
+/* timeline */
+.tl{position:relative;padding-left:34px;margin-top:10px}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--cy),var(--pu));opacity:.5}
+.tl-item{position:relative;padding:0 0 30px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-28px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cy);box-shadow:0 0 0 4px rgba(34,211,238,.12)}
+.tl-item .yr{font-size:12px;color:var(--cy);font-weight:700;letter-spacing:1px}
+.tl-item h4{font-size:18px;margin:4px 0 8px}
+.tl-item p{color:var(--mut);max-width:660px}
+.tl-item .eff{display:inline-block;margin-top:10px;font-size:12px;color:var(--gr);border:1px solid rgba(52,211,153,.3);background:rgba(52,211,153,.08);padding:5px 12px;border-radius:30px}
+
+/* simulator */
+.sim-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:4px}
+.seg button{padding:9px 16px;border:none;background:none;color:var(--mut);border-radius:8px;cursor:pointer;font-size:13px;transition:.2s}
+.seg button.on{background:var(--cy);color:#04121b;font-weight:700}
+.sim-lay{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+.sim-board{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
+#simGrid{display:grid;gap:2px;aspect-ratio:3/2;background:rgba(8,13,24,.5);border-radius:10px;padding:8px;border:1px solid var(--line);cursor:crosshair;user-select:none}
+.cell{border-radius:2px;background:rgba(120,160,220,.08);transition:background .12s}
+.cell.ob{background:rgba(148,163,184,.35)}
+.cell.done{background:rgba(34,211,238,.25)}
+.cell.rbt{background:var(--cy);border-radius:50%;box-shadow:0 0 10px var(--cy)}
+.sim-side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.stat-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.stat-row .k{color:var(--mut);font-size:14px}
+.stat-row .v{font-size:22px;font-weight:800}
+.bar-wrap{background:var(--bg2);border-radius:8px;height:10px;overflow:hidden;border:1px solid var(--line)}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cy2),var(--cy));transition:width .2s}
+.sim-note{font-size:12px;color:var(--dim);line-height:1.6}
+.btn-sm{padding:11px 14px;font-size:13px;border-radius:10px;cursor:pointer;border:1px solid var(--line2);background:var(--panel2);color:var(--txt);transition:.2s}
+.btn-sm:hover{border-color:var(--cy);color:var(--cy)}
+.btn-sm.primary{background:linear-gradient(135deg,var(--cy),var(--cy2));color:#04121b;border:none;font-weight:700}
+.btn-sm:disabled{opacity:.45;cursor:not-allowed}
+.compare{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.compare h4{margin-bottom:14px;font-size:16px}
+.cmp-bars{display:flex;flex-direction:column;gap:14px}
+.cmp{display:grid;grid-template-columns:100px 1fr 60px;gap:12px;align-items:center;font-size:13px}
+.cmp .cbar{background:var(--bg2);border-radius:8px;height:16px;overflow:hidden;border:1px solid var(--line)}
+.cmp .cbar span{display:block;height:100%;width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.cmp .cv{text-align:right;font-weight:700;font-family:"SF Mono",Consolas,monospace}
+
+/* path gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.gal-c{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.gal-c svg{width:100%;height:120px;background:var(--bg2);border-radius:10px;border:1px solid var(--line)}
+.gal-c h5{margin-top:12px;font-size:15px}
+.gal-c p{font-size:12px;color:var(--dim);margin-top:4px}
+@keyframes dash{to{stroke-dashoffset:-200}}
+
+/* diary */
+.diary{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.d-card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px;transition:.25s;position:relative;overflow:hidden}
+.d-card:hover{transform:translateY(-4px);border-color:var(--am)}
+.d-card .date{font-size:12px;color:var(--am);font-family:"SF Mono",Consolas,monospace}
+.d-card h5{font-size:17px;margin:8px 0 10px}
+.d-card p{font-size:14px;color:var(--mut)}
+.d-card .quote{position:absolute;right:14px;top:6px;font-size:60px;color:rgba(251,191,36,.08);font-family:serif}
+
+/* quiz */
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;max-width:800px;margin-top:22px}
+.q-prog{font-size:12px;color:var(--mut);margin-bottom:12px}
+.q-bar{height:6px;background:var(--bg2);border-radius:6px;overflow:hidden;margin-bottom:20px}
+.q-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--pu));transition:width .3s}
+.q-q{font-size:18px;font-weight:700;margin-bottom:18px}
+.q-opts{display:flex;flex-direction:column;gap:10px}
+.q-opt{padding:13px 16px;border-radius:11px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;transition:.2s;font-size:14px}
+.q-opt:hover{border-color:var(--cy)}
+.q-opt.right{background:rgba(52,211,153,.14);border-color:var(--gr);color:var(--gr)}
+.q-opt.wrong{background:rgba(251,113,133,.14);border-color:var(--rd);color:var(--rd)}
+.q-result{margin-top:16px;font-size:14px;color:var(--mut);display:none}
+.q-result.show{display:block}
+
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--dim);font-size:13px}
+.foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.foot-in a{color:var(--cy)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.reveal.vis{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:34px;padding-top:48px}
+  .nav-links{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:var(--bg2);padding:14px;border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .sc-panel{grid-template-columns:1fr}
+  .sim-lay{grid-template-columns:1fr}
+  .cards,.gal,.diary{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .metrics{grid-template-columns:1fr 1fr}
+  .wrap{padding:0 16px}
+}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="nav-in">
+    <a href="#top" class="brand">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#04121b" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="#04121b"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg></span>
+      清扫行动局
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#scene">应用场景</a>
+      <a href="#principle">行动原理</a>
+      <a href="#lab">互动实验室</a>
+      <a href="#creative">创意玩法</a>
+      <a href="#lab" class="cta">开始实验 →</a>
+    </div>
+    <button class="menu-btn" id="menuBtn">菜单</button>
+  </div>
+</nav>
+
+<header id="top" class="wrap">
+  <div class="hero">
+    <div>
+      <span class="tag"><i></i> MACHINE ACTION LAB · 机器行动实验室</span>
+      <h1>看懂它的<span class="g">每一步</span><br>玩转它的每一次转弯</h1>
+      <p class="lead">扫地机器人如何在混乱的房间里找到秩序？从真实生活场景到路径规划算法，从技术原理到可以亲手玩的模拟实验——这里把"机器行动"讲清楚，也玩明白。</p>
+      <div class="hero-btns">
+        <a href="#lab" class="btn btn-p">进入路径实验室 <span>→</span></a>
+        <a href="#scene" class="btn btn-g">浏览应用场景</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="stage-hd"><span>弓字形清扫 · 实时演示</span><span class="dots"><i></i><i></i><i></i></span></div>
+      <div id="heroGrid"></div>
+      <div class="stage-ft"><span>覆盖率 <b id="hCov">0%</b></span><span>已行进 <b id="hStep">0</b> 格</span><span>模式 规划式</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="scene">
+  <div class="wrap">
+    <div class="sec-hd reveal">
+      <div class="sec-no">01 / APPLICATION SCENARIOS</div>
+      <h2>真实场景，决定它怎么走</h2>
+      <p>没有一种路线适合所有家庭。户型、地面、障碍物共同决定了清扫策略。选择一个场景，看看它会如何行动。</p>
+    </div>
+    <div class="tabs reveal" id="sceneTabs"></div>
+    <div class="sc-panel reveal">
+      <div class="floor"><div class="floor-grid" id="floorGrid"></div></div>
+      <div class="sc-info">
+        <h3 id="scTitle"></h3>
+        <div class="sc-sub" id="scSub"></div>
+        <p id="scDesc"></p>
+        <div class="metrics" id="scMetrics"></div>
+        <div class="chips" id="scChips"></div>
+      </div>
+    </div>
+    <div class="cards reveal">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><h4>户型与空间适配</h4><p>小户型追求高效覆盖，大平层依赖分区调度，复式则考验跨楼层记忆与多层地图管理。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 18h18M5 18l3-6 4 3 3-6 4 9"/><circle cx="7" cy="6" r="2"/></svg></div><h4>地面材质应对</h4><p>瓷砖、木地板、短绒地毯通过性各异；越障高度与防跌落是地面适应性的关键边界。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M16 12h.01M9 16c2 1.5 4 1.5 6 0"/></svg></div><h4>障碍物与宠物家庭</h4><p>线缆、桌椅腿、宠物毛发缠绕是高频痛点，防缠绕与低矮空间通行能力决定体验下限。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h4>清洁模式策略</h4><p>沿边、弓字形、重点区域与定时预约各有取舍，日常维护与深度保洁需要不同组合。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="principle">
+  <div class="wrap">
+    <div class="sec-hd reveal">
+      <div class="sec-no">02 / HOW IT MOVES</div>
+      <h2>从"乱撞"到"懂路"的进化</h2>
+      <p>机器行动的核心是效率与覆盖。四代路径规划的演进，本质上是一部"少走冤枉路"的历史。</p>
+    </div>
+    <div class="tl reveal">
+      <div class="tl-item"><div class="yr">第一代 · 随机碰撞</div><h4>碰运气式清扫</h4><p>没有地图，靠随机方向与碰撞反弹行进。覆盖率靠时间堆，重复路线多，边角容易遗漏。</p><span class="eff">覆盖效率：低 · 重复率高</span></div>
+      <div class="tl-item"><div class="yr">第二代 · 弓字形</div><h4>有秩序的规划</h4><p>按平行线条逐行推进，像割草一样覆盖地面。路线规整、重复少，但对障碍缺乏理解。</p><span class="eff">覆盖效率：中高 · 路线规整</span></div>
+      <div class="tl-item"><div class="yr">第三代 · 规划式</div><h4>建图 + 最优路径</h4><p>借 SLAM 建立房间地图，记住已清扫区域，动态规划最短路径，分区逐屋完成。</p><span class="eff">覆盖效率：高 · 智能避障</span></div>
+      <div class="tl-item"><div class="yr">第四代 · AI 视觉导航</div><h4>看得懂世界</h4><p>用摄像头与视觉识别区分物体类型，主动绕行线缆与拖鞋，甚至能识别脏污重点清扫。</p><span class="eff">覆盖效率：很高 · 语义理解</span></div>
+    </div>
+    <div class="cards reveal">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3a9 9 0 109 9"/><circle cx="12" cy="12" r="3"/></svg></div><h4>建图与定位（SLAM）</h4><p>激光雷达或视觉传感器边走边建图，同时确定"我在哪"，这是规划式清扫的前提。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l8 4v6c0 5-8 8-8 8s-8-3-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h4>传感器与避障</h4><p>超声、红外、ToF 与结构光各有盲区。能否"看见"透明玻璃与黑色物体，是能力分水岭。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="lab">
+  <div class="wrap">
+    <div class="sec-hd reveal">
+      <div class="sec-no">03 / INTERACTIVE LAB</div>
+      <h2>亲手设计它的路线</h2>
+      <p>这是本站的核心实验：在地板上放置障碍，让两种算法各跑一遍，亲眼看看"规划式"究竟比"随机碰撞"强在哪里。</p>
+    </div>
+    <div class="sim-top reveal">
+      <div class="seg" id="algoSeg">
+        <button data-algo="smart" class="on">规划式（弓字避障）</button>
+        <button data-algo="random">随机碰撞</button>
+      </div>
+      <button class="btn-sm primary" id="runBtn">▶ 开始清扫</button>
+      <button class="btn-sm" id="resetBtn">↺ 重置地板</button>
+      <button class="btn-sm" id="randomObs">随机障碍</button>
+    </div>
+    <div class="sim-lay reveal">
+      <div class="sim-board">
+        <div id="simGrid"></div>
+        <div class="sim-note" style="margin-top:10px">提示：点击格子放置 / 清除障碍（灰色方块）。算法会自动避开它们。</div>
+      </div>
+      <div class="sim-side">
+        <div><div class="stat-row"><span class="k">清扫覆盖率</span><span class="v" id="sCov">0%</span></div><div class="bar-wrap"><div class="bar" id="sBar"></div></div></div>
+        <div class="stat-row"><span class="k">行进步数</span><span class="v mono" id="sStep">0</span></div>
+        <div class="stat-row"><span class="k">重复经过</span><span class="v mono" id="sRep">0</span></div>
+        <div class="stat-row"><span class="k">当前状态</span><span class="v" id="sState" style="font-size:15px;color:var(--mut)">待命</span></div>
+        <div class="sim-note" id="simInsight">选择算法后点击"开始清扫"，观察它如何用不同的步数完成同一块地。</div>
+      </div>
+    </div>
+    <div class="compare reveal" id="compareBox">
+      <h4>效率对比 · 同样覆盖率下谁更省步？（步数越少越好）</h4>
+      <div class="cmp-bars">
+        <div class="cmp"><span>规划式</span><div class="cbar"><span id="barSmart" style="background:linear-gradient(90deg,var(--cy2),var(--cy))"></span></div><span class="cv" id="valSmart">—</span></div>
+        <div class="cmp"><span>随机碰撞</span><div class="cbar"><span id="barRandom" style="background:linear-gradient(90deg,var(--rd),var(--am))"></span></div><span class="cv" id="valRandom">—</span></div>
+      </div>
+      <div class="sim-note" style="margin-top:14px">点击"效率对比"按钮可让两种算法依次跑完并生成结果。</div>
+      <button class="btn-sm" id="cmpBtn" style="margin-top:12px">⚡ 运行效率对比</button>
+    </div>
+  </div>
+</section>
+
+<section id="creative">
+  <div class="wrap">
+    <div class="sec-hd reveal">
+      <div class="sec-no">04 / CREATIVE CORNER</div>
+      <h2>给它一点想象力</h2>
+      <p>技术之外，扫地机器人也能成为内容的主角。这里有拟人化日常、路径美学和一场轻知识测验。</p>
+    </div>
+    <div class="gal reveal">
+      <div class="gal-c"><svg viewBox="0 0 200 120"><path d="M10 15 H190 M10 35 H190 M10 55 H190 M10 75 H190 M10 95 H190 M10 110 H190" stroke="var(--cy)" stroke-width="3" fill="none" stroke-dasharray="200" stroke-dashoffset="200" style="animation:dash 4s linear infinite"/></svg><h5>弓字形</h5><p>逐行推进 · 覆盖规整</p></div>
+      <div class="gal-c"><svg viewBox="0 0 200 120"><path d="M10 10 H190 V110 H10 V28 H172 V92 H28 V46 H154 V74 H46" stroke="var(--pu)" stroke-width="3" fill="none" stroke-dasharray="200" stroke-dashoffset="200" style="animation:dash 5s linear infinite"/></svg><h5>回字形</h5><p>由外向内 · 边界优先</p></div>
+      <div class="gal-c"><svg viewBox="0 0 200 120"><path d="M100 60 m0 0 a10 10 0 1 1 20 0 a15 15 0 1 1 -30 0 a22 22 0 1 1 44 0 a30 30 0 1 1 -60 0 a38 38 0 1 1 76 0" stroke="var(--am)" stroke-width="3" fill="none" stroke-dasharray="200" stroke-dashoffset="200" style="animation:dash 5s linear infinite"/></svg><h5>螺旋形</h5><p>由内向外 · 连续无折返</p></div>
+    </div>
+    <div class="diary reveal">
+      <div class="d-card"><span class="quote">”</span><div class="date">DAY 042 · 晴</div><h5>今天又被卡住了</h5><p>"我以为那条数据线是条通路，直到我骑上去的那一刻。人类说这叫'学习'，我更愿意称之为'又一次信任的崩塌'。"</p></div>
+      <div class="d-card"><span class="quote">”</span><div class="date">DAY 087 · 阴</div><h5>床底下的秘密</h5><p>"那里藏着三枚硬币、一只袜子，和去年夏天的灰尘。我安静地把它们带出来，像献上一份无人要求的礼物。"</p></div>
+      <div class="d-card"><span class="quote">”</span><div class="date">DAY 156 · 多云</div><h5>我的地图长大了</h5><p>"今天人类搬了沙发。我的世界里，那块区域从'墙'变成了'可通行'。我花了一整晚更新它——这是我的世界观在扩容。"</p></div>
+    </div>
+    <div class="quiz reveal" id="quiz">
+      <div class="q-prog" id="qProg">问题 1 / 4</div>
+      <div class="q-bar"><span id="qBarFill"></span></div>
+      <div class="q-q" id="qQ"></div>
+      <div class="q-opts" id="qOpts"></div>
+      <div class="q-result" id="qResult"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2026 清扫行动局 · 一个关于机器行动的互动实验室</div>
+    <div>Made for curiosity · <a href="#top">回到顶部 ↑</a></div>
+  </div>
+</footer>
+
+<script>
+/* ---------- reveal on scroll ---------- */
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ---------- mobile menu ---------- */
+document.getElementById('menuBtn').onclick=()=>document.getElementById('navLinks').classList.toggle('open');
+
+/* ---------- hero animation ---------- */
+const heroGrid=document.getElementById('heroGrid');
+const HC=12,HR=8;const hcells=[];
+for(let r=0;r<HR;r++)for(let c=0;c<HC;c++){const d=document.createElement('div');d.className='hc';heroGrid.appendChild(d);hcells.push(d)}
+let hpath=[];for(let r=0;r<HR;r++){if(r%2===0)for(let c=0;c<HC;c++)hpath.push([r,c]);else for(let c=HC-1;c>=0;c--)hpath.push([r,c])}
+let hi=0;
+function heroStep(){
+  if(hi>0)hcells[hpath[hi-1][0]*HC+hpath[hi-1][1]].classList.remove('robot');
+  if(hi>=hpath.length){setTimeout(()=>{hcells.forEach(x=>x.classList.remove('done'));hi=0},1400);return}
+  const [r,c]=hpath[hi];const cell=hcells[r*HC+c];cell.classList.add('done','robot');
+  document.getElementById('hCov').textContent=Math.round((hi+1)/hpath.length*100)+'%';
+  document.getElementById('hStep').textContent=hi+1;hi++;
+  setTimeout(heroStep,55);
+}
+heroStep();
+
+/* ---------- scenarios ---------- */
+const scenes=[
+  {tab:'小户型',title:'紧凑公寓 · 高效覆盖',sub:'30–60 m² · 单间为主',desc:'空间小、障碍集中，优先选择机身小巧、弓字形规划机型，短时间内完成全覆盖，沿边清扫补足墙角。',
+   cols:10,rows:8,metrics:[['推荐模式','弓字形'],['单次覆盖','≈ 95%'],['耗时','18–25 min']],chips:['小巧机身','沿边清扫','低矮通行'],objs:[[2,3],[3,3],[6,6],[6,7]],walls:[[0,9]]},
+  {tab:'大平层',title:'开放大平层 · 分区调度',sub:'120 m²+ · 多功能区',desc:'面积大、房间多，依赖精准建图与分区清扫。按客厅、卧室、厨房逐区推进，避免跨区重复，兼顾地毯增压。',
+   cols:12,rows:8,metrics:[['推荐模式','分区规划'],['单次覆盖','≈ 98%'],['耗时','50–70 min']],chips:['多房间地图','分区清扫','地毯识别'],objs:[[1,5],[4,8],[5,9],[2,2],[6,3]],walls:[[3,6],[3,7]]},
+  {tab:'复式',title:'复式住宅 · 多层记忆',sub:'两层 · 需跨楼层',desc:'楼梯是天然边界。需要多层地图记忆与虚拟墙，逐层清扫；每层独立规划，人工搬运至另一层后自动续接。',
+   cols:10,rows:8,metrics:[['推荐模式','多层地图'],['单次覆盖','≈ 92%'],['耗时','每层 30 min']],chips:['多层建图','虚拟墙','断点续扫'],objs:[[2,4],[3,4],[6,2],[6,3],[4,7]],walls:[[4,4],[4,5],[4,6]]},
+  {tab:'宠物家庭',title:'有宠家庭 · 防缠绕优先',sub:'毛发多 · 地面复杂',desc:'宠物毛发与随处的玩具是主要挑战。需强吸力、防缠绕滚刷与高频次定时清扫，配合禁区设置避开食盆与猫砂。',
+   cols:11,rows:8,metrics:[['推荐模式','定时高频'],['单次覆盖','≈ 90%'],['耗时','25–35 min']],chips:['防缠绕','强吸力','禁区设置'],objs:[[1,6],[2,6],[5,3],[5,4],[3,9],[6,8]],walls:[[2,2]]}
+];
+const tabsBox=document.getElementById('sceneTabs');
+scenes.forEach((s,i)=>{const b=document.createElement('button');b.className='tab'+(i===0?' on':'');b.textContent=s.tab;b.onclick=()=>renderScene(i);tabsBox.appendChild(b)});
+function renderScene(i){
+  const s=scenes[i];
+  document.querySelectorAll('#sceneTabs .tab').forEach((t,j)=>t.classList.toggle('on',j===i));
+  document.getElementById('scTitle').textContent=s.title;
+  document.getElementById('scSub').textContent=s.sub;
+  document.getElementById('scDesc').textContent=s.desc;
+  document.getElementById('scMetrics').innerHTML=s.metrics.map(m=>`<div class="metric"><div class="v">${m[1]}</div><div class="l">${m[0]}</div></div>`).join('');
+  document.getElementById('scChips').innerHTML=s.chips.map(c=>`<span class="chip">${c}</span>`).join('');
+  const fg=document.getElementById('floorGrid');fg.innerHTML='';
+  fg.style.gridTemplateColumns=`repeat(${s.cols},1fr)`;
+  const obSet=new Set(s.objs.map(o=>o.join(','))),wallSet=new Set(s.walls.map(w=>w.join(',')));
+  for(let r=0;r<s.rows;r++)for(let c=0;c<s.cols;c++){const d=document.createElement('div');d.className='fc';const k=r+','+c;
+    if(wallSet.has(k))d.classList.add('wall');else if(obSet.has(k))d.classList.add('obj');else if(Math.random()>.35)d.classList.add('path');fg.appendChild(d)}
+}
+renderScene(0);
+
+/* ---------- simulator ---------- */
+const COLS=18,ROWS=12;
+const simGrid=document.getElementById('simGrid');
+let grid=[],cells=[],algo='smart',running=false,timer=null;
+function initGrid(){
+  grid=Array.from({length:ROWS},()=>Array(COLS).fill(0));
+  simGrid.innerHTML='';simGrid.style.gridTemplateColumns=`repeat(${COLS},1fr)`;cells=[];
+  for(let r=0;r<ROWS;r++){cells[r]=[];for(let c=0;c<COLS;c++){const d=document.createElement('div');d.className='cell';d.onclick=()=>{if(running)return;grid[r][c]=grid[r][c]?0:1;d.classList.toggle('ob')};simGrid.appendChild(d);cells[r][c]=d}}
+  setRandomObstacles(.10);
+  resetStats();
+}
+function setRandomObstacles(p){for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){grid[r][c]=Math.random()<p?1:0;cells[r][c].classList.toggle('ob',!!grid[r][c])}}
+function freeCount(){let n=0;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!grid[r][c])n++;return n}
+function bfs(s,t){
+  const q=[s],prev=new Map(),key=(r,c)=>r+','+c;prev.set(key(s[0],s[1]),null);
+  const dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+  while(q.length){const [r,c]=q.shift();if(r===t[0]&&c===t[1])break;
+    for(const [dr,dc] of dirs){const nr=r+dr,nc=c+dc;if(nr>=0&&nr<ROWS&&nc>=0&&nc<COLS&&!grid[nr][nc]&&!prev.has(key(nr,nc))){prev.set(key(nr,nc),[r,c]);q.push([nr,nc])}}}
+  const path=[];let cur=key(t[0],t[1]);if(!prev.has(cur))return [s];
+  while(cur){const [r,c]=cur.split(',').map(Number);path.unshift([r,c]);cur=prev.get(cur)}return path;
+}
+function smartPath(){
+  let targets=[];for(let r=0;r<ROWS;r++){if(r%2===0)for(let c=0;c<COLS;c++)if(!grid[r][c])targets.push([r,c]);else for(let c=COLS-1;c>=0;c--)if(!grid[r][c])targets.push([r,c])}
+  const path=[[0,0]];let cur=[0,0];
+  for(const t of targets){if(t[0]===cur[0]&&t[1]===cur[1])continue;const seg=bfs(cur,t);for(let i=1;i<seg.length;i++)path.push(seg[i]);cur=t}
+  return path;
+}
+function randomPath(max){
+  const path=[[0,0]];let cur=[0,0];const dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+  for(let i=0;i<max;i++){const d=dirs.slice().sort(()=>Math.random()-.5);let moved=false;
+    for(const [dr,dc] of d){const nr=cur[0]+dr,nc=cur[1]+dc;if(nr>=0&&nr<ROWS&&nc>=0&&nc<COLS&&!grid[nr][nc]){cur=[nr,nc];path.push(cur);moved=true;break}}
+    if(!moved)break;
+    const uniq=new Set(path.map(p=>p.join(',')));if(uniq.size>=freeCount())break;
+  }
+  return path;
+}
+function resetStats(){
+  document.getElementById('sCov').textContent='0%';document.getElementById('sBar').style.width='0';
+  document.getElementById('sStep').textContent='0';document.getElementById('sRep').textContent='0';
+  document.getElementById('sState').textContent='待命';document.getElementById('sState').style.color='var(--mut)';
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)cells[r][c].classList.remove('done','rbt');
+}
+function runAlgo(mode,onDone,speed){
+  return new Promise(resolve=>{
+    resetStats();document.getElementById('sState').textContent='清扫中…';document.getElementById('sState').style.color='var(--cy)';
+    const total=freeCount();
+    const path=mode==='smart'?smartPath():randomPath(total*6);
+    let i=0,steps=0;const seen=new Set(['0,0']);let rep=0;
+    const sp=speed||(mode==='smart'?18:5);
+    timer=setInterval(()=>{
+      if(i>0){cells[path[i-1][0]][path[i-1][1]].classList.remove('rbt')}
+      if(i>=path.length){clearInterval(timer);running=false;
+        document.getElementById('sState').textContent='完成';document.getElementById('sState').style.color='var(--gr)';
+        const cov=Math.round(seen.size/total*100);
+        if(onDone)onDone({steps,cov,rep});resolve({steps,cov,rep});return}
+      const [r,c]=path[i];const k=r+','+c;
+      cells[r][c].classList.add('done','rbt');
+      if(seen.has(k))rep++;else seen.add(k);
+      steps=i;
+      document.getElementById('sCov').textContent=Math.round(seen.size/total*100)+'%';
+      document.getElementById('sBar').style.width=(seen.size/total*100)+'%';
+      document.getElementById('sStep').textContent=steps;document.getElementById('sRep').textContent=rep;
+      i++;
+    },sp);
+  });
+}
+document.getElementById('algoSeg').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;algo=b.dataset.algo;
+  document.querySelectorAll('#algoSeg button').forEach(x=>x.classList.toggle('on',x===b));
+};
+document.getElementById('runBtn').onclick=async()=>{
+  if(running)return;running=true;
+  const insight=document.getElementById('simInsight');
+  insight.textContent=algo==='smart'?'规划式：按弓字顺序逐行推进，遇障碍自动绕行，重复最少。':'随机碰撞：随机方向 + 碰撞反弹，覆盖率靠时间堆，重复很多。';
+  await runAlgo(algo,null);
+};
+document.getElementById('resetBtn').onclick=()=>{if(running){clearInterval(timer);running=false}initGrid();document.getElementById('simInsight').textContent='地板已重置，点击格子可自定义障碍。'};
+document.getElementById('randomObs').onclick=()=>{if(running)return;resetStats();setRandomObstacles(.1+Math.random()*.12)};
+document.getElementById('cmpBtn').onclick=async()=>{
+  if(running)return;running=true;const btn=document.getElementById('cmpBtn');btn.disabled=true;
+  const insight=document.getElementById('simInsight');insight.textContent='正在运行规划式…';
+  const a=await runAlgo('smart',null,6);
+  insight.textContent='正在运行随机碰撞…';
+  const b=await runAlgo('random',null,2);
+  const mx=Math.max(a.steps,b.steps,1);
+  document.getElementById('barSmart').style.width=(a.steps/mx*100)+'%';
+  document.getElementById('barRandom').style.width=(b.steps/mx*100)+'%';
+  document.getElementById('valSmart').textContent=a.steps+' 步';
+  document.getElementById('valRandom').textContent=b.steps+' 步';
+  insight.textContent=`结果：规划式用 ${a.steps} 步、随机碰撞用 ${b.steps} 步，规划式省下约 ${Math.round((1-a.steps/b.steps)*100)}% 的行程。`;
+  btn.disabled=false;
+};
+
+/* ---------- quiz ---------- */
+const quizData=[
+  {q:'扫地机器人"规划式"相比"随机碰撞"最大的优势是？',o:['机身更便宜','路线有规划、重复少、覆盖更完整','噪音更大','不需要电池'],a:1},
+  {q:'SLAM 技术主要帮助机器人解决什么问题？',o:['边走边建图并定位自己','让机器人体积变小','增加吸力','改变清扫颜色'],a:0},
+  {q:'以下哪种物体最可能让扫地机器人"看不见"而撞上去？',o:['白色墙壁','透明玻璃门','木地板','地毯'],a:1},
+  {q:'宠物家庭选扫地机器人时，最该关注哪项能力？',o:['机身颜色','防缠绕滚刷与毛发清理','屏幕尺寸','蓝牙版本'],a:1}
+];
+let qi=0,qscore=0;
+function renderQ(){
+  const d=quizData[qi];document.getElementById('qProg').textContent=`问题 ${qi+1} / ${quizData.length}`;
+  document.getElementById('qBarFill').style.width=((qi)/quizData.length*100)+'%';
+  document.getElementById('qQ').textContent=d.q;
+  const box=document.getElementById('qOpts');box.innerHTML='';
+  d.o.forEach((o,i)=>{const b=document.createElement('button');b.className='btn-sm';b.style.textAlign='left';b.textContent=String.fromCharCode(65+i)+'. '+o;
+    b.onclick=()=>{if(i===d.a)qscore++;qi++;if(qi<quizData.length)renderQ();else showResult()};box.appendChild(b)});
+}
+function showResult(){
+  document.getElementById('qBarFill').style.width='100%';
+  document.getElementById('qProg').textContent='测验完成';
+  const r=document.getElementById('qResult');r.style.display='block';
+  const msg=qscore===4?'满分！你对机器行动了如指掌 🏆':qscore>=2?'不错！再逛逛前面的板块就全对了。':'再回顾一下原理与场景，再来一次吧。';
+  r.innerHTML=`<b style="font-size:20px;color:var(--cy)">${qscore} / ${quizData.length}</b><br>${msg}<br><button class="btn-sm" style="margin-top:12px" onclick="qi=0;qscore=0;document.getElementById('qResult').style.display='none';renderQ()">重新测验</button>`;
+}
+renderQ();
+
+/* ---------- init simulator ---------- */
+initGrid();
+</script>
+</body>
+</html>
