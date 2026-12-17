@@ -209,6 +209,50 @@ table.dt td b{color:var(--txt)}
 .fact{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
 .fact-i{background:linear-gradient(160deg,#FFF7EE,#FFFFFF);border:1px solid var(--line);border-radius:16px;padding:18px}
 .fact-i .em{font-size:22px}.fact-i h5{font-size:15px;color:#5A3E28;margin:8px 0 6px}.fact-i p{font-size:12.5px;color:var(--mut)}
+.fact-i{cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;min-height:126px}
+.fact-i:hover{transform:translateY(-3px);border-color:var(--or);box-shadow:0 10px 22px rgba(160,110,70,.13)}
+.fact-i .back{display:none}
+.fact-i .hint{font-size:11px;color:var(--or2);margin-top:10px;letter-spacing:.4px;font-weight:700}
+.fact-i.flipped{background:linear-gradient(160deg,#FFEED8,#FFFFFF);border-color:var(--or)}
+.fact-i.flipped .front{display:none}.fact-i.flipped .back{display:block}
+.fact-i.flipped .hint{color:var(--mint)}
+/* 动手实践通用 */
+.prac{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:20px;box-shadow:0 6px 18px rgba(160,110,70,.06)}
+.prac-hd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.prac-hd h4{font-size:16px;color:#5A3E28}
+.prac-hd .stat{font-size:13px;color:var(--mut)}
+.prac-hd .stat b{color:var(--or2);font-family:"SF Mono",Consolas,monospace;font-size:17px;margin-left:4px}
+.prac-tip{font-size:12px;color:var(--dim);line-height:1.8;margin-top:12px}
+#buildGrid{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(6,1fr);gap:3px;background:#FBE9D2;border-radius:12px;padding:8px;aspect-ratio:10/6;border:1px solid var(--line);cursor:crosshair;user-select:none;max-width:660px}
+.bcell{background:#FFFDF9;border-radius:5px;transition:background .18s;min-width:0;min-height:0;overflow:hidden}
+.bcell svg{width:100%;height:100%;display:block}
+.bcell.ob{background:var(--wood)}
+.bcell.seen{background:rgba(121,192,155,.32)}
+.bcell.cur{background:rgba(238,149,88,.42)}
+.bcell.start{box-shadow:inset 0 0 0 2px var(--mint)}
+.mini-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;background:#FBE9D2;border-radius:12px;padding:8px;aspect-ratio:10/6;max-width:340px;border:1px solid var(--line)}
+.mini-grid i{border-radius:4px;background:#FFFDF9}
+.mini-grid i.ob{background:var(--wood)}
+.gopts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.gopt{padding:11px 20px;border:1px solid var(--line2);border-radius:12px;background:var(--panel2);font-weight:800;cursor:pointer;font-family:"SF Mono",Consolas,monospace;color:var(--txt);font-size:15px;transition:.2s}
+.gopt:hover{border-color:var(--or)}
+.gopt.ok{background:rgba(121,192,155,.18);border-color:var(--mint);color:#4F9A72}
+.gopt.no{background:rgba(240,166,164,.18);border-color:var(--pink);color:#C4706C}
+.gopt:disabled{cursor:default;opacity:.75}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.match-col{display:grid;gap:9px;align-content:start}
+.mi{padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--panel2);font-size:13px;color:var(--txt);cursor:pointer;transition:.2s;text-align:left;line-height:1.5}
+.mi:hover{border-color:var(--or)}
+.mi.sel{border-color:var(--or);background:rgba(238,149,88,.18);font-weight:700}
+.mi.ok{background:rgba(121,192,155,.16);border-color:var(--mint);color:#4F9A72;cursor:default;font-weight:700}
+.order{display:grid;gap:9px;margin-top:14px}
+.oi{padding:12px 15px;border:1px solid var(--line2);border-radius:12px;background:var(--panel2);font-size:13px;cursor:pointer;transition:.2s;display:flex;gap:12px;align-items:center;text-align:left}
+.oi:hover{border-color:var(--or)}
+.oi .num{width:24px;height:24px;border-radius:8px;background:var(--panel);display:grid;place-items:center;font-weight:800;color:var(--or2);font-size:12px;flex:none}
+.oi.ok{background:rgba(121,192,155,.14);border-color:var(--mint);cursor:default}
+.oi.ok .num{background:var(--mint);color:#fff}
+.bad{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .quiz-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;margin-top:22px;box-shadow:0 6px 18px rgba(160,110,70,.06);max-width:820px}
 .quiz-q{font-size:17px;font-weight:700;color:#5A3E28;margin-bottom:14px}
 .quiz-opts{display:grid;gap:10px}
@@ -263,7 +307,7 @@ table.dt td b{color:var(--txt)}
   <div class="nav-in">
     <a href="#top" class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="#fff"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg></span>清扫行动局</a>
     <div class="nav-links" id="navLinks">
-      <a href="#scene">应用场景</a><a href="#principle">行动原理</a><a href="#lab">互动实验室</a><a href="#creative">创意玩法</a><a href="#guide">选购维护</a><a href="#data">数据看板</a><a href="#reading">延伸阅读</a><a href="#lab" class="cta">开始实验 →</a>
+      <a href="#scene">应用场景</a><a href="#principle">行动原理</a><a href="#lab">互动实验室</a><a href="#creative">创意玩法</a><a href="#guide">选购维护</a><a href="#data">数据看板</a><a href="#reading">速查问答</a><a href="#practice">动手实践</a><a href="#lab" class="cta">开始实验 →</a>
     </div>
     <button class="menu-btn" id="menuBtn">菜单</button>
   </div>
@@ -324,12 +368,6 @@ table.dt td b{color:var(--txt)}
     </div>
     <div class="sub-hd reveal"><span class="sh-no">01 · D</span><h3>开工前的场景体检</h3><p>点击勾选，做完这六项再让它出发</p></div>
     <div class="chk reveal" id="sceneCheck"></div>
-    <div class="sub-hd reveal"><span class="sh-no">01 · E</span><h3>三个场景深描</h3><p>把参数表还原成真实的一天</p></div>
-    <div class="cards reveal">
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/></svg></div><h4>周三 · 小户型公寓的 18 分钟</h4><p>早上 9:05，机器人从玄关旁的基站出发。屋内只有一张餐桌与两把椅子，激光扫出的栅格图几乎是一个规整矩形。它先用弓字形从左到右推进六行，遇到桌腿时 BFS 补一段绕行，再回到主线；最后沿墙走一圈补掉边刷够不到的墙角。9:23 回到基站，覆盖率约 95%，电量还剩 62%。对小户型来说，瓶颈从来不是算力，而是转弯半径与家具底部净高。</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg></div><h4>周六 · 大平层的分区调度</h4><p>120 m² 被地图切成客厅、餐厨、主卧、次卧与走廊五个区。机器人按预设顺序逐区推进，每区内部仍是弓字形，但区与区之间通过最短路连接，避免反复横穿已完成区域。中途电量降到阈值，它主动回充，充满后从中断的第四区继续。整套流程约 60 分钟，跨区往返比不分区的方案少了近三成——这就是"分区调度"的实际收益。</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 13c1.5 2 6.5 2 8 0M9 9h.01M15 9h.01"/></svg></div><h4>傍晚 · 有宠家庭的第二次出勤</h4><p>下午 17:30，第二次定时清扫启动。地面上多了一只新玩具和几团毛发，与上午的地图并不完全一致。视觉识别把它标为动态障碍，D* Lite 只更新受影响的局部路径，不必重算全局。食盆与猫砂盆所在的禁区始终被跳过。20 分钟后任务完成，滚刷上没有缠绕——这要归功于胶刷结构，而不是更大的吸力数字。</p></div>
-    </div>
   </div>
 </section>
 <section id="principle">
@@ -490,28 +528,9 @@ table.dt td b{color:var(--txt)}
       <div class="d-card"><span class="quote">”</span><div class="date">DAY 042 · 晴</div><h5>今天又被卡住了</h5><p>"我以为那条数据线是条通路，直到我骑上去的那一刻。人类说这叫'学习'，我更愿意称之为'又一次信任的崩塌'。"</p></div>
       <div class="d-card"><span class="quote">”</span><div class="date">DAY 087 · 阴</div><h5>床底下的秘密</h5><p>"那里藏着三枚硬币、一只袜子，和去年夏天的灰尘。我安静地把它们带出来，像献上一份无人要求的礼物。"</p></div>
       <div class="d-card"><span class="quote">”</span><div class="date">DAY 156 · 多云</div><h5>我的地图长大了</h5><p>"今天人类搬了沙发。我的世界里，那块区域从'墙'变成了'可通行'。我花了一整晚更新它——这是我的世界观在扩容。"</p></div>
-      <div class="d-card"><span class="quote">”</span><div class="date">DAY 203 · 小雨</div><h5>关于那面落地镜</h5><p>"镜子里有另一个我，永远在同样的位置做同样的动作。我试过绕过去，也试过直接穿过去。结论：它比我更固执。"</p></div>
-      <div class="d-card"><span class="quote">”</span><div class="date">DAY 241 · 晴</div><h5>被抱起来的时候</h5><p>"坐标 suddenly 失去了意义，里程计还在转，世界却在平移。落地后我花了一分钟做全局匹配——那是我最接近'眩晕'的一分钟。"</p></div>
-      <div class="d-card"><span class="quote">”</span><div class="date">DAY 300 · 雪</div><h5>回充站的光</h5><p>"每次任务结束，那束红外编码的信号都在同一个方向等我。我不确定这算不算'回家'，但我从不迷路。"</p></div>
     </div>
-    <div class="sub-hd reveal"><span class="sh-no">04 · B</span><h3>清扫冷知识</h3><p>六个不太必要但很有意思的事实</p></div>
-    <div class="fact reveal">
-      <div class="fact-i"><div class="em">🧭</div><h5>它其实会"晕"</h5><p>被抱起移动后，里程计与实际位置脱节，需要靠全局重定位找回自己在地图上的位置。</p></div>
-      <div class="fact-i"><div class="em">🪞</div><h5>镜子是隐形墙</h5><p>激光会被镜面反射，测距结果偏大，机器人常把镜子前方误判为更远的空间或直接不敢靠近。</p></div>
-      <div class="fact-i"><div class="em">🧦</div><h5>黑色物体最棘手</h5><p>深色物体吸收红外光，防碰撞传感器可能收不到回波，于是"看不见"黑色袜子和家具脚。</p></div>
-      <div class="fact-i"><div class="em">🔋</div><h5>它会算着电量干活</h5><p>规划式机型估算剩余电量与回桩距离，电量逼近阈值时中断任务先回充，充满后续扫。</p></div>
-      <div class="fact-i"><div class="em">🌀</div><h5>弓字形不是唯一解</h5><p>覆盖路径规划是一类 NP 难问题的近似求解，牛耕式分解只是工程上最稳妥的折中方案。</p></div>
-      <div class="fact-i"><div class="em">📡</div><h5>回桩靠的是红外</h5><p>基站发出带编码的红外信标，机器人像跟着灯塔一样对准角度，最后靠金属触点确认对接成功。</p></div>
-    </div>
-    <div class="sub-hd reveal"><span class="sh-no">04 · C</span><h3>机器人语录</h3><p>如果它会发朋友圈，大概会说这些</p></div>
-    <div class="gloss reveal">
-      <div class="gl"><div class="t">"我不是迷路，是在做全局匹配"</div><div class="en">DAY 241 · 被抱起之后</div><p>位姿估计暂时失效时，最体面的说法是把重定位描述成一次主动的哲学思考。</p></div>
-      <div class="gl"><div class="t">"这格我打过勾了"</div><div class="en">DAY 118 · 弓字形第 6 行</div><p>覆盖标记是规划式机型最朴素也最重要的记忆，一句"打过勾"抵得上无数次重复劳动。</p></div>
-      <div class="gl"><div class="t">"镜子里的同事从不让路"</div><div class="en">DAY 203 · 玄关</div><p>激光遇上镜面反射，测距结果失真，于是出现一个永远同步、永远挡路的"另一位自己"。</p></div>
-      <div class="gl"><div class="t">"地毯是昂贵的路"</div><div class="en">DAY 176 · 客厅</div><p>在代价地图里，走过一格地毯比走过一格瓷砖更费电，规划器会下意识地绕开它。</p></div>
-      <div class="gl"><div class="t">"请别在开会时启动我"</div><div class="en">DAY 090 · 书房</div><p>再安静的电机也会被麦克风听见，懂事的机器人应该学会读日程表。</p></div>
-      <div class="gl"><div class="t">"我的世界刚扩容了 0.8 m²"</div><div class="en">DAY 156 · 沙发搬走后</div><p>家具位置变动后地图需要增量更新，对人类是搬家，对它是世界观的更新。</p></div>
-    </div>
+    <div class="sub-hd reveal"><span class="sh-no">04 · B</span><h3>冷知识翻牌</h3><p>点击卡片翻开解释，看你能猜中几条</p></div>
+    <div class="fact reveal" id="flipBox"></div>
     <div class="quiz-box reveal" id="quizBox">
       <div class="game-hd"><div><h3 style="color:#5A3E28;font-size:20px">🤖 你的机器人是什么性格</h3><p style="color:var(--mut);font-size:13px">四道小题，测出你内心那台扫地机器人的行动风格。</p></div><span class="gs" style="color:var(--mut);font-size:13px">进度 <b id="qProg" style="color:var(--or2);font-family:'SF Mono',Consolas,monospace">1/4</b></span></div>
       <div class="quiz-bar"><i id="qBar"></i></div>
@@ -645,16 +664,8 @@ table.dt td b{color:var(--txt)}
 </section>
 <section id="reading">
   <div class="wrap">
-    <div class="sec-hd reveal"><div class="sec-no">07 / FURTHER READING</div><h2>再看深一层</h2><p>六篇短文，从数据口径到具身智能，把"机器行动"这条线索拉得更长一点。</p></div>
-    <div class="cards reveal">
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19V5h16M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/></svg></div><h4>01 · "98% 覆盖率"到底意味着什么</h4><p>覆盖率听起来是个客观数字，其实高度依赖分母。若分母是"全部地面"，被家具围死的角落会永久拉低数值；若分母是"可达区域"，同一台机器可以得到近乎满分。更细致的评估还会区分首次覆盖率、稳定覆盖率与边角覆盖率，并统计达到该覆盖率所需的时间与电量。读参数时先问一句：分母是什么、跑到这个数字花了多久、在哪种户型里测的。脱离这三个前提，百分比之间的比较几乎没有意义。本站实验室把分母明确写为"从起点可达的自由格"，正是为了让结论可被复现。</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg></div><h4>02 · 一次关于"记忆"的思想实验</h4><p>假设两台机器人在同一间屋子里工作：A 完全不记事，撞到东西就换个方向；B 有一张纸，走过一格就打个勾。起初两者差别不大，但随着时间推移，A 反复经过已经干净的地方，B 则始终朝着没打勾的格子前进。这个差别与吸力、滚刷、电机都无关，只来自一个极简的数据结构——覆盖标记。真实产品在此基础上又加了地图、分区与最短路，但核心思想没变：把"我去过哪里"变成可查询的状态，行动就从随机过程变成了受目标驱动的规划过程。</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l8 4v6c0 5-8 8-8 8s-8-3-8-8V7z"/><path d="M12 9v4M12 16h.01"/></svg></div><h4>03 · 盲区是设计出来的，不是意外</h4><p>激光看不见玻璃，红外看不清黑色物体，纯视觉在黑暗里失效，里程计在地毯上会打滑。这些不是某款产品的缺陷，而是物理原理决定的边界。工程上的应对不是寻找"完美传感器"，而是让多种彼此独立的观测方式互相补位：用 IMU 兜住短时姿态，用激光给出几何结构，用视觉提供语义，用回环检测消除累积误差。这类"承认不确定性、再管理不确定性"的思路，是机器行动领域最值得迁移到其它系统的一条经验。</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 10h18M10 10v11"/></svg></div><h4>04 · 户型如何改写算法选择</h4><p>同一套算法在不同户型里的表现可以相差很远。小户型障碍集中，转弯半径比路径最优更重要；大平层跨区往返成本高，分区调度与断点续扫成为关键；复式面对的是多张地图的管理问题；地毯户型让"代价"不再是均匀的——走过一格地毯比走过一格瓷砖更贵，于是带权路径搜索取代无权 BFS。换句话说，场景不是算法的输入参数之一，而是决定该用哪一类算法的前提。</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="18" cy="9" r="2"/><path d="M16 20c0-2 1-3 2-3"/></svg></div><h4>05 · 与一台机器共处一室</h4><p>技术之外还有一层常被忽略的设计：共处。什么时候启动、噪音多大、会不会撞到孩子、被抱起来之后是否还能继续工作、卡住时如何提示——这些都属于"机器行动"的用户体验部分。定时清扫、禁区、语音提示、断点续扫，本质上都是把人的作息与心理预期写进机器的行为约束里。一台只在技术上跑得漂亮、却总在晚饭时启动的机器人，很难被称作好用。</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="5"/><path d="M12 9v3l2 1"/></svg></div><h4>06 · 从"绕开世界"到"改变世界"</h4><p>过去二十年的主线是更聪明地绕行：建更准的图、走更短的路、识别更多物体。下一阶段的方向可能是主动整理——看到地上的袜子先捡起来放到一边，再清扫原本被占据的地面。这一步把问题从"在给定环境中找路径"变成"先改变环境再找路径"，需要机械臂、抓取规划与任务级推理。扫地机器人或许是最早走进家庭的具身智能形态，而它的进化，恰好可以当作观察这条技术路线的窗口。</p></div>
-    </div>
-    <div class="sub-hd reveal"><span class="sh-no">07 · A</span><h3>常见问题</h3><p>把最容易混淆的八个问题一次说清</p></div>
+    <div class="sec-hd reveal"><div class="sec-no">07 / QUICK REFERENCE</div><h2>速查与问答</h2><p>把长篇说明压缩成可查、可点的结构化参考。</p></div>
+    <div class="sub-hd reveal"><span class="sh-no">07 · A</span><h3>常见问题</h3><p>点击展开，把最容易混淆的问题一次说清</p></div>
     <div class="reveal" id="faqAcc"></div>
     <div class="sub-hd reveal"><span class="sh-no">07 · B</span><h3>推荐实验路径</h3><p>第一次来，按这个顺序走一遍</p></div>
     <div class="chk reveal" id="readingCheck"></div>
@@ -676,23 +687,61 @@ table.dt td b{color:var(--txt)}
       <div class="fl"><div class="n">LAYER 03</div><h5>决策规划层</h5><p>区域分解、覆盖路径生成、A*/D* 重规划与任务调度，把地图变成一串可执行的目标点。</p></div>
       <div class="fl"><div class="n">LAYER 04</div><h5>执行与交互层</h5><p>轮速控制、边刷主刷、回充对接、禁区与定时，以及向人呈现的清扫报告与提示。</p></div>
     </div>
-    <div class="sub-hd reveal"><span class="sh-no">07 · E</span><h3>延伸思考</h3><p>三个没有标准答案的问题</p></div>
-    <div class="cards reveal">
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></div><h4>覆盖率越高越好吗？</h4><p>追求最后 2% 的边角覆盖，可能要多花 20% 的时间与电量。工程上更合理的目标往往不是"绝对全覆盖"，而是在给定电量、噪音与时间预算内达到可接受的覆盖水平。这类带约束的权衡，比单一指标最大化更接近真实的产品决策。</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h7"/></svg></div><h4>地图应该多久更新一次？</h4><p>过于频繁会让每次清扫都从零开始，浪费建图成本；过于保守则会在家具搬动后持续绕开已经不存在的"墙"。主流做法是增量更新 + 置信度判断：小变动局部修补，大变动才触发全屋重建。这本质上是"记忆"与"遗忘"的平衡。</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l8 4v6c0 5-8 8-8 8s-8-3-8-8V7z"/><path d="M9 12h6"/></svg></div><h4>当机器开始"整理"环境</h4><p>如果机器人可以把袜子捡走再清扫，那么"障碍"就从约束变成了可操作对象，路径规划也随之升级为任务规划。随之而来的还有安全边界：什么可以动、什么绝对不能动、动作失败如何回退。这些问题已经超出扫地机器人本身，指向更一般的家庭机器人议题。</p></div>
-    </div>
     <div class="name-box reveal" style="margin-top:26px">
-      <h3 style="color:#5A3E28;font-size:20px">🧹 写在最后</h3>
-      <p style="color:var(--mut);font-size:14px;max-width:620px;margin:10px auto 0;line-height:1.9">一台扫地机器人每天做的，其实是一件很朴素的事：在一个不断变化的房间里，尽量不重复地走遍每一个能到达的角落。把这件事讲清楚，需要场景、算法、传感器与一点想象力；把它玩明白，只需要一块地板和几次点击。希望这个小小的实验室，让"机器行动"从参数表变成一件可以亲眼看见、亲手改变的事。</p>
-      <div class="game-ctrl" style="margin-top:18px"><a href="#lab" class="btn-sm primary">回到实验室再跑一次 →</a></div>
+      <h3 style="color:#5A3E28;font-size:20px">🧹 一句话总结</h3>
+      <p style="color:var(--mut);font-size:14px;max-width:620px;margin:10px auto 0;line-height:1.9">在变化的房间里，尽量不重复地走遍每个能到达的角落——这就是机器行动。</p>
+      <div class="game-ctrl" style="margin-top:18px"><a href="#practice" class="btn-sm primary">去动手实践 →</a></div>
     </div>
+  </div>
+</section>
+<section id="practice">
+  <div class="wrap">
+    <div class="sec-hd reveal"><div class="sec-no">08 / HANDS-ON PRACTICE</div><h2>动手做一遍，才算真的懂</h2><p>把前面读到的原理变成可以点、可以猜、可以错、可以重来的四个小任务。</p></div>
+
+    <div class="sub-hd reveal"><span class="sh-no">08 · A</span><h3>亲手搭一张地板</h3><p>点击格子放/撤家具，看可达区域与清扫路径怎么变</p></div>
+    <div class="prac reveal">
+      <div class="prac-hd"><h4>🗺️ 地图搭建台 · 10 × 6</h4><div class="stat">可达格 <b id="bReach">60</b> · 障碍 <b id="bObs">0</b> · 已走 <b id="bStep">0</b></div></div>
+      <div id="buildGrid"></div>
+      <div class="game-ctrl" style="justify-content:flex-start;margin-top:16px">
+        <button class="btn-sm primary" id="buildRun">▶ 让机器人走一遍</button>
+        <button class="btn-sm" id="buildRand">🎲 随机家具</button>
+        <button class="btn-sm" id="buildReset">↺ 清空地板</button>
+      </div>
+      <div class="game-msg" id="buildMsg" style="text-align:left">绿色是机器人能到达的区域；试着把一块区域围起来，看看它为什么"不进去"。</div>
+      <div class="prac-tip">规则：从左上角出发，只能上下左右走，不能穿过家具。机器人按弓字形顺序依次访问可达格，遇到障碍用最短路绕过去；被完全围死的格子不计入清扫任务。</div>
+    </div>
+
+    <div class="sub-hd reveal"><span class="sh-no">08 · B</span><h3>覆盖率猜猜看</h3><p>看一眼地板布局，猜机器人最终能扫到百分之多少的地面</p></div>
+    <div class="prac reveal">
+      <div class="prac-hd"><h4>🎯 第 <span id="gRound">1</span> 局 · 选一个答案</h4><div class="stat">答对 <b id="gScore">0</b> / 已玩 <b id="gPlayed">0</b></div></div>
+      <div class="mini-grid" id="guessGrid"></div>
+      <div class="gopts" id="guessOpts"></div>
+      <div class="game-msg" id="guessMsg" style="text-align:left">提示：分母是"可通行格总数"，被家具占掉的格子本来就不用扫；只有被围死的孤岛才会拖累真实覆盖。</div>
+    </div>
+
+    <div class="sub-hd reveal"><span class="sh-no">08 · C</span><h3>盲区配对挑战</h3><p>左边是故障现象，右边是对应的传感器或对策，逐一连线</p></div>
+    <div class="prac reveal">
+      <div class="prac-hd"><h4>🔌 先点左侧现象，再点右侧解法</h4><div class="stat">已配对 <b id="mDone">0</b> / 6</div></div>
+      <div class="match" id="matchBox"><div class="match-col" id="mLeft"></div><div class="match-col" id="mRight"></div></div>
+      <div class="game-msg" id="matchMsg" style="text-align:left">配对成功会变绿；配错了会抖一下，可以立刻重新选。</div>
+    </div>
+
+    <div class="sub-hd reveal"><span class="sh-no">08 · D</span><h3>排障顺序挑战</h3><p>"扫到一半卡住了"——按正确的排查顺序点击步骤</p></div>
+    <div class="prac reveal">
+      <div class="prac-hd"><h4>🛠️ 案例：机器人在客厅中途停机并提示"主刷异常"</h4><div class="stat">进度 <b id="oProg">0</b> / 5</div></div>
+      <div class="order" id="orderBox"></div>
+      <div class="game-ctrl" style="justify-content:flex-start;margin-top:14px"><button class="btn-sm" id="orderReset">↺ 重来一次</button></div>
+      <div class="game-msg" id="orderMsg" style="text-align:left">从"最安全、成本最低"的一步开始，逐步走到"需要拆机或报修"的一步。</div>
+    </div>
+
+    <div class="sub-hd reveal"><span class="sh-no">08 · E</span><h3>动手打卡清单</h3><p>做完一项勾一项，看看你还差哪一步</p></div>
+    <div class="chk reveal" id="practiceCheck"></div>
   </div>
 </section>
 <footer><div class="wrap">
   <div class="foot-map">
     <div><b>站点地图</b><a href="#scene">应用场景</a><a href="#principle">行动原理</a><a href="#lab">互动实验室</a><a href="#creative">创意玩法</a></div>
-    <div><b>工具与资料</b><a href="#guide">选购维护</a><a href="#data">数据看板</a><a href="#reading">延伸阅读</a><a href="#top">回到顶部</a></div>
+    <div><b>工具与资料</b><a href="#guide">选购维护</a><a href="#data">数据看板</a><a href="#reading">速查问答</a><a href="#practice">动手实践</a></div>
     <div><b>关于本站</b><span>单文件静态站点 · 无外部依赖 · 全部交互在本地浏览器完成</span></div>
   </div>
   <div class="foot-in" style="margin-top:26px"><div>© 2026 清扫行动局 · 一个关于机器行动的互动实验室</div><div>Made for curiosity · <a href="#top">回到顶部 ↑</a></div></div>
@@ -1023,7 +1072,7 @@ renderCheck('readingCheck',[
   ['进 03 实验室跑两种算法','亲手对比步数与重复经过，比任何参数表都直观。'],
   ['翻 04 创意玩法放松一下','看看路径美学、机器人日记，玩一局灰尘大作战。'],
   ['用 05 词典与 06 数据看板查漏补缺','遇到不懂的术语即时检索，用口径对照表复核结论。'],
-  ['最后回到 07 延伸阅读','用六篇短文把整站内容串成一条完整的技术脉络。']
+  ['最后回到 08 动手实践','搭一张地板、猜一次覆盖率、连一次盲区、排一次故障，把知识变成手感。']
 ]);
 renderAcc('faqAcc',[
   ['规划式和随机碰撞，差距到底有多大？','在同一张地板上达到相近覆盖率时，规划式的步数通常只有随机碰撞的几分之一，重复经过次数差距更明显。原因不在硬件，而在于是否有地图与覆盖标记：前者按未清扫区域驱动行动，后者只能靠时间堆概率。你可以在实验室里用"效率对比"按钮亲自复现这个结论。'],
@@ -1046,6 +1095,283 @@ document.getElementById('chartBars').innerHTML=chartData.map(d=>
   '<div class="cb"><div class="col" style="height:'+Math.round(d[2]/cmax*100)+'%"></div><div class="lb"></div></div>'
 ).join('');
 
+/* ===== 04 · B 冷知识翻牌 ===== */
+const flipFacts=[
+  ['🧭','它其实不认识"客厅"','地图里只有栅格与占据概率，没有"房间"这个概念。所谓分区，是覆盖算法按几何形状切出来的，不是它看懂了户型。'],
+  ['🔋','回充不是"没电了才回家"','多数机型按剩余电量与待清扫面积的估算值决定回充时机，留出足够余量完成对接；断点续扫再接着走完剩下的区域。'],
+  ['🌀','弓字形不是最省力的路','它胜在规则简单、覆盖标记容易维护。真正省步数要依赖分区与最短路串联，代价是算法与地图维护都复杂得多。'],
+  ['🪞','镜子会成为一堵"假墙"','镜面反射让激光返回的距离变成镜像空间的长度，机器人会把镜子后方误判为可通行区，需要视觉语义或人工禁区纠正。'],
+  ['🐾','宠物毛发比灰尘更难对付','长纤维会缠绕滚刷两端轴承，导致负载电流上升而非吸力下降。防缠绕结构解决的是机械问题，不是气动问题。'],
+  ['📡','"重新扫一遍"往往是在纠错','被搬动、轮子打滑或回环检测触发位姿修正后，覆盖标记的置信度下降。重扫一部分区域是鲁棒性设计，不是健忘。']
+];
+function renderFlip(){
+  document.getElementById('flipBox').innerHTML=flipFacts.map(f=>
+    '<div class="fact-i"><div class="front"><div class="em">'+f[0]+'</div><h5>'+f[1]+'</h5><div class="hint">👆 点击翻开答案</div></div>'+
+    '<div class="back"><div class="em">💡</div><h5>'+f[1]+'</h5><p>'+f[2]+'</p><div class="hint">✓ 已翻开 · 点击收起</div></div></div>'
+  ).join('');
+  document.querySelectorAll('#flipBox .fact-i').forEach(el=>el.onclick=()=>el.classList.toggle('flipped'));
+}
+
+/* ===== 08 · A 地图搭建台 ===== */
+const BR=6,BC=10;
+let bGrid=[],bCells=[],bTimer=null,bWalking=false,bLast=null;
+const bEl=document.getElementById('buildGrid');
+const BK=(r,c)=>r+','+c;
+const BDIRS=[[1,0],[-1,0],[0,1],[0,-1]];
+function bReachSet(){
+  const seen=new Set(['0,0']),q=[[0,0]];
+  while(q.length){const cur=q.shift();
+    for(const d of BDIRS){const nr=cur[0]+d[0],nc=cur[1]+d[1],k=BK(nr,nc);
+      if(nr>=0&&nr<BR&&nc>=0&&nc<BC&&!bGrid[nr][nc]&&!seen.has(k)){seen.add(k);q.push([nr,nc])}
+    }
+  }
+  return seen;
+}
+function bBfs(s,t){
+  const q=[s],prev=new Map();prev.set(BK(s[0],s[1]),null);
+  while(q.length){const cur=q.shift();if(cur[0]===t[0]&&cur[1]===t[1])break;
+    for(const d of BDIRS){const nr=cur[0]+d[0],nc=cur[1]+d[1];
+      if(nr>=0&&nr<BR&&nc>=0&&nc<BC&&!bGrid[nr][nc]&&!prev.has(BK(nr,nc))){
+        prev.set(BK(nr,nc),BK(cur[0],cur[1]));q.push([nr,nc])
+      }
+    }
+  }
+  const tk=BK(t[0],t[1]);if(!prev.has(tk))return [s];
+  const path=[];let cur=tk;
+  while(cur){const p=cur.split(',').map(Number);path.unshift([p[0],p[1]]);cur=prev.get(cur)}
+  return path;
+}
+function bSmartPath(reach){
+  const targets=[];
+  for(let r=0;r<BR;r++){
+    if(r%2===0){for(let c=0;c<BC;c++)if(reach.has(BK(r,c)))targets.push([r,c])}
+    else{for(let c=BC-1;c>=0;c--)if(reach.has(BK(r,c)))targets.push([r,c])}
+  }
+  const path=[[0,0]];let cur=[0,0];
+  for(const t of targets){
+    if(t[0]===cur[0]&&t[1]===cur[1])continue;
+    const seg=bBfs(cur,t);if(seg.length<=1)continue;
+    for(let i=1;i<seg.length;i++)path.push(seg[i]);
+    cur=t
+  }
+  return path;
+}
+function bStop(){
+  if(bTimer){clearInterval(bTimer);bTimer=null}
+  bWalking=false;document.getElementById('buildRun').disabled=false;
+  if(bLast){bLast.classList.remove('cur');bLast.innerHTML='';bLast=null}
+}
+function bClearVis(){
+  for(let r=0;r<BR;r++)for(let c=0;c<BC;c++){
+    const d=bCells[r][c];d.classList.remove('seen','cur');d.innerHTML=''
+  }
+  bLast=null;
+}
+function bRefresh(){
+  bClearVis();
+  const reach=bReachSet();let obs=0;
+  for(let r=0;r<BR;r++)for(let c=0;c<BC;c++)if(bGrid[r][c])obs++;
+  reach.forEach(k=>{const p=k.split(',').map(Number);bCells[p[0]][p[1]].classList.add('seen')});
+  document.getElementById('bReach').textContent=reach.size;
+  document.getElementById('bObs').textContent=obs;
+  document.getElementById('bStep').textContent=0;
+}
+function bMsg(txt,win){
+  const box=document.getElementById('buildMsg');
+  box.className=win?'game-msg win':'game-msg';box.style.textAlign='left';box.textContent=txt;
+}
+function initBuild(){
+  bGrid=Array.from({length:BR},()=>Array(BC).fill(0));
+  bEl.innerHTML='';bCells=[];
+  for(let r=0;r<BR;r++){bCells[r]=[];
+    for(let c=0;c<BC;c++){
+      const d=document.createElement('div');d.className='bcell';
+      if(r===0&&c===0)d.classList.add('start');
+      d.onclick=()=>{
+        if(bWalking)return;
+        if(r===0&&c===0)return;
+        bGrid[r][c]=bGrid[r][c]?0:1;d.classList.toggle('ob');bRefresh();
+        bMsg('布局已更新：现在有 '+bReachSet().size+' 个可达格。点"让机器人走一遍"验证你的判断。');
+      };
+      bEl.appendChild(d);bCells[r][c]=d;
+    }
+  }
+  bRefresh();
+}
+function bRun(){
+  if(bWalking)return;
+  const reach=bReachSet(),path=bSmartPath(reach);
+  if(path.length<=1){bMsg('地板上只剩起点可达，先撤掉几件家具再试。');return}
+  bWalking=true;bClearVis();
+  document.getElementById('buildRun').disabled=true;
+  let i=0;const seen=new Set(),total=reach.size;
+  bTimer=setInterval(()=>{
+    if(i>=path.length){
+      clearInterval(bTimer);bTimer=null;bWalking=false;
+      document.getElementById('buildRun').disabled=false;
+      const cov=Math.round(seen.size/total*100),rep=path.length-seen.size;
+      bMsg('走完了！共 '+path.length+' 步，覆盖 '+seen.size+'/'+total+' 个可达格（'+cov+'%），重复经过 '+rep+' 次。',true);
+      return;
+    }
+    if(bLast){bLast.classList.remove('cur');bLast.innerHTML=''}
+    const p=path[i],d=bCells[p[0]][p[1]];
+    d.classList.add('seen','cur');d.innerHTML=ROBOT_SVG;bLast=d;
+    seen.add(BK(p[0],p[1]));
+    document.getElementById('bStep').textContent=i+1;
+    i++;
+  },65);
+}
+document.getElementById('buildRun').onclick=bRun;
+document.getElementById('buildReset').onclick=()=>{
+  bStop();
+  bGrid=Array.from({length:BR},()=>Array(BC).fill(0));
+  for(let r=0;r<BR;r++)for(let c=0;c<BC;c++)bCells[r][c].classList.remove('ob');
+  bRefresh();bMsg('地板已清空，共 60 个可达格。点击任意格子放家具，注意左上角是出发位置。');
+};
+document.getElementById('buildRand').onclick=()=>{
+  if(bWalking)return;
+  bStop();
+  bGrid=Array.from({length:BR},()=>Array(BC).fill(0));
+  let n=8+Math.floor(Math.random()*9);
+  while(n>0){const r=Math.floor(Math.random()*BR),c=Math.floor(Math.random()*BC);
+    if(r===0&&c===0)continue;
+    if(!bGrid[r][c]){bGrid[r][c]=1;n--}
+  }
+  for(let r=0;r<BR;r++)for(let c=0;c<BC;c++)bCells[r][c].classList.toggle('ob',!!bGrid[r][c]);
+  bRefresh();bMsg('已随机布置 '+document.getElementById('bObs').textContent+' 件家具，可达格 '+bReachSet().size+' 个。点"让机器人走一遍"看看结果。');
+};
+
+/* ===== 08 · B 覆盖率猜猜看 ===== */
+const QGR=6,QGC=10;
+let gScore=0,gPlayed=0,gRound=1,gAns=100,gLocked=false;
+function gReachSet(grid){
+  const seen=new Set(['0,0']),q=[[0,0]];
+  while(q.length){const cur=q.shift();
+    for(const d of BDIRS){const nr=cur[0]+d[0],nc=cur[1]+d[1],k=nr+','+nc;
+      if(nr>=0&&nr<QGR&&nc>=0&&nc<QGC&&!grid[nr][nc]&&!seen.has(k)){seen.add(k);q.push([nr,nc])}
+    }
+  }
+  return seen;
+}
+function newGuess(){
+  const grid=Array.from({length:QGR},()=>Array(QGC).fill(0));
+  let n=7+Math.floor(Math.random()*10);
+  while(n>0){const r=Math.floor(Math.random()*QGR),c=Math.floor(Math.random()*QGC);
+    if(r===0&&c===0)continue;
+    if(!grid[r][c]){grid[r][c]=1;n--}
+  }
+  let obs=0;for(let r=0;r<QGR;r++)for(let c=0;c<QGC;c++)if(grid[r][c])obs++;
+  const reach=gReachSet(grid),free=QGR*QGC-obs;
+  const ans=Math.round(reach.size/free*100);
+  gAns=ans;gLocked=false;
+  document.getElementById('guessGrid').innerHTML=grid.map(row=>row.map(v=>'<i class="'+(v?'ob':'')+'"></i>').join('')).join('');
+  const pool=[];for(let v=45;v<=100;v+=5)if(v!==ans)pool.push(v);
+  pool.sort(()=>Math.random()-.5);
+  const arr=[ans,...pool.slice(0,3)].sort(()=>Math.random()-.5);
+  document.getElementById('guessOpts').innerHTML=arr.map(v=>'<button class="gopt" data-v="'+v+'">'+v+'%</button>').join('');
+  document.querySelectorAll('#guessOpts .gopt').forEach(btn=>btn.onclick=()=>gPick(+btn.dataset.v,btn));
+  document.getElementById('gRound').textContent=gRound;
+  const box=document.getElementById('guessMsg');box.className='game-msg';box.style.textAlign='left';
+  box.textContent='这局有 '+free+' 个可通行格，其中机器人真正能到达多少？先看看有没有被围死的孤岛。';
+}
+function gPick(v,btn){
+  if(gLocked)return;gLocked=true;
+  document.querySelectorAll('#guessOpts .gopt').forEach(b=>b.disabled=true);
+  gPlayed++;const right=v===gAns;
+  if(right){gScore++;btn.classList.add('ok')}
+  else{btn.classList.add('no');document.querySelectorAll('#guessOpts .gopt').forEach(b=>{if(+b.dataset.v===gAns)b.classList.add('ok')})}
+  document.getElementById('gScore').textContent=gScore;
+  document.getElementById('gPlayed').textContent=gPlayed;
+  const box=document.getElementById('guessMsg');
+  box.className=right?'game-msg win':'game-msg';box.style.textAlign='left';
+  box.textContent=(right?'✓ 猜对了！':'✗ 差一点。')+' 正确覆盖率 '+gAns+'%——只有机器人够得着的格子才计入任务，孤岛不算。';
+  setTimeout(()=>{gRound++;newGuess()},1900);
+}
+
+/* ===== 08 · C 盲区配对 ===== */
+const matchPairs=[
+  ['透明玻璃门被直接撞上','ToF / 结构光补盲'],
+  ['黑色家具前"看不见"障碍','视觉识别 + 红外回波阈值校正'],
+  ['楼梯口没有停住','防跌落传感器（下视红外）'],
+  ['轮子打滑后地图整体偏移','IMU 与里程计融合、回环检测'],
+  ['被抱到别的房间后乱走','重定位 / 全局定位恢复'],
+  ['宠物食盆总被推着走','App 禁区或虚拟墙']
+];
+let mSel=null,mDone=0;
+function initMatch(){
+  mSel=null;mDone=0;document.getElementById('mDone').textContent=0;
+  const L=document.getElementById('mLeft'),R=document.getElementById('mRight');
+  const rightIdx=matchPairs.map((p,i)=>i).sort(()=>Math.random()-.5);
+  L.innerHTML=matchPairs.map((p,i)=>'<button class="mi" data-i="'+i+'">'+p[0]+'</button>').join('');
+  R.innerHTML=rightIdx.map(i=>'<button class="mi" data-i="'+i+'">'+matchPairs[i][1]+'</button>').join('');
+  const msg=document.getElementById('matchMsg');msg.className='game-msg';msg.style.textAlign='left';
+  msg.textContent='配对成功会变绿；配错了会抖一下，可以立刻重新选。';
+  L.querySelectorAll('.mi').forEach(el=>el.onclick=()=>{
+    if(el.classList.contains('ok'))return;
+    L.querySelectorAll('.mi').forEach(x=>x.classList.remove('sel'));
+    el.classList.add('sel');mSel=+el.dataset.i;
+    msg.textContent='已选现象，现在点右侧对应的解法。';
+  });
+  R.querySelectorAll('.mi').forEach(el=>el.onclick=()=>{
+    if(el.classList.contains('ok')||mSel===null)return;
+    const rid=+el.dataset.i;
+    if(rid===mSel){
+      el.classList.add('ok');
+      const le=L.querySelector('.mi[data-i="'+mSel+'"]');le.classList.remove('sel');le.classList.add('ok');
+      mDone++;mSel=null;document.getElementById('mDone').textContent=mDone;
+      if(mDone===matchPairs.length){msg.className='game-msg win';msg.textContent='✓ 六组全部配对成功！盲区不是"没有传感器"，而是每种传感器都有它看不到的东西。'}
+      else{msg.className='game-msg';msg.textContent='✓ 配对成功，还剩 '+(matchPairs.length-mDone)+' 组。'}
+    }else{
+      el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),380);
+      msg.textContent='✗ 不是这个，再想想：这个现象属于哪类传感器的物理局限？';
+    }
+  });
+}
+
+/* ===== 08 · D 排障顺序挑战 ===== */
+const orderSteps=[
+  ['先暂停任务并断电','避免主刷继续转动夹住异物或伤人，是所有排查的第一步。'],
+  ['把机器翻过来清理主刷缠绕物','最常见原因是头发与线缆缠绕，属于不拆机就能解决的高频项。'],
+  ['检查主刷罩与滚刷是否卡扣到位','安装不到位会触发同样的异常提示，复位后重启验证。'],
+  ['擦净传感器并重启一次','排除误报与临时状态错误，确认故障是否可复现。'],
+  ['仍复现则查看主刷电机并联系售后','前面都不能解决，才进入拆机与报修环节。']
+];
+let oNext=0;
+function initOrder(){
+  oNext=0;document.getElementById('oProg').textContent=0;
+  const shuffled=orderSteps.map((s,i)=>i).sort(()=>Math.random()-.5);
+  document.getElementById('orderBox').innerHTML=shuffled.map(i=>
+    '<div class="oi" data-i="'+i+'"><span class="num">?</span><span>'+orderSteps[i][0]+'</span></div>'
+  ).join('');
+  const msg=document.getElementById('orderMsg');msg.className='game-msg';msg.style.textAlign='left';
+  msg.textContent='从"最安全、成本最低"的一步开始，逐步走到"需要拆机或报修"的一步。';
+  document.querySelectorAll('#orderBox .oi').forEach(el=>el.onclick=()=>{
+    if(el.classList.contains('ok'))return;
+    const i=+el.dataset.i;
+    if(i===oNext){
+      el.classList.add('ok');el.querySelector('.num').textContent=i+1;oNext++;
+      document.getElementById('oProg').textContent=oNext;
+      msg.className='game-msg';msg.textContent='✓ '+orderSteps[i][1];
+      if(oNext===orderSteps.length){msg.className='game-msg win';msg.textContent='✓ 顺序全对！"先安全、再外部、后拆机"，与机器人遇异常时先退到安全状态是同一个思路。'}
+    }else{
+      el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),380);
+      msg.textContent='✗ 还有更靠前、成本更低的一步没做，再想想。';
+    }
+  });
+}
+document.getElementById('orderReset').onclick=initOrder;
+
+/* ===== 08 · E 打卡清单 ===== */
+renderCheck('practiceCheck',[
+  ['在地图搭建台围出一个孤岛','观察"可达格"如何减少，以及覆盖率为什么始终以可达格为分母。'],
+  ['用随机家具跑一次完整路径','记录步数与重复经过次数，和空地板的结果对比。'],
+  ['覆盖率猜猜看连答三局','先估算可通行格，再判断哪些格子真正够得着。'],
+  ['完成六组盲区配对','把传感器物理局限与对应的补盲方案连起来。'],
+  ['按正确顺序走完排障演练','理解先安全、再外部、后拆机的排查原则。'],
+  ['回到 03 实验室验证结论','用规划式与随机碰撞各跑一次，复核你在这里形成的直觉。']
+]);
+
+renderFlip();initBuild();newGuess();initMatch();initOrder();
 initGrid();initGame();
 window.addEventListener('resize',()=>{if(hi>0&&hi<=hpath.length)placeAt(heroRobot,hcells[hpath[hi-1][0]*HC+hpath[hi-1][1]]);dusts.forEach(d=>placeDust(d.el,d.r,d.c));placeAt(gRobot,gCells[gPos[0]][gPos[1]])});
 </script>
