@@ -274,6 +274,70 @@
     border-top:1px solid var(--line);padding-top:22px;
   }
   .footer-brand{font-family:var(--serif);font-size:16px;color:var(--ink);margin-bottom:4px;}
+
+  /* ---------- 情绪与状态分析 ---------- */
+  .emotion-panel{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px;}
+  .emotion-panel .panel-label{font-size:12px;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+  .emotion-panel .panel-label .dot{width:6px;height:6px;border-radius:50%;background:var(--clay);}
+  .emotion-main{display:flex;align-items:center;gap:14px;}
+  .emoji-badge{
+    width:52px;height:52px;border-radius:50%;flex:none;
+    background:var(--green-soft);display:flex;align-items:center;justify-content:center;font-size:26px;
+    border:1px solid var(--line);
+  }
+  .emotion-desc{flex:1;min-width:0;}
+  .emotion-desc b{font-family:var(--serif);font-size:17px;color:var(--ink);}
+  .emotion-desc p{margin:3px 0 0;font-size:12px;color:var(--ink-soft);line-height:1.6;}
+  .meter{height:6px;border-radius:99px;background:rgba(60,107,87,.10);overflow:hidden;margin-top:8px;}
+  .meter i{display:block;height:100%;border-radius:99px;background:var(--clay);width:0;transition:width .5s;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+  .etag{font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--green);background:rgba(255,255,255,.5);}
+  .etag.warm{color:#8a4b31;border-color:rgba(194,112,76,.35);background:var(--clay-soft);}
+  .emotion-empty{font-size:12px;color:#a9b2ab;font-style:italic;line-height:1.7;}
+  .insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media(max-width:880px){.insight-grid{grid-template-columns:1fr;}}
+  .insight-cell{background:rgba(255,255,255,.5);border:1px solid var(--line);border-radius:12px;padding:14px;}
+  .insight-cell .k{font-size:11px;color:var(--ink-soft);letter-spacing:.08em;margin-bottom:6px;}
+  .insight-cell .v{font-family:var(--serif);font-size:18px;color:var(--green);}
+  .insight-cell .s{font-size:11px;color:var(--ink-soft);margin-top:4px;line-height:1.5;}
+
+  /* ---------- 语音设置扩展 ---------- */
+  .seg{display:flex;gap:6px;flex-wrap:wrap;}
+  .seg button{
+    font-family:inherit;font-size:12px;cursor:pointer;padding:7px 12px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.6);color:var(--green);transition:all .2s;
+  }
+  .seg button.on{background:var(--green);color:#fff;border-color:var(--green);}
+  .quality-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 9px;border-radius:999px;
+    background:var(--green-soft);color:var(--green);border:1px solid var(--line);margin-left:6px;}
+  .quality-badge.natural{background:rgba(194,112,76,.12);color:#8a4b31;border-color:rgba(194,112,76,.35);}
+  .voice-option-natural{color:var(--clay);font-weight:600;}
+
+  /* ---------- 对话 ---------- */
+  .chat-window{
+    height:420px;overflow:auto;background:rgba(255,255,255,.5);
+    border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;
+  }
+  .msg{display:flex;gap:10px;align-items:flex-start;max-width:88%;}
+  .msg .avatar{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:13px;border:1px solid var(--line);}
+  .msg .bubble{padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.7;word-break:break-word;}
+  .msg.user{align-self:flex-end;flex-direction:row-reverse;}
+  .msg.user .avatar{background:var(--clay-soft);color:#8a4b31;}
+  .msg.user .bubble{background:var(--green);color:#fff;border-bottom-right-radius:4px;}
+  .msg.ai .avatar{background:var(--green-soft);color:var(--green);}
+  .msg.ai .bubble{background:rgba(255,255,255,.85);border:1px solid var(--line);border-bottom-left-radius:4px;}
+  .msg .bubble .mood{font-size:11px;opacity:.7;display:block;margin-top:4px;}
+  .chat-input-row{display:flex;gap:10px;margin-top:14px;align-items:center;}
+  .chat-input-row input{flex:1;}
+  .chat-mic{width:46px;height:46px;border-radius:50%;flex:none;border:1px solid var(--line);background:var(--green);
+    color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+  .chat-mic svg{width:20px;height:20px;}
+  .chat-mic.recording{background:var(--clay);animation:ripple 1.6s ease-out infinite;}
+  .chat-settings{border-top:1px dashed var(--line);margin-top:14px;padding-top:14px;}
+  .chat-settings .field{margin-bottom:10px;}
+  .chat-toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-soft);cursor:pointer;margin:8px 0;}
+  .chat-toggle input{width:auto;accent-color:var(--green);}
 </style>
 </head>
 <body>
@@ -283,6 +347,8 @@
     <div class="brand"><span class="mark">e</span> 回声</div>
     <div class="nav-links">
       <a href="#studio">工作台</a>
+      <a href="#voice-lab">自然音色</a>
+      <a href="#chat">AI 对话</a>
       <a href="#tools">文本工具</a>
       <a href="#library">朗读素材</a>
       <a href="#shadow">跟读练习</a>
@@ -309,8 +375,8 @@
       <path d="M60 112C36 112 20 98 14 78 38 76 56 90 60 112Z" fill="#e7d6c8" stroke="#c2704c" stroke-width="1.5"/>
     </svg>
     <div class="head-stats">
-      <div><b>2</b><span>核心能力</span></div>
-      <div><b>6</b><span>实用模块</span></div>
+      <div><b>4</b><span>核心能力</span></div>
+      <div><b>9</b><span>实用模块</span></div>
       <div><b>0</b><span>数据上传</span></div>
       <div><b>4</b><span>识别语言</span></div>
     </div>
@@ -359,6 +425,19 @@
 
         <div id="transcript" class="transcript"><span class="placeholder">你说的话，会安静地出现在这里……</span></div>
 
+        <div class="emotion-panel">
+          <div class="panel-label"><span class="dot"></span> 情绪与状态洞察 <span style="font-size:11px;color:#a9b2ab;font-weight:400;letter-spacing:0;">（基于文字特征推测，仅供参考）</span></div>
+          <div id="emotionBody">
+            <div class="emotion-empty">说话后，这里会实时分析你话里的情绪、语气与可能的状态。</div>
+          </div>
+          <div class="insight-grid" id="insightGrid" style="display:none;">
+            <div class="insight-cell"><div class="k">语气</div><div class="v" id="toneVal">—</div><div class="s" id="toneSub">—</div></div>
+            <div class="insight-cell"><div class="k">表达倾向</div><div class="v" id="tendencyVal">—</div><div class="s" id="tendencySub">—</div></div>
+            <div class="insight-cell"><div class="k">可能状态</div><div class="v" id="stateVal">—</div><div class="s" id="stateSub">—</div></div>
+          </div>
+          <div class="tag-row" id="emotionTags"></div>
+        </div>
+
         <div class="controls">
           <button id="toSpeak" class="btn primary" disabled>送入右侧朗读 →</button>
           <button id="copyRec" class="btn" disabled>复制文字</button>
@@ -398,6 +477,29 @@
           <input type="range" id="volume" min="0" max="1" step="0.05" value="1" />
           <span class="val" id="volumeVal">100%</span>
         </div>
+        <div class="slider-row">
+          <label for="boundary">停顿</label>
+          <input type="range" id="boundary" min="0" max="1" step="0.05" value="0.35" />
+          <span class="val" id="boundaryVal">自然</span>
+        </div>
+
+        <label class="label" style="margin-top:12px;">情感语气 <span id="qualityBadge" class="quality-badge">原生音色</span></label>
+        <div class="seg" id="emotionVoice">
+          <button class="on" data-rate="1" data-pitch="1">平静</button>
+          <button data-rate="1.08" data-pitch="1.15">愉快</button>
+          <button data-rate="0.88" data-pitch="0.85">温柔</button>
+          <button data-rate="1.15" data-pitch="1.1">激昂</button>
+          <button data-rate="0.9" data-pitch="0.9">沉稳</button>
+        </div>
+
+        <label class="label" style="margin-top:14px;">实际应用场景</label>
+        <div class="seg" id="ttsScene">
+          <button class="on" data-scene="plain">自由朗读</button>
+          <button data-scene="news">新闻播报</button>
+          <button data-scene="story">故事讲述</button>
+          <button data-scene="teach">知识讲解</button>
+          <button data-scene="notice">通知公告</button>
+        </div>
 
         <div class="speak-actions">
           <button id="speak" class="btn primary">▶ 朗读</button>
@@ -410,10 +512,142 @@
     </div>
   </section>
 
+  <!-- ========== 自然音色引擎 ========== -->
+  <section class="section" id="voice-lab">
+    <div class="section-title">
+      <span class="idx">02 / VOICE</span>
+      <h2>自然音色引擎</h2>
+      <p>让机器的声音尽量接近真人：优先挑选系统里的神经语音，并提供获得更好音色的路径。</p>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <div class="card-head">
+          <div class="num">A</div>
+          <div>
+            <h3>音色扫描与优选</h3>
+            <p class="desc">自动识别系统中的高质量语音（Neural / Natural / 自然）。</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <button id="scanVoices" class="btn primary">扫描系统音色</button>
+          <button id="useBestVoice" class="btn" disabled>应用最佳音色</button>
+          <span id="voiceCount" class="hint" style="text-align:left;">尚未扫描</span>
+        </div>
+        <div id="voiceList" style="margin-top:16px;max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:8px;"></div>
+        <p class="hint" id="voiceScanHint" style="text-align:left;margin-top:14px;">扫描会列出所有可用语音，并标注哪些更接近真人。</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="num">B</div>
+          <div>
+            <h3>获得真人般的声音</h3>
+            <p class="desc">浏览器网页本身无法生成真人声，音色由系统语音包决定。</p>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--ink-soft);line-height:1.9;margin:0 0 12px;">
+          网页使用的语音合成完全依赖你的操作系统。默认语音往往机械，但如果你安装了<span style="color:var(--green);font-weight:600;">神经自然语音包</span>，效果会明显接近真人。
+        </p>
+        <div class="steps" style="counter-reset:none;">
+          <div class="step"><div class="n" style="counter-increment:none;">1</div><div><h4>Windows 用户</h4><p>设置 → 时间和语言 → 语言和区域 → 添加语言「中文」→ 语音 → 安装「Microsoft 晓晓 / 云希」等自然语音。</p></div></div>
+          <div class="step"><div class="n" style="counter-increment:none;">2</div><div><h4>macOS 用户</h4><p>系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音，下载增强版 / 高级语音。</p></div></div>
+          <div class="step"><div class="n" style="counter-increment:none;">3</div><div><h4>追求极致真人声</h4><p>可填入你自己的云端 TTS 服务（如 Azure 神经语音）密钥，见下方「高级接入」，网页将优先使用云端自然音色。</p></div></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:24px;">
+      <details class="faq" style="border-bottom:none;padding-top:0;">
+        <summary>高级接入：使用我自己的云端 TTS（可选）</summary>
+        <p style="margin-top:12px;">若你有 Azure、Google Cloud 或其他兼容服务的密钥，可在此配置。配置后朗读会调用云端神经语音，效果接近真人；密钥仅保存在你的浏览器本地，不会上传。<b>没有密钥可完全忽略此项。</b></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+          <div><label class="label" for="ttsEndpoint">服务端点 URL</label><input type="text" id="ttsEndpoint" placeholder="https://your-tts-service/speak" /></div>
+          <div><label class="label" for="ttsKey">API 密钥（仅存本地）</label><input type="text" id="ttsKey" placeholder="可选" /></div>
+        </div>
+        <div class="controls" style="margin-top:12px;">
+          <button id="saveTtsConfig" class="btn small">保存配置</button>
+          <button id="clearTtsConfig" class="btn small">清除配置</button>
+          <span id="ttsConfigHint" class="hint" style="text-align:left;margin-left:auto;">未配置</span>
+        </div>
+      </details>
+    </section>
+  </section>
+
+  <!-- ========== 实时 AI 对话 ========== -->
+  <section class="section" id="chat">
+    <div class="section-title">
+      <span class="idx">03 / DIALOGUE</span>
+      <h2>实时 AI 对话</h2>
+      <p>对着麦克风说话，对方听完会回答，并用声音读给你听——像真人一样来回交谈。</p>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <div class="card-head">
+          <div class="num">A</div>
+          <div>
+            <h3>语音对话</h3>
+            <p class="desc">说话 → 识别 → 回复 → 朗读，循环往复。</p>
+          </div>
+        </div>
+        <div id="chatWindow" class="chat-window">
+          <div class="msg ai"><div class="avatar">AI</div><div class="bubble">你好，我是回声。按住下面的麦克风，像和朋友聊天一样说话吧。<span class="mood">平静 · 友好</span></div></div>
+        </div>
+        <div class="chat-input-row">
+          <button id="chatMic" class="chat-mic" aria-label="按住说话">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/>
+              <path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <input type="text" id="chatInput" placeholder="也可以直接打字……按回车发送" />
+          <button id="chatSend" class="btn small">发送</button>
+        </div>
+        <div id="chatHint" class="hint" style="text-align:left;margin-top:10px;">点击麦克风开始说话，或输入文字</div>
+        <div class="controls" style="margin-top:10px;">
+          <button id="chatClear" class="btn small">清空对话</button>
+          <label class="chat-toggle"><input type="checkbox" id="chatAutoSpeak" checked /> 自动朗读回复</label>
+        </div>
+        <div class="chat-settings">
+          <details class="faq" style="padding-top:8px;">
+            <summary>接入真实 AI 大模型（可选）</summary>
+            <p style="margin-top:10px;">默认使用内置的本地对话逻辑，可离线运行、覆盖常见闲聊。若想让对话更聪明，可填入你自己的大模型 API（兼容 OpenAI 格式）。密钥仅存本地。</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px;">
+              <div><label class="label" for="llmEndpoint">API 端点</label><input type="text" id="llmEndpoint" placeholder="https://api.xxx/v1/chat/completions" /></div>
+              <div><label class="label" for="llmKey">密钥</label><input type="text" id="llmKey" placeholder="可选" /></div>
+              <div><label class="label" for="llmModel">模型名</label><input type="text" id="llmModel" placeholder="gpt-4o-mini" /></div>
+            </div>
+            <div class="controls" style="margin-top:10px;">
+              <button id="saveLlmConfig" class="btn small">保存</button>
+              <button id="clearLlmConfig" class="btn small">清除</button>
+              <span id="llmConfigHint" class="hint" style="text-align:left;margin-left:auto;">本地模式</span>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="num">B</div>
+          <div>
+            <h3>对话如何工作</h3>
+            <p class="desc">四种模式，随你选择。</p>
+          </div>
+        </div>
+        <div class="steps" style="counter-reset:none;">
+          <div class="step"><div class="n" style="counter-increment:none;">1</div><div><h4>听你说</h4><p>麦克风把你的话转成文字，作为本轮对话内容。</p></div></div>
+          <div class="step"><div class="n" style="counter-increment:none;">2</div><div><h4>理解与回应</h4><p>本地引擎根据内容生成回复；若配置了大模型，则由云端生成更自然的回答。</p></div></div>
+          <div class="step"><div class="n" style="counter-increment:none;">3</div><div><h4>读给你听</h4><p>回复附带一个推测的情绪标签，并用当前选定的音色朗读出来。</p></div></div>
+          <div class="step"><div class="n" style="counter-increment:none;">4</div><div><h4>继续交谈</h4><p>无需重复点按，说完一轮后再次开口即可继续对话。</p></div></div>
+        </div>
+        <p class="hint" id="chatModeNote" style="text-align:left;margin-top:16px;">当前：本地对话模式（无需联网、无需密钥）</p>
+      </section>
+    </div>
+  </section>
+
   <!-- ========== 文本工具 ========== -->
   <section class="section" id="tools">
     <div class="section-title">
-      <span class="idx">02 / TOOLKIT</span>
+      <span class="idx">04 / TOOLKIT</span>
       <h2>文本小工具</h2>
       <p>朗读之前，先把文字整理干净。这里的每个操作都即时生效于左侧的朗读文本。</p>
     </div>
@@ -479,7 +713,7 @@
   <!-- ========== 朗读素材库 ========== -->
   <section class="section" id="library">
     <div class="section-title">
-      <span class="idx">03 / LIBRARY</span>
+      <span class="idx">05 / LIBRARY</span>
       <h2>朗读素材库</h2>
       <p>几段不同风格的短文，随手点开，送入朗读框或直接试听。</p>
     </div>
@@ -544,7 +778,7 @@
   <!-- ========== 跟读练习 ========== -->
   <section class="section" id="shadow">
     <div class="section-title">
-      <span class="idx">04 / PRACTICE</span>
+      <span class="idx">06 / PRACTICE</span>
       <h2>跟读练习</h2>
       <p>照着示范句读一遍，看看你的发音与原文有多贴近。</p>
     </div>
@@ -593,7 +827,7 @@
   <!-- ========== 历史记录 ========== -->
   <section class="section" id="history">
     <div class="section-title">
-      <span class="idx">05 / HISTORY</span>
+      <span class="idx">07 / HISTORY</span>
       <h2>历史记录</h2>
       <p>保存在本机浏览器中，刷新页面也不会丢失，可随时取回或删除。</p>
     </div>
@@ -611,7 +845,7 @@
   <!-- ========== 使用指南 ========== -->
   <section class="section" id="guide">
     <div class="section-title">
-      <span class="idx">06 / GUIDE</span>
+      <span class="idx">08 / GUIDE</span>
       <h2>使用指南</h2>
       <p>六步上手，让声音与文字顺畅流转。</p>
     </div>
@@ -666,7 +900,7 @@
   <!-- ========== 常见问题 ========== -->
   <section class="section" id="faq">
     <div class="section-title">
-      <span class="idx">07 / FAQ</span>
+      <span class="idx">09 / FAQ</span>
       <h2>常见问题</h2>
       <p>关于隐私、兼容性与使用效果的解答。</p>
     </div>
@@ -717,7 +951,7 @@
   <!-- ========== 多语言短语库 ========== -->
   <section class="section" id="phrases-i18n">
     <div class="section-title">
-      <span class="idx">08 / PHRASES</span>
+      <span class="idx">10 / PHRASES</span>
       <h2>多语言短语库</h2>
       <p>中、英、日三种常用表达，点击即送入朗读，顺带练练发音。</p>
     </div>
@@ -758,7 +992,7 @@
   <!-- ========== 常见使用场景 ========== -->
   <section class="section" id="scenes">
     <div class="section-title">
-      <span class="idx">09 / SCENES</span>
+      <span class="idx">11 / SCENES</span>
       <h2>常见使用场景</h2>
       <p>同一套工具，在不同场合各有各的用法。</p>
     </div>
@@ -799,7 +1033,7 @@
   <!-- ========== 快捷键与技巧 ========== -->
   <section class="section" id="tips">
     <div class="section-title">
-      <span class="idx">11 / TIPS</span>
+      <span class="idx">13 / TIPS</span>
       <h2>快捷键与技巧</h2>
       <p>几个顺手的小操作，让使用更省力。</p>
     </div>
@@ -847,7 +1081,7 @@
   <!-- ========== 声音实验室 ========== -->
   <section class="section" id="lab">
     <div class="section-title">
-      <span class="idx">10 / LAB</span>
+      <span class="idx">12 / LAB</span>
       <h2>声音实验室</h2>
       <p>同一句话，三种参数，点一下就能听出差别。</p>
     </div>
@@ -878,7 +1112,7 @@
   <!-- ========== 语音小知识 ========== -->
   <section class="section" id="knowledge">
     <div class="section-title">
-      <span class="idx">12 / KNOWLEDGE</span>
+      <span class="idx">14 / KNOWLEDGE</span>
       <h2>语音小知识</h2>
       <p>几句关于声音与文字的常识，帮助你用得更顺手。</p>
     </div>
@@ -919,7 +1153,7 @@
   <!-- ========== 术语小词典 ========== -->
   <section class="section" id="glossary">
     <div class="section-title">
-      <span class="idx">13 / GLOSSARY</span>
+      <span class="idx">15 / GLOSSARY</span>
       <h2>术语小词典</h2>
       <p>几个常被问到的词，用一句话说清楚。</p>
     </div>
@@ -943,7 +1177,7 @@
   <!-- ========== 关于回声 ========== -->
   <section class="section" id="about">
     <div class="section-title">
-      <span class="idx">14 / ABOUT</span>
+      <span class="idx">16 / ABOUT</span>
       <h2>关于回声</h2>
       <p>为什么做它，以及它是怎样被做出来的。</p>
     </div>
@@ -970,7 +1204,7 @@
   <!-- ========== 隐私与兼容性 ========== -->
   <section class="section" id="privacy">
     <div class="section-title">
-      <span class="idx">15 / NOTES</span>
+      <span class="idx">17 / NOTES</span>
       <h2>隐私与兼容性</h2>
       <p>关于数据处理方式与浏览器支持情况。</p>
     </div>
@@ -1020,6 +1254,100 @@
     var d=new Date();
     function p(n){return (n<10?'0':'')+n;}
     return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+  }
+
+  /* ---------- 情绪与状态分析（基于文字特征的启发式推测） ---------- */
+  var EMOTION_LEX={
+    joy:['开心','高兴','快乐','哈哈','太好了','棒','棒极了','喜欢','太棒','美好','幸福','笑','惊喜',' yay','赞','nice'],
+    sadness:['难过','伤心','失落','遗憾','可惜','想哭','孤独','寂寞','想念','怀念','唉','可惜了','心酸'],
+    anger:['生气','愤怒','气死','讨厌','烦','可恶','气人','抓狂','受不了','该死','混蛋','愤怒'],
+    fear:['害怕','担心','焦虑','紧张','不安','恐慌','惊吓','吓','忧虑','顾虑','怵'],
+    surprise:['居然','竟然','没想到','震惊','哇','天哪','难以置信','居然这样','惊讶'],
+    calm:['还好','平静','放松','还好吧','一般','还好啦','无所谓','淡定','随便','都行'],
+    tired:['累','疲惫','好累','困','疲惫','疲劳','累死了','撑不住','熬夜','加班'],
+    excited:['兴奋','期待','激动','太期待','等不及','冲','加油','冲鸭','火热'],
+    love:['爱','喜欢你','爱你','亲爱的','想你','么么','抱抱','温暖'],
+    gratitude:['谢谢','感谢','多谢','辛苦了','thanks','感恩']
+  };
+  function analyzeEmotion(text){
+    var t=(text||'').toLowerCase();
+    var scores={};
+    Object.keys(EMOTION_LEX).forEach(function(k){
+      var s=0;
+      EMOTION_LEX[k].forEach(function(w){ if(t.indexOf(w.toLowerCase())>=0) s++; });
+      scores[k]=s;
+    });
+    var tone, toneSub, emoji, emoName='平静', emoColor='';
+    // 语气判断
+    if(/[？?]/.test(t)) { tone='疑问'; toneSub='话里带着疑问或探询'; }
+    else if(/[！!]/.test(t)) { tone='感叹'; toneSub='语气强烈、情绪外露'; }
+    else if(/(吗|呢|吧|好不好|行不行|可以吗)/.test(t)) { tone='商量'; toneSub='语气缓和、带有征询'; }
+    else { tone='陈述'; toneSub='平实地表达内容'; }
+    // 主导情绪
+    var sorted=Object.keys(scores).sort(function(a,b){return scores[b]-scores[a];});
+    var top=sorted[0], topScore=scores[top];
+    var map={
+      joy:['愉快','😊','检测到你话里有明显的开心与喜悦'],
+      sadness:['低落','😔','文字中流露出一些失落或难过'],
+      anger:['不满','😠','语气里有生气或烦躁的迹象'],
+      fear:['担忧','😟','似乎带着担心或不安'],
+      surprise:['惊讶','😲','话里有意外或惊讶的成分'],
+      calm:['平和','😌','整体语气平静、放松'],
+      tired:['疲惫','😴','提到疲惫，可能有些劳累'],
+      excited:['兴奋','🤩','充满期待与兴奋感'],
+      love:['温情','🥰','带有亲近与喜爱的表达'],
+      gratitude:['感谢','🙏','表达了谢意与认可']
+    };
+    if(topScore>0 && map[top]){ emoName=map[top][0]; emoji=map[top][1]; emoColor=map[top][2]; }
+    else { emoName='平静'; emoji='🙂'; emoColor='暂未发现强烈的情绪词'; }
+    // 表达倾向
+    var len=t.replace(/\s/g,'').length;
+    var q=(t.match(/[？?]/g)||[]).length, e=(t.match(/[！!]/g)||[]).length;
+    var tendency, tendencySub;
+    if(e>=2){ tendency='强烈'; tendencySub='多处感叹，表达投入'; }
+    else if(q>=2){ tendency='好奇'; tendencySub='连续提问，求知欲强'; }
+    else if(len>60){ tendency='详述'; tendencySub='内容较长，叙述充分'; }
+    else if(len<=12){ tendency='简洁'; tendencySub='言简意赅'; }
+    else { tendency='平和'; tendencySub='表达适中、自然'; }
+    // 可能状态
+    var state, stateSub;
+    if(scores.tired>=1){ state='可能疲惫'; stateSub='出现疲劳相关词汇'; }
+    else if(scores.excited>=1||scores.joy>=2){ state='状态不错'; stateSub='情绪积极、精力较好'; }
+    else if(scores.fear>=1||scores.anger>=1){ state='略有压力'; stateSub='可能有情绪波动'; }
+    else if(scores.sadness>=1){ state='略显低落'; stateSub='情绪偏沉静'; }
+    else { state='平稳'; stateSub='未发现明显状态线索'; }
+    // 关键词标签
+    var tags=[];
+    Object.keys(scores).forEach(function(k){
+      if(scores[k]>0){
+        EMOTION_LEX[k].forEach(function(w){ if(t.indexOf(w.toLowerCase())>=0 && tags.indexOf(w)<0 && tags.length<10) tags.push(w); });
+      }
+    });
+    return {emoji:emoji,emoName:emoName,emoColor:emoColor,topScore:topScore,tone:tone,toneSub:toneSub,
+            tendency:tendency,tendencySub:tendencySub,state:state,stateSub:stateSub,tags:tags};
+  }
+  function renderEmotion(text){
+    var body=$('emotionBody'), grid=$('insightGrid'), tagsBox=$('emotionTags');
+    if(!body) return;
+    if(!text || !text.trim()){
+      body.style.display=''; grid.style.display='none'; tagsBox.innerHTML='';
+      body.innerHTML='<div class="emotion-empty">说话后，这里会实时分析你话里的情绪、语气与可能的状态。</div>';
+      return;
+    }
+    body.style.display='none'; grid.style.display='grid';
+    var r=analyzeEmotion(text);
+    body.innerHTML='<div class="emotion-main"><div class="emoji-badge"><span>'+r.emoji+'</span></div>'+
+      '<div class="emotion-desc"><b>当前情绪倾向：'+r.emoName+'</b>'+
+      '<p>'+r.emoColor+'</p><div class="meter"><i style="width:'+Math.min(100,20+r.topScore*25)+'%"></i></div></div></div>';
+    $('toneVal').textContent=r.tone; $('toneSub').textContent=r.toneSub;
+    $('tendencyVal').textContent=r.tendency; $('tendencySub').textContent=r.tendencySub;
+    $('stateVal').textContent=r.state; $('stateSub').textContent=r.stateSub;
+    tagsBox.innerHTML='';
+    if(r.tags.length){
+      var lbl=document.createElement('span'); lbl.className='etag'; lbl.style.border='none'; lbl.style.background='transparent';
+      lbl.textContent='捕捉到的词：'; tagsBox.appendChild(lbl);
+      r.tags.forEach(function(w,i){ var e=document.createElement('span'); e.className='etag'+(i<3?' warm':''); e.textContent=w; tagsBox.appendChild(e); });
+    }
   }
 
   /* ---------- 浏览器能力提示 ---------- */
@@ -1120,6 +1448,7 @@
     transcript.scrollTop=transcript.scrollHeight;
     var has=!!full;
     toSpeak.disabled=!has; copyRec.disabled=!has; saveRec.disabled=!has;
+    renderEmotion(full);
   }
   function initRecognition(){
     recognition=new SR();
@@ -1210,21 +1539,45 @@
   var volume=$('volume'), volumeVal=$('volumeVal');
   var speakBtn=$('speak'), pauseBtn=$('pause'), stopBtn=$('stop'), saveSpeak=$('saveSpeak'), speakHint=$('speakHint');
   var voices=[];
+  function isNaturalVoice(v){
+    var n=(v&&v.name||'').toLowerCase();
+    return /neural|natural|naturalvoice|晓晓|晓依|云希|云健|xiaoxiao|yunxi|huihui|tingting|google 普通话|samantha|enhanced|premium/.test(n);
+  }
   function loadVoices(){
     voices=synth.getVoices()||[];
     var zh=voices.filter(function(v){return /^zh/i.test(v.lang);});
     var others=voices.filter(function(v){return !/^zh/i.test(v.lang);});
+    // 自然音色优先
+    function rank(a,b){ return (isNaturalVoice(b)?1:0)-(isNaturalVoice(a)?1:0); }
+    zh.sort(rank); others.sort(rank);
     var sorted=zh.concat(others);
+    var prev=voiceSelect.value;
     voiceSelect.innerHTML='';
     if(!sorted.length){
       var o=document.createElement('option'); o.textContent='浏览器默认声音'; o.value=''; voiceSelect.appendChild(o);
     }
+    var naturalIdx=-1;
     sorted.forEach(function(v,i){
       var o=document.createElement('option');
-      o.value=v.name; o.textContent=v.name+' · '+(v.lang||'');
+      o.value=v.name; o.textContent=(isNaturalVoice(v)?'★ ':'')+v.name+' · '+(v.lang||'');
       voiceSelect.appendChild(o);
-      if(/^zh/i.test(v.lang) && voiceSelect.selectedIndex===0){ voiceSelect.selectedIndex=i; }
+      if(naturalIdx<0 && /^zh/i.test(v.lang) && isNaturalVoice(v)) naturalIdx=i;
     });
+    // 恢复上次选择，否则选自然音色，否则选中文
+    if(prev && sorted.some(function(v){return v.name===prev;})) voiceSelect.value=prev;
+    else if(naturalIdx>=0) voiceSelect.selectedIndex=naturalIdx;
+    else { var zi=sorted.findIndex(function(v){return /^zh/i.test(v.lang);}); if(zi>=0) voiceSelect.selectedIndex=zi; }
+    updateQualityBadge();
+  }
+  function currentVoice(){ return voices.find(function(x){return x.name===voiceSelect.value;}); }
+  function updateQualityBadge(){
+    var badge=$('qualityBadge'); if(!badge) return;
+    var v=currentVoice();
+    if(v && isNaturalVoice(v)){
+      badge.textContent='神经自然音色 ★'; badge.className='quality-badge natural';
+    }else{
+      badge.textContent='原生音色'; badge.className='quality-badge';
+    }
   }
   if(synth){ loadVoices(); if(typeof synth.onvoiceschanged!=='undefined'){ synth.onvoiceschanged=loadVoices; } }
 
@@ -1233,25 +1586,47 @@
   }
   function buildUtterance(text){
     var u=new SpeechSynthesisUtterance(text);
-    if(voiceSelect.value){
-      var v=voices.find(function(x){return x.name===voiceSelect.value;});
-      if(v){ u.voice=v; u.lang=v.lang; }
-    }
+    var v=currentVoice();
+    if(v){ u.voice=v; u.lang=v.lang; }
     u.rate=parseFloat(rate.value);
     u.pitch=parseFloat(pitch.value);
     u.volume=parseFloat(volume.value);
     return u;
   }
+  // 场景对语气参数的微调
+  var sceneTune={plain:{r:0,p:0},news:{r:0.1,p:0.02},story:{r:-0.12,p:-0.05},teach:{r:-0.06,p:0.03},notice:{r:0.05,p:0}};
+  var currentScene='plain';
+  function speakLong(text){
+    // 按停顿强度把文本切成短句，逐句朗读以获得自然的停顿感
+    synth.cancel();
+    var boundary=parseFloat($('boundary').value);
+    setPlaying(true);
+    var parts;
+    if(boundary<=0.08){ parts=[text]; }
+    else{ parts=text.replace(/([，。！？、；：,.!?;:])/g,'$1\u0001').split('\u0001').filter(function(x){return x.trim();}); }
+    if(!parts.length) parts=[text];
+    var i=0;
+    (function next(){
+      if(i>=parts.length){ setPlaying(false); speakHint.textContent='朗读完成'; return; }
+      var u=buildUtterance(parts[i]);
+      var tune=sceneTune[currentScene]||sceneTune.plain;
+      u.rate=Math.max(0.1,u.rate+tune.r);
+      u.pitch=Math.max(0,u.pitch+tune.p);
+      u.onend=function(){
+        i++;
+        if(i<parts.length && boundary>0.08) setTimeout(next, Math.round(boundary*260));
+        else next();
+      };
+      u.onerror=function(){ setPlaying(false); speakHint.textContent='朗读出错'; };
+      synth.speak(u);
+    })();
+  }
   speakBtn.addEventListener('click',function(){
     if(!synth){ speakHint.textContent='浏览器不支持语音合成'; return; }
     var text=textInput.value.trim();
     if(!text){ speakHint.textContent='请先写下要朗读的文字'; return; }
-    synth.cancel();
-    var u=buildUtterance(text);
-    u.onstart=function(){ setPlaying(true); speakHint.textContent='正在朗读……'; };
-    u.onend=function(){ setPlaying(false); speakHint.textContent='朗读完成'; };
-    u.onerror=function(e){ setPlaying(false); speakHint.textContent='朗读出错：'+e.error; };
-    synth.speak(u);
+    speakHint.textContent='正在朗读……';
+    speakLong(text);
   });
   pauseBtn.addEventListener('click',function(){
     if(!synth) return;
@@ -1268,6 +1643,41 @@
   rate.addEventListener('input',function(){ rateVal.textContent=parseFloat(rate.value).toFixed(1)+'×'; });
   pitch.addEventListener('input',function(){ pitchVal.textContent=parseFloat(pitch.value).toFixed(1); });
   volume.addEventListener('input',function(){ volumeVal.textContent=Math.round(parseFloat(volume.value)*100)+'%'; });
+  $('boundary').addEventListener('input',function(){
+    var b=parseFloat(this.value);
+    $('boundaryVal').textContent=b<=0.08?'紧凑':b<=0.35?'自然':b<=0.7?'舒缓':'很慢';
+  });
+  voiceSelect.addEventListener('change',updateQualityBadge);
+
+  // 情感语气分段
+  $('emotionVoice').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    Array.prototype.forEach.call(this.querySelectorAll('button'),function(x){x.classList.remove('on');});
+    b.classList.add('on');
+    rate.value=b.dataset.rate; pitch.value=b.dataset.pitch;
+    rateVal.textContent=parseFloat(b.dataset.rate).toFixed(1)+'×';
+    pitchVal.textContent=parseFloat(b.dataset.pitch).toFixed(1);
+    speakHint.textContent='语气设为「'+b.textContent+'」，可再微调语速音调';
+  });
+  // 实际应用场景
+  $('ttsScene').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    Array.prototype.forEach.call(this.querySelectorAll('button'),function(x){x.classList.remove('on');});
+    b.classList.add('on');
+    currentScene=b.dataset.scene;
+    var examples={
+      news:'【新闻播报】今日要闻汇总：本市轨道交通新线路将于下月正式开通，届时将连接三个主要城区，市民出行更加便利。',
+      story:'【故事讲述】从前，在一座很远的森林里，住着一只爱唱歌的小鸟。每天清晨，它都用歌声叫醒沉睡的动物们。',
+      teach:'【知识讲解】我们先从一个简单的问题开始：为什么天空是蓝色的？这是因为阳光穿过大气层时，蓝色光更容易被散射。',
+      notice:'【通知公告】请注意，本周五下午三点将在会议室召开全体会议，请各位提前安排好时间，准时参加。'
+    };
+    if(examples[currentScene]){
+      textInput.value=examples[currentScene]; updateStats();
+      speakHint.textContent='已载入「'+b.textContent+'」示例，可直接朗读或改写';
+    }else{
+      speakHint.textContent='自由朗读模式，可输入任意文字';
+    }
+  });
 
   /* ---------- 场景预设 ---------- */
   var presets=$('presets');
@@ -1450,6 +1860,81 @@
     });
   }
 
+  /* ---------- 自然音色扫描引擎 ---------- */
+  var scanBtn=$('scanVoices'), voiceListEl=$('voiceList'), voiceCountEl=$('voiceCount'), useBestBtn=$('useBestVoice');
+  var naturalVoices=[];
+  function renderVoiceList(){
+    if(!voiceListEl) return;
+    voiceListEl.innerHTML='';
+    if(!voices.length){
+      voiceListEl.innerHTML='<div class="empty">没有检测到语音，请确认系统已安装语音包，或稍后重试。</div>';
+      voiceCountEl.textContent='检测到 0 种语音';
+      return;
+    }
+    naturalVoices=voices.filter(function(v){return /^zh/i.test(v.lang)&&isNaturalVoice(v);});
+    if(!naturalVoices.length) naturalVoices=voices.filter(isNaturalVoice);
+    voiceCountEl.textContent='检测到 '+voices.length+' 种语音'+(naturalVoices.length?('，其中 '+naturalVoices.length+' 种为自然音色'):'');
+    useBestBtn.disabled=!naturalVoices.length;
+    voices.forEach(function(v){
+      var nat=isNaturalVoice(v);
+      var row=document.createElement('div');
+      row.className='insight-cell';
+      row.style.display='flex'; row.style.alignItems='center'; row.style.justifyContent='space-between'; row.style.gap='10px';
+      var info=document.createElement('div');
+      info.style.minWidth='0';
+      info.innerHTML='<div class="v" style="font-size:14px;'+(nat?'color:var(--clay);':'')+'">'+(nat?'★ ':'')+escapeHtml(v.name)+'</div>'+
+        '<div class="s">'+(v.lang||'未知语言')+' · '+(nat?'接近真人的神经音色':'系统标准音色')+'</div>';
+      var btn=document.createElement('button');
+      btn.className='btn small'+(nat?' clay':''); btn.textContent='使用';
+      btn.addEventListener('click',function(){
+        voiceSelect.value=v.name; updateQualityBadge();
+        $('voiceScanHint').textContent='已选用「'+v.name+'」，回到工作台即可朗读';
+        document.getElementById('studio').scrollIntoView({behavior:'smooth'});
+      });
+      row.appendChild(info); row.appendChild(btn);
+      voiceListEl.appendChild(row);
+    });
+  }
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  if(scanBtn){
+    scanBtn.addEventListener('click',function(){
+      if(!synth){ voiceScanHint.textContent='浏览器不支持语音合成'; return; }
+      loadVoices();
+      // 部分浏览器首次需触发才能加载完整列表
+      setTimeout(function(){ voices=synth.getVoices()||[]; loadVoices(); renderVoiceList(); },250);
+      renderVoiceList();
+    });
+    useBestBtn.addEventListener('click',function(){
+      if(!naturalVoices.length) return;
+      var best=naturalVoices[0];
+      voiceSelect.value=best.name; updateQualityBadge();
+      $('voiceScanHint').textContent='已自动应用最佳自然音色：'+best.name;
+    });
+    if(synth && typeof synth.onvoiceschanged!=='undefined'){
+      var orig=synth.onvoiceschanged;
+      synth.onvoiceschanged=function(){ if(typeof orig==='function') orig(); loadVoices(); renderVoiceList(); };
+    }
+  }
+
+  /* ---------- TTS 云端配置（仅本地保存） ---------- */
+  function loadCfg(key){ try{ return JSON.parse(localStorage.getItem(key)||'null'); }catch(e){ return null; } }
+  function saveCfg(key,val){ try{ localStorage.setItem(key,JSON.stringify(val)); }catch(e){} }
+  var ttsCfg=loadCfg('echo_tts_config');
+  if(ttsCfg){
+    $('ttsEndpoint').value=ttsCfg.endpoint||''; $('ttsKey').value=ttsCfg.key||'';
+    $('ttsConfigHint').textContent='已配置云端音色';
+  }
+  $('saveTtsConfig').addEventListener('click',function(){
+    ttsCfg={endpoint:$('ttsEndpoint').value.trim(),key:$('ttsKey').value.trim()};
+    saveCfg('echo_tts_config',ttsCfg);
+    $('ttsConfigHint').textContent=(ttsCfg.endpoint&&ttsCfg.key)?'已保存（仅本地）':'已保存';
+  });
+  $('clearTtsConfig').addEventListener('click',function(){
+    localStorage.removeItem('echo_tts_config');
+    $('ttsEndpoint').value=''; $('ttsKey').value='';
+    $('ttsConfigHint').textContent='未配置';
+  });
+
   /* ---------- 声音实验室 ---------- */
   var labText=$('labText'), labHint=$('labHint');
   if(labText){
@@ -1473,6 +1958,142 @@
       });
     });
   }
+
+  /* ---------- 实时 AI 对话 ---------- */
+  var chatWindow=$('chatWindow'), chatInput=$('chatInput'), chatSend=$('chatSend');
+  var chatMic=$('chatMic'), chatHint=$('chatHint'), chatAutoSpeak=$('chatAutoSpeak');
+  var chatCtx=[]; // 对话上下文 [{role,content}]
+
+  // 本地对话引擎：基于关键词的启发式回复
+  function localReply(input){
+    var t=(input||'').toLowerCase();
+    var emo=analyzeEmotion(input);
+    var prefix='';
+    if(emo.emoName!=='平静') prefix='我感觉到你此刻'+emo.emoName+'，';
+    var reply;
+    if(/(你好|您好|嗨|hi|hello|早上好|晚上好)/.test(t)) reply='你好呀！很高兴和你聊天。今天有什么想说的吗？';
+    else if(/(叫什么|你是谁|名字)/.test(t)) reply='我是回声，一个住在你浏览器里的小助手。我可以陪你聊天，也可以帮你把话读出来。';
+    else if(/(谢谢|感谢)/.test(t)) reply='不客气，这是我应该做的。还有什么我能帮你的吗？';
+    else if(/(再见|拜拜|再见吧|bye)/.test(t)) reply='再见啦，祝你有愉快的一天。想聊天时随时回来找我。';
+    else if(/(天气|下雨|晴)/.test(t)) reply='天气会影响心情呢。我这里看不到实时天气，不过愿你头顶是一片好天气。';
+    else if(/(累|疲惫|困|疲劳)/.test(t)) reply='听起来你有点累了。不妨停下来深呼吸几次，休息一下永远不嫌多。';
+    else if(/(开心|高兴|快乐|棒)/.test(t)) reply='真为你高兴！把这份好心情多留一会儿，也欢迎讲给我听。';
+    else if(/(难过|伤心|失落|想哭)/.test(t)) reply='我在这儿陪着你。难过的时候不用急，慢慢说，我认真听。';
+    else if(/(焦虑|担心|紧张|压力)/.test(t)) reply='我理解这种感觉。试着把注意力放到眼前能做的一件小事上，一步一步来。';
+    else if(/(你是.*吗|真的吗|为什么|怎么办|如何)/.test(t)) reply='这是个好问题。我可以陪你一起想——不过我此刻用的是本地模式，若要更聪明的回答，可以在下方接入大模型。';
+    else if(/(聊天|陪我|无聊|说说)/.test(t)) reply='好呀。你最近在读什么、看什么，或者有什么有趣的小发现吗？';
+    else if(/(吃|饭|饿)/.test(t)) reply='好好吃饭很重要哦。忙归忙，别忘了照顾自己。';
+    else if(/(时间|几点|日期)/.test(t)) reply='现在的时间是 '+now()+'。';
+    else if(t.length<=3) reply='嗯？可以再多说一点吗，我想听清楚。';
+    else reply='我听到你说的是「'+input+'」。'+(prefix||'')+'能再多讲讲吗，我在认真听。';
+    return {text:reply,mood:emo.emoName==='平静'?'平静 · 友好':emo.emoName+' · 共情'};
+  }
+
+  // 云端大模型回复（若已配置）
+  async function llmReply(input){
+    var cfg=loadCfg('echo_llm_config');
+    if(!cfg || !cfg.endpoint || !cfg.key) return null;
+    var messages=chatCtx.concat([{role:'user',content:input}]);
+    var res=await fetch(cfg.endpoint,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.key},
+      body:JSON.stringify({model:cfg.model||'gpt-4o-mini',messages:messages,temperature:0.7})
+    });
+    var data=await res.json();
+    var text=data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    return text?{text:text,mood:'平静 · 友好'}:null;
+  }
+
+  function appendMsg(role,text,mood){
+    var wrap=document.createElement('div');
+    wrap.className='msg '+role;
+    var av=document.createElement('div'); av.className='avatar'; av.textContent=role==='user'?'我':'AI';
+    var bub=document.createElement('div'); bub.className='bubble';
+    var span=document.createElement('span'); span.textContent=text; bub.appendChild(span);
+    if(mood){ var m=document.createElement('span'); m.className='mood'; m.textContent=mood; bub.appendChild(m); }
+    wrap.appendChild(av); wrap.appendChild(bub);
+    chatWindow.appendChild(wrap);
+    chatWindow.scrollTop=chatWindow.scrollHeight;
+  }
+  function speakChat(text){
+    if(!chatAutoSpeak.checked || !synth) return;
+    synth.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    var v=currentVoice(); if(v){ u.voice=v; u.lang=v.lang; }
+    u.rate=parseFloat(rate.value); u.pitch=parseFloat(pitch.value); u.volume=parseFloat(volume.value);
+    synth.speak(u);
+  }
+  function sendChat(text){
+    text=(text||'').trim(); if(!text) return;
+    appendMsg('user',text);
+    chatCtx.push({role:'user',content:text});
+    if(chatCtx.length>12) chatCtx=chatCtx.slice(-12);
+    chatHint.textContent='对方正在思考……';
+    var cfg=loadCfg('echo_llm_config');
+    var useAI=cfg&&cfg.endpoint&&cfg.key;
+    var handle=function(reply){
+      reply=reply||localReply(text);
+      appendMsg('ai',reply.text,reply.mood);
+      chatCtx.push({role:'assistant',content:reply.text});
+      speakChat(reply.text);
+      chatHint.textContent=useAI?'云端 AI 已回复':'本地对话已回复';
+    };
+    if(useAI){
+      llmReply(text).then(function(r){ handle(r); }).catch(function(){ handle(localReply(text)); chatHint.textContent='云端失败，已用本地回复'; });
+    }else{
+      setTimeout(function(){ handle(localReply(text)); },350);
+    }
+  }
+  chatSend.addEventListener('click',function(){ sendChat(chatInput.value); chatInput.value=''; });
+  chatInput.addEventListener('keydown',function(e){ if(e.key==='Enter'){ sendChat(chatInput.value); chatInput.value=''; } });
+  $('chatClear').addEventListener('click',function(){
+    chatWindow.innerHTML='<div class="msg ai"><div class="avatar">AI</div><div class="bubble">对话已清空。我们重新开始吧。<span class="mood">平静 · 友好</span></div></div>';
+    chatCtx=[]; chatHint.textContent='对话已清空';
+  });
+
+  // 对话麦克风：点击说话，识别后自动发送
+  var chatRec=null, chatRecOn=false;
+  function initChatRec(){
+    chatRec=new SR();
+    chatRec.lang=recLang.value||'zh-CN';
+    chatRec.interimResults=false;
+    chatRec.continuous=false;
+    chatRec.onstart=function(){ chatRecOn=true; chatMic.classList.add('recording'); chatHint.textContent='正在听你说……'; };
+    chatRec.onresult=function(e){
+      var t=''; for(var i=0;i<e.results.length;i++){ t+=e.results[i][0].transcript; }
+      if(t.trim()){ chatInput.value=t; sendChat(t); chatInput.value=''; }
+    };
+    chatRec.onerror=function(e){
+      chatHint.textContent=e.error==='network'?'识别服务无法连接，请改用 Edge 或手动输入文字':'识别出错：'+e.error;
+    };
+    chatRec.onend=function(){ chatRecOn=false; chatMic.classList.remove('recording'); };
+  }
+  chatMic.addEventListener('click',function(){
+    if(!SR){ chatHint.textContent='浏览器不支持语音识别，请手动输入'; return; }
+    if(chatRecOn){ try{chatRec.stop();}catch(e){} return; }
+    initChatRec();
+    try{ chatRec.start(); }catch(e){ chatHint.textContent='启动失败：'+e.message; }
+  });
+
+  // 大模型配置
+  var llmCfg=loadCfg('echo_llm_config');
+  function updateLlmHint(){
+    var c=loadCfg('echo_llm_config');
+    var on=c&&c.endpoint&&c.key;
+    $('llmConfigHint').textContent=on?'已接入云端 AI':'本地模式';
+    $('chatModeNote').textContent=on?'当前：云端 AI 模式（已接入大模型）':'当前：本地对话模式（无需联网、无需密钥）';
+    if(on){ $('llmEndpoint').value=c.endpoint; $('llmKey').value=c.key; $('llmModel').value=c.model||''; }
+  }
+  updateLlmHint();
+  $('saveLlmConfig').addEventListener('click',function(){
+    saveCfg('echo_llm_config',{endpoint:$('llmEndpoint').value.trim(),key:$('llmKey').value.trim(),model:$('llmModel').value.trim()});
+    updateLlmHint();
+  });
+  $('clearLlmConfig').addEventListener('click',function(){
+    localStorage.removeItem('echo_llm_config');
+    $('llmEndpoint').value=''; $('llmKey').value=''; $('llmModel').value='';
+    updateLlmHint();
+  });
 
 })();
 </script>
