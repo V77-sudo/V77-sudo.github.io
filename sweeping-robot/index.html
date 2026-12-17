@@ -159,8 +159,89 @@ section{padding:78px 0;border-top:1px solid var(--line)}
 .game-msg.win{color:#4F9A72;font-size:16px}
 .game-tip{text-align:center;font-size:12px;color:var(--dim);margin-top:6px}
 footer{border-top:1px solid var(--line);padding:40px 0;color:var(--dim);font-size:13px}
+.foot-map{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;font-size:12.5px}
+.foot-map b{display:block;color:#5A3E28;font-size:13px;margin-bottom:10px}
+.foot-map a{display:block;color:var(--mut);padding:3px 0;transition:.2s}
+.foot-map a:hover{color:var(--or2)}
+.foot-map span{display:block;line-height:1.7}
 .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 .foot-in a{color:var(--or2);font-weight:600}
+.sub-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:46px 0 18px}
+.sub-hd h3{font-size:23px;color:#5A3E28;letter-spacing:-.3px}
+.sub-hd .sh-no{font-size:12px;color:var(--or2);font-weight:800;letter-spacing:2px}
+.sub-hd p{font-size:13px;color:var(--dim);flex:1 1 260px;text-align:right}
+.tbl-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 6px 18px rgba(160,110,70,.06)}
+table.dt{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
+table.dt th{background:var(--panel2);color:#5A3E28;font-weight:800;text-align:left;padding:13px 14px;border-bottom:1px solid var(--line2);white-space:nowrap}
+table.dt td{padding:12px 14px;border-bottom:1px dashed var(--line);color:var(--mut);vertical-align:top}
+table.dt tr:last-child td{border-bottom:none}
+table.dt tbody tr:hover td{background:rgba(243,196,106,.08)}
+table.dt td b{color:var(--txt)}
+.pill{display:inline-block;font-size:11px;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+.pill.g{background:rgba(121,192,155,.16);color:#4F9A72}.pill.o{background:rgba(238,149,88,.18);color:var(--or2)}
+.pill.s{background:rgba(123,180,214,.18);color:#4E88AE}.pill.p{background:rgba(240,166,164,.22);color:#C9706E}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.fl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative;box-shadow:0 6px 18px rgba(160,110,70,.06)}
+.fl .n{font-size:12px;font-weight:800;color:var(--or2);letter-spacing:1px;margin-bottom:8px}
+.fl h5{font-size:15px;color:#5A3E28;margin-bottom:6px}.fl p{font-size:12px;color:var(--mut);line-height:1.6}
+.fl::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--or);font-size:18px;font-weight:800;z-index:2}
+.fl:last-child::after{display:none}
+.acc{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden}
+.acc>button{width:100%;text-align:left;padding:16px 20px;background:none;border:none;cursor:pointer;font-size:15px;font-weight:700;color:#5A3E28;display:flex;justify-content:space-between;align-items:center}
+.acc>button:hover{background:var(--panel2)}
+.acc>button span.ar{color:var(--or2);transition:transform .25s}
+.acc.open>button span.ar{transform:rotate(90deg)}
+.acc .body{display:none;padding:0 20px 18px;font-size:14px;color:var(--mut);line-height:1.8}
+.acc.open .body{display:block}
+.acc .body code{background:var(--panel2);border:1px solid var(--line);padding:2px 6px;border-radius:5px;font-size:12px;color:var(--or2)}
+.chk{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.chk-i{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 17px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:.2s}
+.chk-i:hover{border-color:var(--or)}
+.chk-i.done{background:rgba(121,192,155,.10);border-color:rgba(121,192,155,.5)}
+.chk-i .box{width:20px;height:20px;flex:none;border:2px solid var(--line2);border-radius:6px;display:grid;place-items:center;font-size:12px;color:#fff;margin-top:2px}
+.chk-i.done .box{background:var(--mint);border-color:var(--mint)}
+.chk-i h5{font-size:14px;color:#5A3E28;margin-bottom:3px}.chk-i p{font-size:12px;color:var(--mut)}
+.gloss{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.gl{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}
+.gl .t{font-size:15px;font-weight:800;color:#5A3E28;margin-bottom:6px}
+.gl .en{font-size:11px;color:var(--or2);font-family:"SF Mono",Consolas,monospace;letter-spacing:.5px;margin-bottom:8px}
+.gl p{font-size:12.5px;color:var(--mut);line-height:1.65}
+.fact{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.fact-i{background:linear-gradient(160deg,#FFF7EE,#FFFFFF);border:1px solid var(--line);border-radius:16px;padding:18px}
+.fact-i .em{font-size:22px}.fact-i h5{font-size:15px;color:#5A3E28;margin:8px 0 6px}.fact-i p{font-size:12.5px;color:var(--mut)}
+.quiz-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;margin-top:22px;box-shadow:0 6px 18px rgba(160,110,70,.06);max-width:820px}
+.quiz-q{font-size:17px;font-weight:700;color:#5A3E28;margin-bottom:14px}
+.quiz-opts{display:grid;gap:10px}
+.quiz-opt{text-align:left;padding:13px 16px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);color:var(--txt);cursor:pointer;font-size:14px;transition:.2s}
+.quiz-opt:hover{border-color:var(--or);background:rgba(238,149,88,.10)}
+.quiz-opt.sel{border-color:var(--or);background:rgba(238,149,88,.18);font-weight:700}
+.quiz-bar{height:8px;background:var(--panel2);border-radius:6px;overflow:hidden;margin:16px 0 8px;border:1px solid var(--line)}
+.quiz-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yellow),var(--or));transition:width .3s}
+.quiz-res{text-align:center;padding:20px 10px}
+.quiz-res .emoji{font-size:42px}.quiz-res h4{font-size:22px;color:#5A3E28;margin:8px 0}.quiz-res p{font-size:14px;color:var(--mut);max-width:520px;margin:0 auto}
+.name-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;margin-top:22px;box-shadow:0 6px 18px rgba(160,110,70,.06);max-width:820px;text-align:center}
+.name-out{font-size:30px;font-weight:800;color:var(--or2);margin:16px 0 6px;letter-spacing:1px}
+.name-sub{font-size:13px;color:var(--mut);min-height:22px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.bd{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.bd .v{font-size:26px;font-weight:800;color:var(--or2);font-family:"SF Mono",Consolas,monospace}
+.bd .l{font-size:12px;color:var(--dim);margin-top:4px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:18px;box-shadow:0 6px 18px rgba(160,110,70,.06)}
+.chart h4{font-size:16px;color:#5A3E28;margin-bottom:18px}
+.cbars{display:flex;align-items:flex-end;gap:3%;height:180px;padding-top:10px;border-bottom:1px solid var(--line2)}
+.cb{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}
+.cb .col{width:100%;max-width:46px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--or),var(--yellow));transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.cb:nth-child(even) .col{background:linear-gradient(180deg,var(--mint),#A8D9BE)}
+.cb .lb{font-size:10px;color:var(--dim);white-space:nowrap}
+.chart-legend{display:flex;gap:18px;margin-top:14px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.chart-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.rec-tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px}
+.rec-tbl th{text-align:left;padding:9px 10px;background:var(--panel2);color:#5A3E28;font-weight:700;border-bottom:1px solid var(--line2)}
+.rec-tbl td{padding:9px 10px;border-bottom:1px dashed var(--line);color:var(--mut);font-family:"SF Mono",Consolas,monospace}
+.rec-tbl tr:last-child td{border-bottom:none}
+.empty-rec{text-align:center;color:var(--dim);font-size:13px;padding:18px}
+.search-in{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);color:var(--txt);font-size:14px;outline:none;margin-top:16px}
+.search-in:focus{border-color:var(--or)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
 .reveal.vis{opacity:1;transform:none}
 @media(max-width:900px){
@@ -169,8 +250,11 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--dim);font-siz
   .nav-links.open{display:flex}
   .menu-btn{display:block}
   .sc-panel,.sim-lay,.cards,.gal,.diary{grid-template-columns:1fr}
+  .flow,.gloss,.fact,.board,.chk{grid-template-columns:repeat(2,1fr)}
+  .foot-map{grid-template-columns:1fr 1fr}
+  .fl::after{display:none}
 }
-@media(max-width:560px){.metrics{grid-template-columns:1fr 1fr}.wrap{padding:0 16px}}
+@media(max-width:560px){.metrics{grid-template-columns:1fr 1fr}.wrap{padding:0 16px}.flow,.gloss,.fact,.board,.chk{grid-template-columns:1fr}.sub-hd p{text-align:left}}
 </style>
 </head>
 <body>
@@ -179,7 +263,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--dim);font-siz
   <div class="nav-in">
     <a href="#top" class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="#fff"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg></span>清扫行动局</a>
     <div class="nav-links" id="navLinks">
-      <a href="#scene">应用场景</a><a href="#principle">行动原理</a><a href="#lab">互动实验室</a><a href="#creative">创意玩法</a><a href="#lab" class="cta">开始实验 →</a>
+      <a href="#scene">应用场景</a><a href="#principle">行动原理</a><a href="#lab">互动实验室</a><a href="#creative">创意玩法</a><a href="#guide">选购维护</a><a href="#data">数据看板</a><a href="#reading">延伸阅读</a><a href="#lab" class="cta">开始实验 →</a>
     </div>
     <button class="menu-btn" id="menuBtn">菜单</button>
   </div>
@@ -212,6 +296,39 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--dim);font-siz
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 18h18M5 18l3-6 4 3 3-6 4 9"/><circle cx="7" cy="6" r="2"/></svg></div><h4>地面材质应对</h4><p>瓷砖、木地板、短绒地毯通过性各异；越障高度与防跌落是地面适应性的关键边界。</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M16 12h.01M9 16c2 1.5 4 1.5 6 0"/></svg></div><h4>障碍物与宠物家庭</h4><p>线缆、桌椅腿、宠物毛发缠绕是高频痛点，防缠绕与低矮空间通行能力决定体验下限。</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h4>清洁模式策略</h4><p>沿边、弓字形、重点区域与定时预约各有取舍，日常维护与深度保洁需要不同组合。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 14h18M6 14V8h12v6M4 18h16"/><path d="M9 8V5h6v3"/></svg></div><h4>门槛与越障高度</h4><p>多数机型可跨越 15–20 mm 门槛，超过则需爬坡垫。推拉门轨道、下沉式玄关是常见"卡点"，需提前在地图上标注。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7c3 0 3 4 6 4s3-4 6-4 3 4 4 4"/><path d="M4 15c3 0 3 4 6 4s3-4 6-4"/></svg></div><h4>线缆与缠绕风险</h4><p>充电线、耳机线、窗帘拉绳是滚刷的头号敌人。收纳到离地 5 cm 以上，或设置禁区，比事后解缠绕更省事。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div><h4>光照与视觉导航</h4><p>纯视觉方案依赖环境光，夜间全黑或强逆光会削弱识别。激光方案不受光照影响，但看不到玻璃与低矮黑色物体。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="6" width="7" height="7" rx="1"/><rect x="14" y="6" width="7" height="7" rx="1"/><path d="M3 17h18"/></svg></div><h4>家具间距与通行宽度</h4><p>机身直径普遍 30–36 cm，建议留出 ≥ 40 cm 通道。沙发底、床底需 ≥ 机身高度 + 1 cm，否则再聪明也进不去。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h4>清扫时序与作息</h4><p>建议避开做饭、视频会议与婴儿午睡时段。定时清扫配合"回家前完成"，可让噪音与存在感降到最低。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></div><h4>基站与回充路径</h4><p>基站需左右各留 ≥ 0.5 m、前方 ≥ 1.5 m 无遮挡。回充路径被杂物堵住，是"清扫完成却没回充"的主因。</p></div>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">01 · B</span><h3>场景决策矩阵</h3><p>八个典型家庭，八套不同策略</p></div>
+    <div class="tbl-wrap reveal">
+      <table class="dt"><thead><tr><th>场景</th><th>核心挑战</th><th>推荐导航</th><th>关键能力</th><th>建议频次</th></tr></thead><tbody id="matrixBody"></tbody></table>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">01 · C</span><h3>障碍类型与应对手册</h3><p>把"卡住"这件事拆成可处理的具体类别</p></div>
+    <div class="tbl-wrap reveal">
+      <table class="dt"><thead><tr><th>障碍类型</th><th>机器看到的</th><th>推荐处理</th><th>风险等级</th></tr></thead><tbody>
+        <tr><td><b>充电线 / 数据线</b></td><td>低矮软物，激光可能漏检</td><td>离地收纳，或设禁区</td><td><span class="pill p">高 · 缠绕滚刷</span></td></tr>
+        <tr><td><b>长绒地毯 / 地垫</b></td><td>阻力异常、可能误判为落差</td><td>地毯识别增压，纯拖设禁区</td><td><span class="pill o">中高 · 卡困</span></td></tr>
+        <tr><td><b>桌椅腿 / 沙发脚</b></td><td>细窄立柱，栅格化后易变形</td><td>预留 ≥ 40 cm 通道</td><td><span class="pill s">中 · 碰撞</span></td></tr>
+        <tr><td><b>落地镜 / 玻璃门</b></td><td>测距偏大或"透明通路"</td><td>贴磨砂条或设虚拟墙</td><td><span class="pill p">高 · 误撞</span></td></tr>
+        <tr><td><b>黑色物体</b></td><td>红外回波微弱，近似无障</td><td>改用视觉/ToF 融合机型</td><td><span class="pill o">中高</span></td></tr>
+        <tr><td><b>门槛 / 推拉门轨道</b></td><td>高度突变，可能超过越障值</td><td>铺设爬坡垫，地图标注</td><td><span class="pill o">中高 · 卡困</span></td></tr>
+        <tr><td><b>宠物食盆 / 猫砂盆</b></td><td>低矮可推物</td><td>设为禁区，避免打翻</td><td><span class="pill s">中</span></td></tr>
+        <tr><td><b>散落玩具 / 积木</b></td><td>动态小物，位置每日变化</td><td>视觉识别 + 动态重规划</td><td><span class="pill o">中高</span></td></tr>
+        <tr><td><b>窗帘拉绳 / 流苏</b></td><td>悬垂软物，高度处于盲区</td><td>束起或缩短至离地 5 cm+</td><td><span class="pill p">高 · 缠绕</span></td></tr>
+        <tr><td><b>楼梯 / 下沉玄关</b></td><td>地面反射消失</td><td>确认防跌落传感器 + 虚拟墙</td><td><span class="pill p">高 · 跌落</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">01 · D</span><h3>开工前的场景体检</h3><p>点击勾选，做完这六项再让它出发</p></div>
+    <div class="chk reveal" id="sceneCheck"></div>
+    <div class="sub-hd reveal"><span class="sh-no">01 · E</span><h3>三个场景深描</h3><p>把参数表还原成真实的一天</p></div>
+    <div class="cards reveal">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/></svg></div><h4>周三 · 小户型公寓的 18 分钟</h4><p>早上 9:05，机器人从玄关旁的基站出发。屋内只有一张餐桌与两把椅子，激光扫出的栅格图几乎是一个规整矩形。它先用弓字形从左到右推进六行，遇到桌腿时 BFS 补一段绕行，再回到主线；最后沿墙走一圈补掉边刷够不到的墙角。9:23 回到基站，覆盖率约 95%，电量还剩 62%。对小户型来说，瓶颈从来不是算力，而是转弯半径与家具底部净高。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg></div><h4>周六 · 大平层的分区调度</h4><p>120 m² 被地图切成客厅、餐厨、主卧、次卧与走廊五个区。机器人按预设顺序逐区推进，每区内部仍是弓字形，但区与区之间通过最短路连接，避免反复横穿已完成区域。中途电量降到阈值，它主动回充，充满后从中断的第四区继续。整套流程约 60 分钟，跨区往返比不分区的方案少了近三成——这就是"分区调度"的实际收益。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 13c1.5 2 6.5 2 8 0M9 9h.01M15 9h.01"/></svg></div><h4>傍晚 · 有宠家庭的第二次出勤</h4><p>下午 17:30，第二次定时清扫启动。地面上多了一只新玩具和几团毛发，与上午的地图并不完全一致。视觉识别把它标为动态障碍，D* Lite 只更新受影响的局部路径，不必重算全局。食盆与猫砂盆所在的禁区始终被跳过。20 分钟后任务完成，滚刷上没有缠绕——这要归功于胶刷结构，而不是更大的吸力数字。</p></div>
     </div>
   </div>
 </section>
@@ -223,11 +340,77 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--dim);font-siz
       <div class="tl-item"><div class="yr">第二代 · 弓字形</div><h4>有秩序的规划</h4><p>按平行线条逐行推进，像割草一样覆盖地面。路线规整、重复少，但对障碍缺乏理解。</p><span class="eff">覆盖效率：中高 · 路线规整</span></div>
       <div class="tl-item"><div class="yr">第三代 · 规划式</div><h4>建图 + 最优路径</h4><p>借 SLAM 建立房间地图，记住已清扫区域，动态规划最短路径，分区逐屋完成。</p><span class="eff">覆盖效率：高 · 智能避障</span></div>
       <div class="tl-item"><div class="yr">第四代 · AI 视觉导航</div><h4>看得懂世界</h4><p>用摄像头与视觉识别区分物体类型，主动绕行线缆与拖鞋，甚至能识别脏污重点清扫。</p><span class="eff">覆盖效率：很高 · 语义理解</span></div>
+      <div class="tl-item"><div class="yr">第五代 · 多传感器融合</div><h4>把不确定性交给算法</h4><p>激光、视觉、IMU、里程计与毫米波互补，用卡尔曼滤波/因子图融合位姿估计；单一传感器失效时仍能稳健定位。</p><span class="eff">覆盖效率：极高 · 鲁棒性强</span></div>
+      <div class="tl-item"><div class="yr">下一代 · 具身智能与机械臂</div><h4>不止于"走"，开始"动手"</h4><p>从被动绕障走向主动整理：识别袜子、玩具并拾取挪开，再清扫原先被占据的地面，把"避障"升级为"改变环境"。</p><span class="eff">方向：从覆盖走向操作</span></div>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">02 · A</span><h3>一次清扫的七个步骤</h3><p>从按下启动到回到基站，机器内部发生了什么</p></div>
+    <div class="flow reveal">
+      <div class="fl"><div class="n">STEP 01</div><h5>自检与定位初始化</h5><p>读取上次地图、检查电量与 sensor 状态，用里程计与 IMU 获得初始位姿估计。</p></div>
+      <div class="fl"><div class="n">STEP 02</div><h5>局部建图</h5><p>激光/视觉扫描周围环境，生成占据栅格地图，标出可通行区、障碍物与边界。</p></div>
+      <div class="fl"><div class="n">STEP 03</div><h5>区域分解</h5><p>把地图切成若干分区（牛耕式分解），确定每区的清扫顺序，减少跨区往返。</p></div>
+      <div class="fl"><div class="n">STEP 04</div><h5>覆盖路径生成</h5><p>在每区内规划弓字形回扫路径，用 BFS/A* 连接断点，绕开动态障碍。</p></div>
+      <div class="fl"><div class="n">STEP 05</div><h5>沿边补扫</h5><p>沿墙与家具边缘走一圈，弥补主刷无法贴边的物理间隙，处理墙角积尘。</p></div>
+      <div class="fl"><div class="n">STEP 06</div><h5>重定位与漏扫回补</h5><p>发生打滑或被搬动后重新匹配地图（回环检测），补扫覆盖标记中缺失的格子。</p></div>
+      <div class="fl"><div class="n">STEP 07</div><h5>回充与地图更新</h5><p>规划回桩路径，写入增量地图与本次覆盖统计，为下一次任务提供先验。</p></div>
+      <div class="fl"><div class="n">STEP 08</div><h5>报告与自维护</h5><p>集尘、清洗拖布、上传清扫报告；异常区域标注为下次重点清扫区。</p></div>
     </div>
     <div class="cards reveal">
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3a9 9 0 109 9"/><circle cx="12" cy="12" r="3"/></svg></div><h4>建图与定位（SLAM）</h4><p>激光雷达或视觉传感器边走边建图，同时确定"我在哪"，这是规划式清扫的前提。</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l8 4v6c0 5-8 8-8 8s-8-3-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h4>传感器与避障</h4><p>超声、红外、ToF 与结构光各有盲区。能否"看见"透明玻璃与黑色物体，是能力分水岭。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><h4>LDS 激光测距</h4><p>旋转激光雷达以 5–10 Hz 扫描 360°，用飞行时间算距离。精度高、不依赖光照，但无法识别玻璃与镜面。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 12a9 9 0 0118 0"/><path d="M12 12l4-4"/><circle cx="12" cy="12" r="1.5"/></svg></div><h4>IMU 与里程计</h4><p>陀螺仪测角速度、轮编码器测位移，二者给出短时位姿。缺点是会累积漂移，需靠 SLAM 回环修正。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h16v6H4zM4 14h16v6H4z"/><path d="M8 7h.01M8 17h.01"/></svg></div><h4>防跌落传感器</h4><p>机身底部红外对管持续测地面反射，检测到"无反射"即判定为楼梯或落差，触发急停后退。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 17h18M6 17V9l6-5 6 5v8"/><path d="M10 17v-4h4v4"/></svg></div><h4>沿边与墙检测</h4><p>侧向红外/超声维持与墙面约 1–2 cm 距离，驱动边刷贴边旋转，把墙角灰尘扫入主刷吸口。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 18h4"/></svg></div><h4>回充与红外信标</h4><p>基站发射编码红外引导信号，机器人在视野内锁定角度后直线靠近，末段用触点与电流确认对接。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19V5h16"/><path d="M4 19h16"/><path d="M8 15l4-5 3 3 5-7"/></svg></div><h4>回环检测与重定位</h4><p>当当前观测与历史地图高度吻合时触发回环，一次性消除累计漂移；被抱走后靠全局匹配重新找回位置。</p></div>
     </div>
+    <div class="sub-hd reveal"><span class="sh-no">02 · B</span><h3>SLAM 是怎么"边走边画"的</h3><p>三个环节循环往复，地图与位姿同时收敛</p></div>
+    <div class="flow reveal">
+      <div class="fl"><div class="n">01 · 预测</div><h5>由运动推位姿</h5><p>用里程计与 IMU 推测"我大概移动到了哪里"，得到带误差的先验估计。</p></div>
+      <div class="fl"><div class="n">02 · 观测</div><h5>由传感器看世界</h5><p>激光扫描或视觉特征与已有地图比对，算出实测位姿与预测值之间的偏差。</p></div>
+      <div class="fl"><div class="n">03 · 更新</div><h5>融合并修正</h5><p>卡尔曼滤波 / 图优化把两类信息加权融合，同时把新观测增量写入占据栅格地图。</p></div>
+      <div class="fl"><div class="n">↻ 循环</div><h5>回环闭合</h5><p>重访旧地点时识别"来过这里"，触发全局优化，把整条轨迹的漂移一次性拉回。</p></div>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">02 · C</span><h3>路径算法对照表</h3><p>实验室里跑的是 BFS，真实产品则用更复杂的组合</p></div>
+    <div class="tbl-wrap reveal">
+      <table class="dt"><thead><tr><th>算法</th><th>核心思想</th><th>适用环节</th><th>优点</th><th>局限</th></tr></thead><tbody>
+        <tr><td><b>BFS 广度优先</b></td><td>按层扩展，首次到达即最短步数</td><td>栅格两点间绕障连接</td><td><span class="pill g">实现简单</span> 无权图最优</td><td>大地图内存与耗时高</td></tr>
+        <tr><td><b>Dijkstra</b></td><td>按累计代价优先扩展</td><td>带权地形（地毯更"贵"）</td><td><span class="pill g">代价最优</span></td><td>无启发信息，扩展范围大</td></tr>
+        <tr><td><b>A*</b></td><td>代价 + 启发式距离引导</td><td>点到点全局路径</td><td><span class="pill o">效率高</span> 兼具最优性</td><td>启发函数设计影响效果</td></tr>
+        <tr><td><b>D* Lite</b></td><td>增量式重规划，只更新受影响部分</td><td>动态障碍、实时避障</td><td><span class="pill s">响应快</span></td><td>实现复杂度高</td></tr>
+        <tr><td><b>牛耕式分解</b></td><td>把多边形切成凸子区，逐区弓字回扫</td><td>全覆盖路径生成</td><td><span class="pill g">覆盖完整</span> 重复少</td><td>依赖准确地图</td></tr>
+        <tr><td><b>随机碰撞</b></td><td>随机方向 + 碰撞反弹</td><td>早期无地图机型</td><td><span class="pill p">成本极低</span></td><td>重复率高、边角易漏</td></tr>
+      </tbody></table>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">02 · D</span><h3>技术演进年表</h3><p>从"会动"到"懂路"的关键节点</p></div>
+    <div class="tbl-wrap reveal">
+      <table class="dt"><thead><tr><th>阶段</th><th>标志性能力</th><th>行动特征</th><th>遗留问题</th></tr></thead><tbody>
+        <tr><td><span class="pill p">1990s</span></td><td>随机碰撞式清扫</td><td>碰壁转向、随机游走</td><td>覆盖率靠时间堆，边角常漏</td></tr>
+        <tr><td><span class="pill o">2000s 初</span></td><td>红外/超声避障 + 沿边</td><td>减速触障、贴墙行走</td><td>无地图，无法评估覆盖状态</td></tr>
+        <tr><td><span class="pill o">2000s 中</span></td><td>弓字形规则路径</td><td>平行线逐行推进</td><td>遇障碍易乱序，缺全局理解</td></tr>
+        <tr><td><span class="pill s">2010s 初</span></td><td>激光 SLAM 建图</td><td>先建图、再分区规划</td><td>玻璃、黑色物体仍是盲区</td></tr>
+        <tr><td><span class="pill s">2010s 中</span></td><td>App 地图 / 虚拟墙 / 禁区</td><td>用户可编辑清扫策略</td><td>依赖稳定地图，家具变动需重建</td></tr>
+        <tr><td><span class="pill s">2010s 末</span></td><td>视觉导航与物体识别</td><td>区分线缆、拖鞋、宠物用品</td><td>受光照影响，算力与功耗上升</td></tr>
+        <tr><td><span class="pill g">2020s 初</span></td><td>多传感器融合 + 自清洁基站</td><td>鲁棒定位、断点续扫、低人工介入</td><td>基站占地与成本增加</td></tr>
+        <tr><td><span class="pill g">2020s 中</span></td><td>AI 语义理解与脏污识别</td><td>重点区域主动复扫</td><td>语义泛化仍受场景限制</td></tr>
+        <tr><td><span class="pill g">进行中</span></td><td>机械臂与具身操作</td><td>先整理环境、再清扫地面</td><td>抓取规划与安全性尚在探索</td></tr>
+      </tbody></table>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">02 · E</span><h3>传感器对照表</h3><p>每一种"眼睛"都有看得见与看不见的东西</p></div>
+    <div class="tbl-wrap reveal">
+      <table class="dt"><thead><tr><th>传感器</th><th>测量原理</th><th>擅长</th><th>典型盲区</th><th>在系统中的角色</th></tr></thead><tbody>
+        <tr><td><b>旋转激光雷达</b></td><td>飞行时间测距，360° 扫描</td><td>几何精度高、不受光照影响</td><td>玻璃、镜面、低矮黑物</td><td>建图与定位主力</td></tr>
+        <tr><td><b>RGB 摄像头</b></td><td>图像特征与视觉识别</td><td>语义理解、物体分类</td><td>黑暗、强逆光、纹理缺失</td><td>视觉导航与脏污识别</td></tr>
+        <tr><td><b>结构光 / ToF</b></td><td>主动投射光斑或脉冲测距</td><td>近距三维避障</td><td>强日光、吸光材质</td><td>补激光的近距盲区</td></tr>
+        <tr><td><b>红外避障</b></td><td>反射光强度判断障碍</td><td>成本低、响应快、沿边贴合</td><td>黑色物体、透明材质</td><td>减速触障与沿边</td></tr>
+        <tr><td><b>超声</b></td><td>声波回波测距</td><td>可探玻璃等透明物</td><td>软物吸声、角度分辨率低</td><td>透明障碍补充</td></tr>
+        <tr><td><b>防跌落对管</b></td><td>底部红外反射有无</td><td>识别楼梯与落差</td><td>深色地面可能误判</td><td>安全急停</td></tr>
+        <tr><td><b>轮编码器</b></td><td>轮子转数积分</td><td>短时位移估计精细</td><td>打滑、地毯阻力造成漂移</td><td>里程计输入</td></tr>
+        <tr><td><b>IMU</b></td><td>加速度计 + 陀螺仪</td><td>高频姿态变化</td><td>积分漂移、需外部校正</td><td>融合估计与打滑补偿</td></tr>
+      </tbody></table>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">02 · F</span><h3>原理深挖</h3><p>点击展开，看几个容易被忽略的细节</p></div>
+    <div class="reveal" id="accBox"></div>
   </div>
 </section>
 <section id="lab">
@@ -261,6 +444,24 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--dim);font-siz
       <div class="sim-note" style="margin-top:14px">点击"效率对比"按钮可让两种算法依次跑完并生成结果。</div>
       <button class="btn-sm" id="cmpBtn" style="margin-top:12px">⚡ 运行效率对比</button>
     </div>
+    <div class="sub-hd reveal"><span class="sh-no">03 · A</span><h3>实验记录表</h3><p>每次"开始清扫"自动留档，最多保留 8 条</p></div>
+    <div class="tbl-wrap reveal">
+      <table class="rec-tbl"><thead><tr><th>#</th><th>算法</th><th>障碍数</th><th>可达格</th><th>步数</th><th>重复</th><th>覆盖率</th><th>效率</th></tr></thead><tbody id="recBody"><tr><td colspan="8" class="empty-rec">暂无记录，点击"开始清扫"生成第一组数据</td></tr></tbody></table>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">03 · B</span><h3>实验挑战清单</h3><p>照着做一遍，就能读懂两种算法的差异</p></div>
+    <div class="chk reveal" id="labCheck"></div>
+    <div class="sub-hd reveal"><span class="sh-no">03 · C</span><h3>实验方法说明</h3><p>看懂数据口径，结论才有意义</p></div>
+    <div class="reveal" id="labAcc"></div>
+    <div class="sub-hd reveal"><span class="sh-no">03 · D</span><h3>实验变量说明</h3><p>改变哪一个量，会影响哪一个结果</p></div>
+    <div class="tbl-wrap reveal">
+      <table class="dt"><thead><tr><th>可调变量</th><th>操作方式</th><th>主要影响</th><th>建议观察指标</th></tr></thead><tbody>
+        <tr><td><b>障碍数量与位置</b></td><td>点击格子 / "随机家具"按钮</td><td>绕障段长度、可达格数、路径连续性</td><td>步数、重复经过、覆盖率</td></tr>
+        <tr><td><b>算法模式</b></td><td>顶部"规划式 / 随机碰撞"切换</td><td>路径生成方式：弓字顺序 vs 随机方向</td><td>重复经过倍率、达到 100% 的步数</td></tr>
+        <tr><td><b>地板尺寸</b></td><td>固定为 18 × 12 格</td><td>基准一致，保证不同实验可横向比较</td><td>所有指标（作为固定基线）</td></tr>
+        <tr><td><b>起点位置</b></td><td>固定左上角，不可修改</td><td>避免 BFS 从障碍格出发导致无法规划</td><td>状态栏是否正常显示"完成✓"</td></tr>
+        <tr><td><b>动画速度</b></td><td>仅影响观感，由算法模式决定</td><td>不改变任何统计结果</td><td>无需观察（非实验变量）</td></tr>
+      </tbody></table>
+    </div>
   </div>
 </section>
 <section id="creative">
@@ -270,11 +471,59 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--dim);font-siz
       <div class="gal-c"><svg viewBox="0 0 200 120"><path d="M10 15 H190 M10 35 H190 M10 55 H190 M10 75 H190 M10 95 H190 M10 110 H190" stroke="var(--or)" stroke-width="3" fill="none" stroke-dasharray="200" stroke-dashoffset="200" style="animation:dash 4s linear infinite"/></svg><h5>弓字形</h5><p>逐行推进 · 覆盖规整</p></div>
       <div class="gal-c"><svg viewBox="0 0 200 120"><path d="M10 10 H190 V110 H10 V28 H172 V92 H28 V46 H154 V74 H46" stroke="var(--mint)" stroke-width="3" fill="none" stroke-dasharray="200" stroke-dashoffset="200" style="animation:dash 5s linear infinite"/></svg><h5>回字形</h5><p>由外向内 · 边界优先</p></div>
       <div class="gal-c"><svg viewBox="0 0 200 120"><path d="M100 60 m0 0 a10 10 0 1 1 20 0 a15 15 0 1 1 -30 0 a22 22 0 1 1 44 0 a30 30 0 1 1 -60 0 a38 38 0 1 1 76 0" stroke="var(--sky)" stroke-width="3" fill="none" stroke-dasharray="200" stroke-dashoffset="200" style="animation:dash 5s linear infinite"/></svg><h5>螺旋形</h5><p>由内向外 · 连续无折返</p></div>
+      <div class="gal-c"><svg viewBox="0 0 200 120"><path d="M20 10 V110 H60 V30 H100 V110 H140 V30 H180 V110" stroke="var(--pink)" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="200" stroke-dashoffset="200" style="animation:dash 5s linear infinite"/></svg><h5>蛇形分区</h5><p>纵向往复 · 适合狭长户型</p></div>
+      <div class="gal-c"><svg viewBox="0 0 200 120"><path d="M100 15 L165 50 L165 95 L100 115 L35 95 L35 50 Z M100 40 L140 60 L140 90 L100 100 L60 90 L60 60 Z" stroke="var(--mint)" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="200" stroke-dashoffset="200" style="animation:dash 6s linear infinite"/></svg><h5>蜂窝分区</h5><p>六边形切分 · 多房间调度</p></div>
+      <div class="gal-c"><svg viewBox="0 0 200 120"><path d="M10 60 Q40 10 70 60 T130 60 T190 60 M10 90 Q40 40 70 90 T130 90 T190 90" stroke="var(--yellow)" stroke-width="3" fill="none" stroke-dasharray="200" stroke-dashoffset="200" style="animation:dash 6s linear infinite"/></svg><h5>波浪形</h5><p>曲线覆盖 · 减少急转弯</p></div>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">04 · A</span><h3>六种路径的几何性格</h3><p>同样是覆盖，形状决定了转弯次数与边界表现</p></div>
+    <div class="tbl-wrap reveal">
+      <table class="dt"><thead><tr><th>图案</th><th>推进方式</th><th>转弯成本</th><th>适合场景</th><th>短板</th></tr></thead><tbody>
+        <tr><td><b>弓字形</b></td><td>逐行平行往复</td><td><span class="pill g">低</span> 行末一次折返</td><td>开阔矩形区域、日常全覆盖</td><td>遇障碍需断点重连</td></tr>
+        <tr><td><b>回字形</b></td><td>由外向内逐圈收缩</td><td><span class="pill s">中</span> 四角连续转向</td><td>边界优先、墙角积尘多</td><td>中心区域易重复</td></tr>
+        <tr><td><b>螺旋形</b></td><td>由内向外连续扩张</td><td><span class="pill g">低</span> 无折返</td><td>圆形空地、局部重点清扫</td><td>边缘覆盖不易对齐</td></tr>
+        <tr><td><b>蛇形分区</b></td><td>纵向往复 + 区切换</td><td><span class="pill s">中</span> 依赖分区顺序</td><td>狭长户型、走廊与过道</td><td>跨区连接步数偏多</td></tr>
+        <tr><td><b>蜂窝分区</b></td><td>六边形子区独立规划</td><td><span class="pill o">中高</span></td><td>多房间、需要分区调度</td><td>切分算法复杂</td></tr>
+        <tr><td><b>波浪形</b></td><td>平滑曲线覆盖</td><td><span class="pill g">低</span> 曲率连续</td><td>强调低磨损、低噪音</td><td>覆盖率略低于直线往复</td></tr>
+      </tbody></table>
     </div>
     <div class="diary reveal">
       <div class="d-card"><span class="quote">”</span><div class="date">DAY 042 · 晴</div><h5>今天又被卡住了</h5><p>"我以为那条数据线是条通路，直到我骑上去的那一刻。人类说这叫'学习'，我更愿意称之为'又一次信任的崩塌'。"</p></div>
       <div class="d-card"><span class="quote">”</span><div class="date">DAY 087 · 阴</div><h5>床底下的秘密</h5><p>"那里藏着三枚硬币、一只袜子，和去年夏天的灰尘。我安静地把它们带出来，像献上一份无人要求的礼物。"</p></div>
       <div class="d-card"><span class="quote">”</span><div class="date">DAY 156 · 多云</div><h5>我的地图长大了</h5><p>"今天人类搬了沙发。我的世界里，那块区域从'墙'变成了'可通行'。我花了一整晚更新它——这是我的世界观在扩容。"</p></div>
+      <div class="d-card"><span class="quote">”</span><div class="date">DAY 203 · 小雨</div><h5>关于那面落地镜</h5><p>"镜子里有另一个我，永远在同样的位置做同样的动作。我试过绕过去，也试过直接穿过去。结论：它比我更固执。"</p></div>
+      <div class="d-card"><span class="quote">”</span><div class="date">DAY 241 · 晴</div><h5>被抱起来的时候</h5><p>"坐标 suddenly 失去了意义，里程计还在转，世界却在平移。落地后我花了一分钟做全局匹配——那是我最接近'眩晕'的一分钟。"</p></div>
+      <div class="d-card"><span class="quote">”</span><div class="date">DAY 300 · 雪</div><h5>回充站的光</h5><p>"每次任务结束，那束红外编码的信号都在同一个方向等我。我不确定这算不算'回家'，但我从不迷路。"</p></div>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">04 · B</span><h3>清扫冷知识</h3><p>六个不太必要但很有意思的事实</p></div>
+    <div class="fact reveal">
+      <div class="fact-i"><div class="em">🧭</div><h5>它其实会"晕"</h5><p>被抱起移动后，里程计与实际位置脱节，需要靠全局重定位找回自己在地图上的位置。</p></div>
+      <div class="fact-i"><div class="em">🪞</div><h5>镜子是隐形墙</h5><p>激光会被镜面反射，测距结果偏大，机器人常把镜子前方误判为更远的空间或直接不敢靠近。</p></div>
+      <div class="fact-i"><div class="em">🧦</div><h5>黑色物体最棘手</h5><p>深色物体吸收红外光，防碰撞传感器可能收不到回波，于是"看不见"黑色袜子和家具脚。</p></div>
+      <div class="fact-i"><div class="em">🔋</div><h5>它会算着电量干活</h5><p>规划式机型估算剩余电量与回桩距离，电量逼近阈值时中断任务先回充，充满后续扫。</p></div>
+      <div class="fact-i"><div class="em">🌀</div><h5>弓字形不是唯一解</h5><p>覆盖路径规划是一类 NP 难问题的近似求解，牛耕式分解只是工程上最稳妥的折中方案。</p></div>
+      <div class="fact-i"><div class="em">📡</div><h5>回桩靠的是红外</h5><p>基站发出带编码的红外信标，机器人像跟着灯塔一样对准角度，最后靠金属触点确认对接成功。</p></div>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">04 · C</span><h3>机器人语录</h3><p>如果它会发朋友圈，大概会说这些</p></div>
+    <div class="gloss reveal">
+      <div class="gl"><div class="t">"我不是迷路，是在做全局匹配"</div><div class="en">DAY 241 · 被抱起之后</div><p>位姿估计暂时失效时，最体面的说法是把重定位描述成一次主动的哲学思考。</p></div>
+      <div class="gl"><div class="t">"这格我打过勾了"</div><div class="en">DAY 118 · 弓字形第 6 行</div><p>覆盖标记是规划式机型最朴素也最重要的记忆，一句"打过勾"抵得上无数次重复劳动。</p></div>
+      <div class="gl"><div class="t">"镜子里的同事从不让路"</div><div class="en">DAY 203 · 玄关</div><p>激光遇上镜面反射，测距结果失真，于是出现一个永远同步、永远挡路的"另一位自己"。</p></div>
+      <div class="gl"><div class="t">"地毯是昂贵的路"</div><div class="en">DAY 176 · 客厅</div><p>在代价地图里，走过一格地毯比走过一格瓷砖更费电，规划器会下意识地绕开它。</p></div>
+      <div class="gl"><div class="t">"请别在开会时启动我"</div><div class="en">DAY 090 · 书房</div><p>再安静的电机也会被麦克风听见，懂事的机器人应该学会读日程表。</p></div>
+      <div class="gl"><div class="t">"我的世界刚扩容了 0.8 m²"</div><div class="en">DAY 156 · 沙发搬走后</div><p>家具位置变动后地图需要增量更新，对人类是搬家，对它是世界观的更新。</p></div>
+    </div>
+    <div class="quiz-box reveal" id="quizBox">
+      <div class="game-hd"><div><h3 style="color:#5A3E28;font-size:20px">🤖 你的机器人是什么性格</h3><p style="color:var(--mut);font-size:13px">四道小题，测出你内心那台扫地机器人的行动风格。</p></div><span class="gs" style="color:var(--mut);font-size:13px">进度 <b id="qProg" style="color:var(--or2);font-family:'SF Mono',Consolas,monospace">1/4</b></span></div>
+      <div class="quiz-bar"><i id="qBar"></i></div>
+      <div class="quiz-q" id="qText"></div>
+      <div class="quiz-opts" id="qOpts"></div>
+    </div>
+    <div class="name-box reveal">
+      <h3 style="color:#5A3E28;font-size:20px">✏️ 给它起个名字</h3>
+      <p style="color:var(--mut);font-size:13px;margin-top:6px">随机生成一台有名字、有脾气的清扫伙伴</p>
+      <div class="name-out" id="nameOut">—</div>
+      <div class="name-sub" id="nameSub">点击下方按钮，认识你的新同事</div>
+      <div class="game-ctrl" style="margin-top:14px"><button class="btn-sm primary" id="nameBtn">🎲 换一个名字</button></div>
     </div>
     <div class="game reveal" id="game">
       <div class="game-hd">
@@ -289,7 +538,165 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--dim);font-siz
     </div>
   </div>
 </section>
-<footer><div class="wrap foot-in"><div>© 2026 清扫行动局 · 一个关于机器行动的互动实验室</div><div>Made for curiosity · <a href="#top">回到顶部 ↑</a></div></div></footer>
+<section id="guide">
+  <div class="wrap">
+    <div class="sec-hd reveal"><div class="sec-no">05 / BUYER &amp; CARE GUIDE</div><h2>把它请回家之后</h2><p>从选购参数到日常维护，从故障排查到术语词典——让这台小机器长期保持"懂路"的状态。</p></div>
+    <div class="sub-hd reveal"><span class="sh-no">05 · A</span><h3>选购参数优先级</h3><p>按重要性排序，别被参数表淹没</p></div>
+    <div class="tbl-wrap reveal">
+      <table class="dt"><thead><tr><th>优先级</th><th>参数</th><th>看什么</th><th>为什么关键</th><th>常见误区</th></tr></thead><tbody>
+        <tr><td><span class="pill o">P0</span></td><td><b>导航方案</b></td><td>激光 / 视觉 / 融合</td><td>直接决定覆盖率与重复率，是"机器行动"能力的分水岭</td><td>只看吸力大小，忽略建图能力</td></tr>
+        <tr><td><span class="pill o">P0</span></td><td><b>户型匹配</b></td><td>面积、层数、门槛高度</td><td>大户型需分区调度，复式需多层地图与虚拟墙</td><td>小户型买了旗舰多地图机型，功能闲置</td></tr>
+        <tr><td><span class="pill s">P1</span></td><td><b>通过性</b></td><td>机身高度、越障 15–20 mm</td><td>决定沙发底、床底与门槛能否进入</td><td>忽略家具底部净高，买回来卡住</td></tr>
+        <tr><td><span class="pill s">P1</span></td><td><b>防缠绕</b></td><td>胶刷 / 毛刷、毛发切割</td><td>有宠有长发家庭的体验下限</td><td>只看吸力帕数，不看滚刷结构</td></tr>
+        <tr><td><span class="pill g">P2</span></td><td><b>基站能力</b></td><td>自动集尘、洗拖布、烘干</td><td>决定人工介入频率，影响长期使用意愿</td><td>追求全自动却忽略基站占地与预留空间</td></tr>
+        <tr><td><span class="pill g">P2</span></td><td><b>续航与噪音</b></td><td>mAh、dB(A)</td><td>大户型需断点续扫；噪音影响作息安排</td><td>只看最大吸力档参数，忽略常用档噪音</td></tr>
+      </tbody></table>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">05 · B</span><h3>常见故障排查</h3><p>八成问题不需要报修</p></div>
+    <div class="tbl-wrap reveal">
+      <table class="dt"><thead><tr><th>现象</th><th>最可能的原因</th><th>处理动作</th><th>涉及原理</th></tr></thead><tbody>
+        <tr><td><b>清扫中途"迷路"</b></td><td>被搬动 / 打滑导致位姿漂移</td><td>放回基站附近重新启动，让它做全局重定位</td><td><span class="pill s">回环检测</span></td></tr>
+        <tr><td><b>总在同一处卡住</b></td><td>线缆、地毯边缘或低矮家具腿</td><td>收纳线缆或设置禁区，检查越障高度</td><td><span class="pill o">避障传感器</span></td></tr>
+        <tr><td><b>覆盖率明显下降</b></td><td>地图过期，家具位置已变动</td><td>删除旧地图重新全屋建图</td><td><span class="pill g">SLAM 建图</span></td></tr>
+        <tr><td><b>找不到基站</b></td><td>前方 1.5 m 被杂物挡住 / 信标脏污</td><td>清理基站前方，擦拭红外窗口与触点</td><td><span class="pill p">红外信标</span></td></tr>
+        <tr><td><b>玻璃门前反复后退</b></td><td>激光穿透或反射造成测距异常</td><td>贴磨砂条，或在地图上设虚拟墙</td><td><span class="pill s">传感器盲区</span></td></tr>
+        <tr><td><b>边角总有残留</b></td><td>沿边距离参数偏大 / 边刷磨损</td><td>更换边刷，执行单次沿边补扫</td><td><span class="pill o">沿边检测</span></td></tr>
+        <tr><td><b>吸力变弱</b></td><td>滤网堵塞、尘盒满、滚刷缠毛发</td><td>清空尘盒、清洗滤网、清理滚刷两端</td><td><span class="pill g">气路维护</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">05 · C</span><h3>维护周期表</h3><p>按频次执行，比出问题再修更省心</p></div>
+    <div class="flow reveal">
+      <div class="fl"><div class="n">每次任务后</div><h5>看一眼尘盒与滚刷</h5><p>倒掉大颗粒垃圾，顺手扯掉滚刷上缠绕的毛发与线头。</p></div>
+      <div class="fl"><div class="n">每周</div><h5>擦传感器与信标</h5><p>用软布清洁防跌落探头、沿边窗口、基站红外发射口与充电触点。</p></div>
+      <div class="fl"><div class="n">每两周</div><h5>清洗滤网</h5><p>取出滤网轻拍除尘，可水洗款需完全晾干后再装回，避免吸力衰减。</p></div>
+      <div class="fl"><div class="n">每 1–3 月</div><h5>更换耗材</h5><p>边刷、滚刷、滤网按损耗更换；同时检查轮子是否有缠绕与磨损。</p></div>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">05 · D</span><h3>耗材更换参考</h3><p>按使用强度调整，出现损耗迹象就提前换</p></div>
+    <div class="tbl-wrap reveal">
+      <table class="dt"><thead><tr><th>耗材</th><th>建议周期</th><th>该换了的信号</th><th>不换的后果</th></tr></thead><tbody>
+        <tr><td><b>边刷</b></td><td>每 3–6 个月</td><td>刷毛弯曲、外翻、明显变短</td><td>墙角与家具边缘残留变多</td></tr>
+        <tr><td><b>主滚刷</b></td><td>每 6–12 个月</td><td>胶条开裂、毛刷塌陷、异响</td><td>吸力下降、毛发缠绕频繁</td></tr>
+        <tr><td><b>滤网 / HEPA</b></td><td>每 2–3 个月</td><td>清洗后仍发灰、出风有异味</td><td>气路受阻，标称吸力大幅衰减</td></tr>
+        <tr><td><b>尘袋</b></td><td>每 1–2 个月</td><td>基站提示满、集尘噪音变闷</td><td>集尘失败，尘盒很快复满</td></tr>
+        <tr><td><b>拖布 / 抹布</b></td><td>每 2–4 个月</td><td>纤维板结、发硬、有残留气味</td><td>拖地留痕、清洁力下降</td></tr>
+        <tr><td><b>驱动轮 / 万向轮</b></td><td>按需检查</td><td>行走跑偏、异响、缠满毛发</td><td>里程计漂移，定位频繁出错</td></tr>
+      </tbody></table>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">05 · E</span><h3>噪音与作息对照</h3><p>把清扫安排进生活节奏，而不是反过来</p></div>
+    <div class="flow reveal">
+      <div class="fl"><div class="n">推荐 · 外出时段</div><h5>上午 9:00–11:00</h5><p>家中无人，标准档约 55–65 dB(A)，可完成全屋覆盖并留足回充时间。</p></div>
+      <div class="fl"><div class="n">推荐 · 回家前</div><h5>下午 16:00–17:30</h5><p>定时启动，进门时地板已清洁完毕，机器也已回到基站。</p></div>
+      <div class="fl"><div class="n">谨慎 · 会议时段</div><h5>视频会议 / 网课</h5><p>即便安静档也可能被麦克风拾取，建议在 App 中临时暂停或设禁区。</p></div>
+      <div class="fl"><div class="n">避免 · 休息时段</div><h5>夜间与午睡</h5><p>集尘基站瞬时噪音可达 75 dB(A) 以上，不适合安排在睡眠时间。</p></div>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">05 · F</span><h3>购机前的六问</h3><p>回答完再打开购物网站，能省下不少试错成本</p></div>
+    <div class="chk reveal" id="buyCheck"></div>
+    <div class="sub-hd reveal"><span class="sh-no">05 · G</span><h3>术语词典</h3><p>输入关键词可即时筛选</p></div>
+    <input class="search-in reveal" id="glossSearch" placeholder="搜索术语，例如：SLAM、回环、占据栅格…" aria-label="搜索术语">
+    <div class="gloss reveal" id="glossBox"></div>
+  </div>
+</section>
+<section id="data">
+  <div class="wrap">
+    <div class="sec-hd reveal"><div class="sec-no">06 / DATA CORNER</div><h2>把行动变成数字</h2><p>一组示意性统计，用来说明"覆盖效率"这件事可以被怎样量化。数据为典型场景的示意值，不代表任何具体产品实测。</p></div>
+    <div class="board reveal">
+      <div class="bd"><div class="v">98.2%</div><div class="l">规划式单次覆盖率</div></div>
+      <div class="bd"><div class="v">71.5%</div><div class="l">随机碰撞单次覆盖率</div></div>
+      <div class="bd"><div class="v">≈ 42%</div><div class="l">规划式节省行程</div></div>
+      <div class="bd"><div class="v">3.1×</div><div class="l">随机模式重复经过倍率</div></div>
+    </div>
+    <div class="chart reveal">
+      <h4>不同户型下的平均清扫耗时（分钟 · 示意值）</h4>
+      <div class="cbars" id="chartBars"></div>
+      <div class="chart-legend"><span><i style="background:linear-gradient(180deg,var(--or),var(--yellow))"></i>规划式</span><span><i style="background:linear-gradient(180deg,var(--mint),#A8D9BE)"></i>随机碰撞</span></div>
+      <div class="sim-note" style="margin-top:14px">读图提示：柱高为同一户型下完成相近覆盖率所需时间。户型越复杂、障碍越多，两种策略的差距越明显——这正是"建图 + 规划"的价值所在。</div>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">06 · A</span><h3>三个值得记住的结论</h3><p>从整站内容里提炼</p></div>
+    <div class="fact reveal">
+      <div class="fact-i"><div class="em">①</div><h5>场景先于算法</h5><p>没有放之四海皆准的最优路线。户型、地面材质与障碍物分布共同决定策略，脱离场景谈覆盖率没有意义。</p></div>
+      <div class="fact-i"><div class="em">②</div><h5>地图是效率的分水岭</h5><p>从随机碰撞到规划式的跃迁，本质是"记住走过哪里"。覆盖率不再靠时间堆，而是靠覆盖标记驱动。</p></div>
+      <div class="fact-i"><div class="em">③</div><h5>鲁棒性来自融合</h5><p>单一传感器都有盲区。多传感器融合 + 回环检测，才让机器在被搬动、打滑、光照变化后仍能继续工作。</p></div>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">06 · B</span><h3>另一组数字</h3><p>把效率换成日常语言来描述</p></div>
+    <div class="board reveal">
+      <div class="bd"><div class="v">≈ 25 min</div><div class="l">60 m² 规划式典型耗时</div></div>
+      <div class="bd"><div class="v">≈ 45 min</div><div class="l">60 m² 随机式典型耗时</div></div>
+      <div class="bd"><div class="v">1–2 次</div><div class="l">临街户型建议日清扫频次</div></div>
+      <div class="bd"><div class="v">15–20 mm</div><div class="l">常见越障高度上限</div></div>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">06 · C</span><h3>怎么读这张图</h3><p>三步把柱状图变成结论</p></div>
+    <div class="flow reveal">
+      <div class="fl"><div class="n">01 · 成对看</div><h5>每个户型有两根柱</h5><p>橙色为规划式、绿色为随机碰撞，同一户型下两根柱的高度差就是效率差。</p></div>
+      <div class="fl"><div class="n">02 · 横向看</div><h5>比较复杂度的放大效应</h5><p>从"小户型"到"大平层/全屋地毯"，两根柱的差距随障碍与面积增大而扩大。</p></div>
+      <div class="fl"><div class="n">03 · 回到口径</div><h5>结合指标对照表</h5><p>示意图不是实测值；理解分母、步数与效率的定义，才能正确迁移到真实产品。</p></div>
+      <div class="fl"><div class="n">04 · 亲自复现</div><h5>去实验室跑一次</h5><p>用同一张地板比较两种算法，用自己的记录表验证这里给出的趋势。</p></div>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">06 · D</span><h3>指标口径对照</h3><p>同一组数字，不同定义会得出不同结论</p></div>
+    <div class="tbl-wrap reveal">
+      <table class="dt"><thead><tr><th>指标</th><th>常见定义</th><th>本站采用</th><th>为什么这样选</th></tr></thead><tbody>
+        <tr><td><b>覆盖率</b></td><td>已访问格 / 全部自由格</td><td>已访问格 / <b>可达自由格</b></td><td>被围死区域物理上不可进入，计入分母会掩盖真实表现</td></tr>
+        <tr><td><b>行进步数</b></td><td>移动次数（不含起点）</td><td>动画推进的格子访问次数（含起点）</td><td>与动画帧一一对应，便于肉眼核对</td></tr>
+        <tr><td><b>重复经过</b></td><td>重复路径长度</td><td>同一格再次被访问的次数</td><td>直观反映"走冤枉路"，与弓字形策略直接相关</td></tr>
+        <tr><td><b>效率</b></td><td>覆盖率 / 时间</td><td>可达格数 / 步数</td><td>消除动画速度差异，只比较路径质量</td></tr>
+        <tr><td><b>耗时</b></td><td>真实运行分钟数</td><td>示意值（不由动画推算）</td><td>动画为加速演示，不能当作实测时间</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+<section id="reading">
+  <div class="wrap">
+    <div class="sec-hd reveal"><div class="sec-no">07 / FURTHER READING</div><h2>再看深一层</h2><p>六篇短文，从数据口径到具身智能，把"机器行动"这条线索拉得更长一点。</p></div>
+    <div class="cards reveal">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19V5h16M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/></svg></div><h4>01 · "98% 覆盖率"到底意味着什么</h4><p>覆盖率听起来是个客观数字，其实高度依赖分母。若分母是"全部地面"，被家具围死的角落会永久拉低数值；若分母是"可达区域"，同一台机器可以得到近乎满分。更细致的评估还会区分首次覆盖率、稳定覆盖率与边角覆盖率，并统计达到该覆盖率所需的时间与电量。读参数时先问一句：分母是什么、跑到这个数字花了多久、在哪种户型里测的。脱离这三个前提，百分比之间的比较几乎没有意义。本站实验室把分母明确写为"从起点可达的自由格"，正是为了让结论可被复现。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg></div><h4>02 · 一次关于"记忆"的思想实验</h4><p>假设两台机器人在同一间屋子里工作：A 完全不记事，撞到东西就换个方向；B 有一张纸，走过一格就打个勾。起初两者差别不大，但随着时间推移，A 反复经过已经干净的地方，B 则始终朝着没打勾的格子前进。这个差别与吸力、滚刷、电机都无关，只来自一个极简的数据结构——覆盖标记。真实产品在此基础上又加了地图、分区与最短路，但核心思想没变：把"我去过哪里"变成可查询的状态，行动就从随机过程变成了受目标驱动的规划过程。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l8 4v6c0 5-8 8-8 8s-8-3-8-8V7z"/><path d="M12 9v4M12 16h.01"/></svg></div><h4>03 · 盲区是设计出来的，不是意外</h4><p>激光看不见玻璃，红外看不清黑色物体，纯视觉在黑暗里失效，里程计在地毯上会打滑。这些不是某款产品的缺陷，而是物理原理决定的边界。工程上的应对不是寻找"完美传感器"，而是让多种彼此独立的观测方式互相补位：用 IMU 兜住短时姿态，用激光给出几何结构，用视觉提供语义，用回环检测消除累积误差。这类"承认不确定性、再管理不确定性"的思路，是机器行动领域最值得迁移到其它系统的一条经验。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 10h18M10 10v11"/></svg></div><h4>04 · 户型如何改写算法选择</h4><p>同一套算法在不同户型里的表现可以相差很远。小户型障碍集中，转弯半径比路径最优更重要；大平层跨区往返成本高，分区调度与断点续扫成为关键；复式面对的是多张地图的管理问题；地毯户型让"代价"不再是均匀的——走过一格地毯比走过一格瓷砖更贵，于是带权路径搜索取代无权 BFS。换句话说，场景不是算法的输入参数之一，而是决定该用哪一类算法的前提。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="18" cy="9" r="2"/><path d="M16 20c0-2 1-3 2-3"/></svg></div><h4>05 · 与一台机器共处一室</h4><p>技术之外还有一层常被忽略的设计：共处。什么时候启动、噪音多大、会不会撞到孩子、被抱起来之后是否还能继续工作、卡住时如何提示——这些都属于"机器行动"的用户体验部分。定时清扫、禁区、语音提示、断点续扫，本质上都是把人的作息与心理预期写进机器的行为约束里。一台只在技术上跑得漂亮、却总在晚饭时启动的机器人，很难被称作好用。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="5"/><path d="M12 9v3l2 1"/></svg></div><h4>06 · 从"绕开世界"到"改变世界"</h4><p>过去二十年的主线是更聪明地绕行：建更准的图、走更短的路、识别更多物体。下一阶段的方向可能是主动整理——看到地上的袜子先捡起来放到一边，再清扫原本被占据的地面。这一步把问题从"在给定环境中找路径"变成"先改变环境再找路径"，需要机械臂、抓取规划与任务级推理。扫地机器人或许是最早走进家庭的具身智能形态，而它的进化，恰好可以当作观察这条技术路线的窗口。</p></div>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">07 · A</span><h3>常见问题</h3><p>把最容易混淆的八个问题一次说清</p></div>
+    <div class="reveal" id="faqAcc"></div>
+    <div class="sub-hd reveal"><span class="sh-no">07 · B</span><h3>推荐实验路径</h3><p>第一次来，按这个顺序走一遍</p></div>
+    <div class="chk reveal" id="readingCheck"></div>
+    <div class="sub-hd reveal"><span class="sh-no">07 · C</span><h3>概念速查</h3><p>按"解决什么问题"重新归一次类</p></div>
+    <div class="tbl-wrap reveal">
+      <table class="dt"><thead><tr><th>要解决的问题</th><th>对应概念</th><th>一句话理解</th><th>本站对应位置</th></tr></thead><tbody>
+        <tr><td>我在哪里</td><td>SLAM / 里程计 / IMU / 回环检测</td><td>用多种观测融合出位姿，并靠"来过这里"消除漂移</td><td>02 行动原理</td></tr>
+        <tr><td>世界长什么样</td><td>占据栅格 / 语义地图 / 虚拟墙</td><td>把空间切成格子，再给格子标上状态与含义</td><td>02 + 05 词典</td></tr>
+        <tr><td>该走哪条路</td><td>牛耕式分解 / BFS / A* / D* Lite</td><td>先分区、再回扫、最后用最短路把各区串起来</td><td>02 算法表 + 03 实验室</td></tr>
+        <tr><td>怎么判断扫完了</td><td>覆盖标记 / 可达区域覆盖率</td><td>记录"哪些格子去过"，以可达格为分母闭合到 100%</td><td>03 记录表 + 06 口径</td></tr>
+        <tr><td>出错了怎么办</td><td>重定位 / 断点续扫 / 防跌落 / 禁区</td><td>先找回位置或退到安全状态，再继续未完成任务</td><td>05 排障表</td></tr>
+        <tr><td>怎么和人相处</td><td>定时清扫 / 噪音控制 / 语音提示</td><td>把人的作息写进行为约束，而不只是优化路径</td><td>01 体检 + 05 作息</td></tr>
+      </tbody></table>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">07 · D</span><h3>概念关系一览</h3><p>从传感器到行动，自下而上的四层</p></div>
+    <div class="flow reveal">
+      <div class="fl"><div class="n">LAYER 01</div><h5>感知层</h5><p>激光、视觉、IMU、里程计、防跌落与沿边传感器，负责把物理世界变成可计算的观测值。</p></div>
+      <div class="fl"><div class="n">LAYER 02</div><h5>状态估计层</h5><p>SLAM、多传感器融合与回环检测，回答"我在哪、世界长什么样"这两个基础问题。</p></div>
+      <div class="fl"><div class="n">LAYER 03</div><h5>决策规划层</h5><p>区域分解、覆盖路径生成、A*/D* 重规划与任务调度，把地图变成一串可执行的目标点。</p></div>
+      <div class="fl"><div class="n">LAYER 04</div><h5>执行与交互层</h5><p>轮速控制、边刷主刷、回充对接、禁区与定时，以及向人呈现的清扫报告与提示。</p></div>
+    </div>
+    <div class="sub-hd reveal"><span class="sh-no">07 · E</span><h3>延伸思考</h3><p>三个没有标准答案的问题</p></div>
+    <div class="cards reveal">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></div><h4>覆盖率越高越好吗？</h4><p>追求最后 2% 的边角覆盖，可能要多花 20% 的时间与电量。工程上更合理的目标往往不是"绝对全覆盖"，而是在给定电量、噪音与时间预算内达到可接受的覆盖水平。这类带约束的权衡，比单一指标最大化更接近真实的产品决策。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h7"/></svg></div><h4>地图应该多久更新一次？</h4><p>过于频繁会让每次清扫都从零开始，浪费建图成本；过于保守则会在家具搬动后持续绕开已经不存在的"墙"。主流做法是增量更新 + 置信度判断：小变动局部修补，大变动才触发全屋重建。这本质上是"记忆"与"遗忘"的平衡。</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l8 4v6c0 5-8 8-8 8s-8-3-8-8V7z"/><path d="M9 12h6"/></svg></div><h4>当机器开始"整理"环境</h4><p>如果机器人可以把袜子捡走再清扫，那么"障碍"就从约束变成了可操作对象，路径规划也随之升级为任务规划。随之而来的还有安全边界：什么可以动、什么绝对不能动、动作失败如何回退。这些问题已经超出扫地机器人本身，指向更一般的家庭机器人议题。</p></div>
+    </div>
+    <div class="name-box reveal" style="margin-top:26px">
+      <h3 style="color:#5A3E28;font-size:20px">🧹 写在最后</h3>
+      <p style="color:var(--mut);font-size:14px;max-width:620px;margin:10px auto 0;line-height:1.9">一台扫地机器人每天做的，其实是一件很朴素的事：在一个不断变化的房间里，尽量不重复地走遍每一个能到达的角落。把这件事讲清楚，需要场景、算法、传感器与一点想象力；把它玩明白，只需要一块地板和几次点击。希望这个小小的实验室，让"机器行动"从参数表变成一件可以亲眼看见、亲手改变的事。</p>
+      <div class="game-ctrl" style="margin-top:18px"><a href="#lab" class="btn-sm primary">回到实验室再跑一次 →</a></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">
+  <div class="foot-map">
+    <div><b>站点地图</b><a href="#scene">应用场景</a><a href="#principle">行动原理</a><a href="#lab">互动实验室</a><a href="#creative">创意玩法</a></div>
+    <div><b>工具与资料</b><a href="#guide">选购维护</a><a href="#data">数据看板</a><a href="#reading">延伸阅读</a><a href="#top">回到顶部</a></div>
+    <div><b>关于本站</b><span>单文件静态站点 · 无外部依赖 · 全部交互在本地浏览器完成</span></div>
+  </div>
+  <div class="foot-in" style="margin-top:26px"><div>© 2026 清扫行动局 · 一个关于机器行动的互动实验室</div><div>Made for curiosity · <a href="#top">回到顶部 ↑</a></div></div>
+</div></footer>
 <script>
 const ROBOT_SVG='<svg viewBox="0 0 40 40"><ellipse cx="20" cy="33" rx="13" ry="4.5" fill="rgba(120,80,50,.16)"/><rect x="19" y="2" width="2" height="6" rx="1" fill="#7A5A42"/><circle cx="20" cy="2.5" r="2.6" fill="#F0A6A4"/><circle cx="20" cy="20" r="14" fill="#EE9558"/><circle cx="20" cy="20" r="11" fill="#FFE0C4"/><circle cx="15.5" cy="18.5" r="2.1" fill="#5A3E28"/><circle cx="24.5" cy="18.5" r="2.1" fill="#5A3E28"/><path d="M15 24 Q20 28.5 25 24" stroke="#5A3E28" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="11.5" cy="22" r="1.7" fill="#F3A9A0" opacity=".7"/><circle cx="28.5" cy="22" r="1.7" fill="#F3A9A0" opacity=".7"/></svg>';
 const DUST_SVG='<svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 9l-5 4 1.5 6.5L12 16l-5.5 3.5L8 13 3 9l6.4-.6z" fill="#F3C46A" stroke="#E5A93E" stroke-width="1"/></svg>';
@@ -315,7 +722,11 @@ const scenes=[
   {tab:'小户型',title:'紧凑公寓 · 高效覆盖',sub:'30–60 m² · 单间为主',desc:'空间小、障碍集中，优先选择机身小巧、弓字形规划机型，短时间内完成全覆盖，沿边清扫补足墙角。',cols:10,rows:8,metrics:[['推荐模式','弓字形'],['单次覆盖','≈ 95%'],['耗时','18–25 min']],chips:['小巧机身','沿边清扫','低矮通行'],objs:[[2,3],[3,3],[6,6],[6,7]],walls:[[0,9]]},
   {tab:'大平层',title:'开放大平层 · 分区调度',sub:'120 m²+ · 多功能区',desc:'面积大、房间多，依赖精准建图与分区清扫。按客厅、卧室、厨房逐区推进，避免跨区重复，兼顾地毯增压。',cols:12,rows:8,metrics:[['推荐模式','分区规划'],['单次覆盖','≈ 98%'],['耗时','50–70 min']],chips:['多房间地图','分区清扫','地毯识别'],objs:[[1,5],[4,8],[5,9],[2,2],[6,3]],walls:[[3,6],[3,7]]},
   {tab:'复式',title:'复式住宅 · 多层记忆',sub:'两层 · 需跨楼层',desc:'楼梯是天然边界。需要多层地图记忆与虚拟墙，逐层清扫；每层独立规划，人工搬运至另一层后自动续接。',cols:10,rows:8,metrics:[['推荐模式','多层地图'],['单次覆盖','≈ 92%'],['耗时','每层 30 min']],chips:['多层建图','虚拟墙','断点续扫'],objs:[[2,4],[3,4],[6,2],[6,3],[4,7]],walls:[[4,4],[4,5],[4,6]]},
-  {tab:'宠物家庭',title:'有宠家庭 · 防缠绕优先',sub:'毛发多 · 地面复杂',desc:'宠物毛发与随处的玩具是主要挑战。需强吸力、防缠绕滚刷与高频次定时清扫，配合禁区设置避开食盆与猫砂。',cols:11,rows:8,metrics:[['推荐模式','定时高频'],['单次覆盖','≈ 90%'],['耗时','25–35 min']],chips:['防缠绕','强吸力','禁区设置'],objs:[[1,6],[2,6],[5,3],[5,4],[3,9],[6,8]],walls:[[2,2]]}
+  {tab:'宠物家庭',title:'有宠家庭 · 防缠绕优先',sub:'毛发多 · 地面复杂',desc:'宠物毛发与随处的玩具是主要挑战。需强吸力、防缠绕滚刷与高频次定时清扫，配合禁区设置避开食盆与猫砂。',cols:11,rows:8,metrics:[['推荐模式','定时高频'],['单次覆盖','≈ 90%'],['耗时','25–35 min']],chips:['防缠绕','强吸力','禁区设置'],objs:[[1,6],[2,6],[5,3],[5,4],[3,9],[6,8]],walls:[[2,2]]},
+  {tab:'有孩家庭',title:'有孩家庭 · 安全与碎片',sub:'玩具散落 · 随时变化',desc:'地面每天都不一样：积木、绘本、小汽车随机出现。需要高频动态避障与低矮障碍识别，并把儿童活动区设为定时清扫区，避免孩子在场时运行。',cols:11,rows:8,metrics:[['推荐模式','动态避障'],['单次覆盖','≈ 88%'],['耗时','20–30 min']],chips:['动态重规划','小物识别','定时避开'],objs:[[1,3],[2,7],[3,3],[4,8],[6,5],[6,6]],walls:[[0,10],[5,0]]},
+  {tab:'老人独居',title:'适老住宅 · 稳妥优先',sub:'少变动 · 低速安静',desc:'家具布局长期稳定，最适合一次建图长期复用。重点在于低噪音、防误撞、防绊倒与简单易懂的语音提示，避免频繁搬动基站造成重定位失败。',cols:10,rows:8,metrics:[['推荐模式','固定地图'],['单次覆盖','≈ 96%'],['耗时','25–35 min']],chips:['低噪运行','虚拟墙','语音提示'],objs:[[2,2],[2,3],[5,6],[6,6],[1,8]],walls:[[4,4]]},
+  {tab:'全屋地毯',title:'全屋地毯 · 通过性考验',sub:'阻力大 · 需增压',desc:'长绒地毯显著增加滚刷阻力与耗电，需地毯识别自动增压，并对纯拖模式设置禁区。建议降低单次面积、采用分区清扫，避免中途电量不足。',cols:12,rows:8,metrics:[['推荐模式','分区增压'],['单次覆盖','≈ 91%'],['耗时','45–60 min']],chips:['地毯识别','自动增压','拖布抬升'],objs:[[1,4],[3,9],[4,2],[6,10]],walls:[[2,6],[2,7],[5,5]]},
+  {tab:'临街多尘',title:'临街户型 · 高频维护',sub:'灰尘多 · 沿边关键',desc:'靠马路或工地，日均落尘明显偏高，窗边与入户区是重灾区。需提高清扫频次、加强沿边补扫，并缩短滤网清洗周期以维持吸力稳定。',cols:11,rows:8,metrics:[['推荐模式','沿边强化'],['单次覆盖','≈ 94%'],['频次','每日 1–2 次']],chips:['沿边补扫','重点区域','滤网维护'],objs:[[2,5],[3,5],[5,7],[6,2]],walls:[[0,0],[0,1],[4,9]]}
 ];
 const tabsBox=document.getElementById('sceneTabs');scenes.forEach((s,i)=>{const b=document.createElement('button');b.className='tab'+(i===0?' on':'');b.textContent=s.tab;b.onclick=()=>renderScene(i);tabsBox.appendChild(b)});
 function renderScene(i){
@@ -392,7 +803,7 @@ function runAlgo(mode,onDone,speed){
     const total=reachableCount(),path=mode==='smart'?smartPath():randomPath(total*8);let i=0,steps=0;const seen=new Set(['0,0']);let rep=0;const sp=speed||(mode==='smart'?20:5);
     timer=setInterval(()=>{
       if(i>=path.length){clearInterval(timer);running=false;document.getElementById('sState').textContent='完成✓';document.getElementById('sState').style.color='#4F9A72';
-        const cov=Math.round(seen.size/total*100);if(onDone)onDone({steps,cov,rep});resolve({steps,cov,rep});return}
+        const cov=Math.round(seen.size/total*100);addRecord(mode,{steps,cov,rep,total});if(onDone)onDone({steps,cov,rep});resolve({steps,cov,rep});return}
       const cellP=path[i],k=cellP[0]+','+cellP[1];cells[cellP[0]][cellP[1]].classList.add('done');placeAt(simRobot,cells[cellP[0]][cellP[1]]);
       if(seen.has(k))rep++;else seen.add(k);steps=i;
       document.getElementById('sCov').textContent=Math.round(seen.size/total*100)+'%';document.getElementById('sBar').style.width=(seen.size/total*100)+'%';
@@ -434,6 +845,206 @@ document.getElementById('gStart').onclick=startGame;
 document.getElementById('gReset').onclick=()=>{initGame();const m=document.getElementById('gMsg');m.textContent='新的一间屋子布置好了，点开始游戏吧！';m.className='game-msg'};
 document.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>move(b.dataset.dir==='up'?-1:b.dataset.dir==='down'?1:0,b.dataset.dir==='left'?-1:b.dataset.dir==='right'?1:0));
 document.addEventListener('keydown',e=>{if(!gPlaying)return;const k=e.key.toLowerCase();let dr=0,dc=0;if(k==='arrowup'||k==='w')dr=-1;else if(k==='arrowdown'||k==='s')dr=1;else if(k==='arrowleft'||k==='a')dc=-1;else if(k==='arrowright'||k==='d')dc=1;else return;e.preventDefault();move(dr,dc)});
+
+/* ===== 新增内容：矩阵 / 清单 / 折叠 / 记录 / 测试 / 词典 / 看板 ===== */
+
+/* 场景决策矩阵 */
+const matrix=[
+  ['小户型 · 30–60 m²','障碍集中、转弯半径小','激光 + 弓字形','小巧机身、沿边补扫','每日 1 次'],
+  ['大平层 · 120 m²+','跨区往返耗时','激光 + 分区规划','多房间地图、断点续扫','每日 1 次'],
+  ['复式 / 多层','楼梯为天然边界','多层地图 SLAM','虚拟墙、人工搬运续扫','每层各 1 次'],
+  ['有宠家庭','毛发缠绕、食盆禁区','激光 + 动态避障','防缠绕滚刷、强吸力','每日 1–2 次'],
+  ['有孩家庭','地面每日变化','视觉 + 动态重规划','小物识别、定时避开','每日 1 次'],
+  ['老人独居','布局稳定、需低噪','固定地图复用','虚拟墙、语音提示','隔日 1 次'],
+  ['全屋地毯','阻力大、耗电快','地毯识别 + 分区','自动增压、拖布抬升','每日 1 次'],
+  ['临街多尘','落尘快、窗边重灾','沿边强化 + 重点区','沿边补扫、滤网维护','每日 1–2 次']
+];
+document.getElementById('matrixBody').innerHTML=matrix.map((m,i)=>'<tr><td><b>'+m[0]+'</b></td><td>'+m[1]+'</td><td><span class="pill '+(i%4===0?'o':i%4===1?'s':i%4===2?'g':'p')+'">'+m[2]+'</span></td><td>'+m[3]+'</td><td>'+m[4]+'</td></tr>').join('');
+
+/* 通用清单渲染 */
+function renderCheck(boxId,items){
+  const box=document.getElementById(boxId);
+  box.innerHTML=items.map((it,i)=>'<div class="chk-i" data-i="'+i+'"><span class="box">✓</span><div><h5>'+it[0]+'</h5><p>'+it[1]+'</p></div></div>').join('');
+  box.querySelectorAll('.chk-i').forEach(el=>el.onclick=()=>el.classList.toggle('done'));
+}
+renderCheck('sceneCheck',[
+  ['收好地面的线缆与拖绳','充电线、耳机线、窗帘拉绳是滚刷缠绕的头号来源，离地收纳优于事后解结。'],
+  ['量一下家具底部净高','机身通常 8–10 cm，床底与沙发底需留出机身高度 + 1 cm 的余量。'],
+  ['给基站留出回充通道','左右各 ≥ 0.5 m、前方 ≥ 1.5 m 无遮挡，否则会出现"扫完没回家"。'],
+  ['标记门槛与台阶','超过 15–20 mm 的门槛需爬坡垫；楼梯口务必确认防跌落传感器生效。'],
+  ['设定禁区与虚拟墙','宠物食盆、儿童玩具角、落地镜与玻璃门前建议提前划为禁区。'],
+  ['选好清扫时段','避开做饭、视频会议与午睡，配合定时清扫让噪音与存在感最低。']
+]);
+renderCheck('labCheck',[
+  ['先跑一次默认地板的规划式','记录步数、重复经过与覆盖率，作为后续所有实验的基准线。'],
+  ['切换"随机碰撞"再跑一次','对比重复经过倍率，理解"覆盖率靠时间堆"具体意味着什么。'],
+  ['亲手围出一个封闭孤岛','观察覆盖率按可达格计算仍能闭合到 100%，理解孤岛为何不计入任务。'],
+  ['用"随机家具"生成三种密度','看障碍增多时两种算法的步数差距如何被进一步拉大。'],
+  ['运行"效率对比"并读记录表','用同一套数据口径比较步数，得出属于你自己的结论。']
+]);
+
+/* 通用折叠面板渲染 */
+function renderAcc(boxId,items){
+  const box=document.getElementById(boxId);
+  box.innerHTML=items.map((it,i)=>'<div class="acc" data-i="'+i+'"><button>'+it[0]+'<span class="ar">›</span></button><div class="body">'+it[1]+'</div></div>').join('');
+  box.querySelectorAll('.acc').forEach(el=>el.querySelector('button').onclick=()=>el.classList.toggle('open'));
+}
+renderAcc('accBox',[
+  ['为什么有了地图还会"迷路"？','地图解决的是"世界长什么样"，位姿解决的是"我在哪里"。轮子打滑、被人搬动、地面材质变化都会让里程计产生累积漂移。SLAM 通过回环检测把当前观测与历史地图匹配，一旦确认"来过这里"，就能一次性修正整条轨迹的偏差。这也是多传感器融合的价值：任何单一信息源都不可靠，融合后的估计才稳健。'],
+  ['占据栅格地图是什么？','把地面切成规则小格（常见 5 cm × 5 cm），每格记录三种状态之一：<code>空闲</code>、<code>占据</code>、<code>未知</code>。传感器每次扫描都会以贝叶斯方式更新格子的占据概率。本站实验室的 18 × 12 网格就是它的简化版——每个格子只有"可通行"与"家具障碍"两态。'],
+  ['覆盖路径规划为什么难？','要求"访问所有可通行格且尽量少重复"，本质上是覆盖路径规划（Coverage Path Planning）问题，与旅行商问题相关，精确求解在大地图上不可行。工程上用牛耕式分解（Boustrophedon Decomposition）把空间切成若干凸子区，再在每区内做弓字形回扫，最后用最短路把各区串起来。'],
+  ['BFS、A* 与本站实验的关系','实验室里每两个目标点之间的绕障连接用的是 <code>BFS</code>：在无权栅格图上按层扩展，首次到达即为最少步数。真实产品更常用 <code>A*</code>（加入启发式距离，扩展更少）或 <code>D* Lite</code>（动态障碍下增量重规划）。三者目标一致：在不穿墙的前提下找到尽量短的可行路径。'],
+  ['为什么透明玻璃和黑色物体是难题','激光雷达靠回波测距，玻璃会让光穿透或发生镜面反射，返回的距离因此偏大；红外避障传感器依赖反射光，黑色物体吸收大部分红外能量，回波微弱到被判定为"前方无障碍"。这就是为什么高端机型要叠加 ToF、结构光、毫米波与视觉识别来补足盲区。']
+]);
+renderAcc('labAcc',[
+  ['覆盖率的分母是什么','分母是从起点 (0,0) 出发可达的自由格数（<code>reachableCount()</code>），而非全部空格数。被家具完全围死的格子机器人物理上无法进入，因此不计入清扫任务；这样覆盖率能正确闭合到 100%，也符合真实产品的"可达区域覆盖"口径。'],
+  ['步数与重复经过怎么算','步数 = 动画推进的格子访问次数（含起点），重复经过 = 同一格被再次访问的次数。规划式按弓字顺序逐行推进，重复主要来自 BFS 绕障时的回退；随机碰撞没有覆盖标记，重复次数通常是规划式的数倍。'],
+  ['为什么起点不能设为障碍','路径规划需要一个确定的出发点。若起点自身是障碍，BFS 从障碍格出发几乎无法扩展，规划式会"打不开"。因此实验室把左上角固定为起点，点击不生效。'],
+  ['效率对比的口径','对比按钮让两种算法在<b>同一张地板</b>上依次跑完，取各自达到 100% 覆盖时的步数，步数越少越省行程。随机模式设有步数上限，若提前达到可达格全覆盖也会停止，避免无意义空转。']
+]);
+
+/* 实验记录表 */
+let recs=[];
+function addRecord(mode,r){
+  recs.unshift({mode:mode==='smart'?'规划式':'随机碰撞',obs:freeCountReachableObs(),total:r.total,steps:r.steps,rep:r.rep,cov:r.cov});
+  if(recs.length>8)recs.pop();
+  const body=document.getElementById('recBody');
+  body.innerHTML=recs.map((x,i)=>{
+    const eff=x.steps>0?(x.total/x.steps*100).toFixed(0)+'%':'—';
+    return '<tr><td>'+(recs.length-i)+'</td><td><b>'+x.mode+'</b></td><td>'+x.obs+'</td><td>'+x.total+'</td><td>'+x.steps+'</td><td>'+x.rep+'</td><td>'+x.cov+'%</td><td>'+eff+'</td></tr>';
+  }).join('');
+}
+function freeCountReachableObs(){let n=0;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(grid[r][c])n++;return n}
+
+/* 性格测试 */
+const quiz=[
+  {q:'回到一个杂乱的房间，你的第一反应是？',o:[['先画张图，规划好每一块区域','planner'],['立刻动手，边走边调整','roamer'],['守着最脏的角落反复打扫','perfectionist'],['等大家安静下来再开始','guardian']]},
+  {q:'遇到一个从没见过的障碍物，你会？',o:[['停下来更新地图，记下它','planner'],['换个方向继续，随机试试','roamer'],['把它周围彻底清干净','perfectionist'],['先确认它会不会伤到自己','guardian']]},
+  {q:'电量只剩一半时，你更倾向于？',o:[['估算剩余行程，按计划续扫','planner'],['先跑起来再说','roamer'],['把没扫到的边角补齐','perfectionist'],['提前回桩，稳妥第一','guardian']]},
+  {q:'别人突然把你抱到另一个房间，你会？',o:[['做全局匹配，找回坐标','planner'],['就地开始新的探索','roamer'],['检查有没有漏扫的格子','perfectionist'],['先确认基站信号在哪','guardian']]}
+];
+const personas={
+  planner:{e:'🗺️',t:'地图派 · 规划型',d:'你像一台激光导航机型：先建图、再分区、最后按弓字形推进。讨厌重复劳动，相信"想清楚再动"比"动了再说"更省力气。'},
+  roamer:{e:'🌀',t:'漫游派 · 探索型',d:'你像早期随机碰撞机型：不依赖计划，靠直觉和试错覆盖世界。灵活、抗干扰，只是偶尔会在同一个地方打转。'},
+  perfectionist:{e:'✨',t:'细节派 · 沿边型',d:'你像沿边补扫逻辑：主线任务完成后，还要把墙角和家具脚下逐一照顾到。别人眼里的"差不多"，在你这里永远差一点。'},
+  guardian:{e:'🛡️',t:'稳健派 · 回充型',d:'你像多传感器融合系统：不追求最快，但一定要确认安全、留好退路。被搬动也不慌，先找回基站的方向再行动。'}
+};
+let qi=0,scores={planner:0,roamer:0,perfectionist:0,guardian:0};
+function renderQ(){
+  const q=quiz[qi];
+  document.getElementById('qProg').textContent=(qi+1)+'/'+quiz.length;
+  document.getElementById('qBar').style.width=(qi/quiz.length*100)+'%';
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('qOpts').innerHTML=q.o.map((o,i)=>'<button class="quiz-opt" data-i="'+i+'">'+o[0]+'</button>').join('');
+  document.querySelectorAll('#qOpts .quiz-opt').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#qOpts .quiz-opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+    scores[q.o[+b.dataset.i][1]]++;
+    setTimeout(()=>{qi++;if(qi<quiz.length)renderQ();else showPersona()},220);
+  });
+}
+function showPersona(){
+  const win=Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0],p=personas[win];
+  document.getElementById('qBar').style.width='100%';
+  document.getElementById('qProg').textContent='完成';
+  document.getElementById('quizBox').innerHTML='<div class="quiz-res"><div class="emoji">'+p.e+'</div><h4>'+p.t+'</h4><p>'+p.d+'</p><div class="game-ctrl" style="margin-top:18px"><button class="btn-sm primary" id="qAgain">↻ 再测一次</button></div></div>';
+  document.getElementById('qAgain').onclick=()=>{
+    const box=document.getElementById('quizBox');
+    box.innerHTML='<div class="game-hd"><div><h3 style="color:#5A3E28;font-size:20px">🤖 你的机器人是什么性格</h3><p style="color:var(--mut);font-size:13px">四道小题，测出你内心那台扫地机器人的行动风格。</p></div><span class="gs" style="color:var(--mut);font-size:13px">进度 <b id="qProg" style="color:var(--or2);font-family:\'SF Mono\',Consolas,monospace">1/4</b></span></div><div class="quiz-bar"><i id="qBar"></i></div><div class="quiz-q" id="qText"></div><div class="quiz-opts" id="qOpts"></div>';
+    qi=0;scores={planner:0,roamer:0,perfectionist:0,guardian:0};renderQ();
+  };
+}
+renderQ();
+
+/* 名字生成器 */
+const nameA=['小圆','阿尘','嘟嘟','米粒','滚滚','团子','布丁','芝麻','栗子','毛球','咚咚','豆包'];
+const nameB=['探长','博士','队长','管家','小工','领航员','巡逻兵','清洁官','航海家','观察员'];
+const nameTraits=['偏爱沿边，每天把墙角走两遍','坚信一切障碍都该先画进地图','遇到地毯会兴奋地自动增压','最讨厌被抱起来，会花一分钟找回坐标','夜里悄悄更新自己的世界地图','对落地镜保持长期且不成功的怀疑','把基站那束红外光叫作"家"','收集灰尘像收集无人认领的礼物'];
+function genName(){
+  const a=nameA[Math.floor(Math.random()*nameA.length)],b=nameB[Math.floor(Math.random()*nameB.length)],t=nameTraits[Math.floor(Math.random()*nameTraits.length)];
+  document.getElementById('nameOut').textContent=a+'·'+b;
+  document.getElementById('nameSub').textContent='编号 '+String(Math.floor(Math.random()*900)+100)+' · '+t;
+}
+document.getElementById('nameBtn').onclick=genName;genName();
+
+/* 术语词典 */
+const glossary=[
+  ['SLAM','Simultaneous Localization and Mapping','同步定位与建图：边走边构建环境地图，同时估计自身在地图中的位置，是规划式清扫的技术前提。'],
+  ['占据栅格地图','Occupancy Grid Map','把空间离散为网格，每格以概率形式记录空闲、占据或未知，是最常见的室内地图表示。'],
+  ['回环检测','Loop Closure','识别"曾经到过此处"，用该约束消除累计定位漂移，显著提升长时间建图的一致性。'],
+  ['重定位','Relocalization','机器人被搬动或定位丢失后，通过全局匹配重新确定自身位姿的过程。'],
+  ['里程计','Odometry','由轮编码器积分推算位移与转角，短时精确但存在累积漂移。'],
+  ['IMU','Inertial Measurement Unit','惯性测量单元，含加速度计与陀螺仪，用于估计姿态变化与补偿打滑。'],
+  ['LDS / LiDAR','Laser Distance Sensor','旋转式激光测距雷达，通过飞行时间获取 360° 距离剖面，不依赖环境光照。'],
+  ['ToF','Time of Flight','飞行时间测距，通过光脉冲往返时间计算距离，常用于近距避障与三维感知。'],
+  ['牛耕式分解','Boustrophedon Decomposition','将含障碍区域切分为若干凸子区，使每区可用往复弓字路径完整覆盖。'],
+  ['覆盖路径规划','Coverage Path Planning','规划一条访问全部可通行区域且重复最少的路径，是清扫任务的核心优化问题。'],
+  ['A* 算法','A-Star','结合实际代价与启发式估计的最短路搜索，比 Dijkstra 扩展更少、效率更高。'],
+  ['D* Lite','Dynamic A* Lite','增量式重规划算法，环境变化时仅更新受影响节点，适合动态避障。'],
+  ['虚拟墙','Virtual Wall','以软件方式划定的不可通行边界，无需物理配件即可限制清扫范围。'],
+  ['断点续扫','Resume After Recharge','电量不足时回充，充满后从中断位置继续未完成的清扫任务。'],
+  ['沿边清扫','Edge Cleaning','沿墙面与家具边缘行进，用边刷弥补主刷无法贴边的物理间隙。'],
+  ['防跌落传感器','Cliff Sensor','底部红外对管检测地面反射消失，及时急停以避免楼梯或落差坠落。'],
+  ['卡尔曼滤波','Kalman Filter','把带有噪声的运动预测与传感器观测按不确定性加权融合，得到更稳健的位姿估计。'],
+  ['因子图优化','Factor Graph Optimization','把位姿与观测建模为图上的变量与约束，通过全局最小二乘优化一次性平滑整条轨迹。'],
+  ['代价地图','Costmap','在占据栅格之上叠加"通行代价"，让地毯、门槛、斜坡等区域在路径搜索中具有不同权重。'],
+  ['动态障碍','Dynamic Obstacle','位置随时间变化的障碍（宠物、行人、临时杂物），需要实时重规划而非静态地图。'],
+  ['分区清扫','Room / Zone Cleaning','把地图划分为房间或自定义区域，逐区推进并支持单区指定顺序与吸力档位。'],
+  ['重点区域','Spot Cleaning','针对局部高脏污区域做小范围重复覆盖，通常由用户框选或视觉识别触发。'],
+  ['自清洁基站','Auto-Empty Dock','完成清扫后自动集尘、清洗并烘干拖布，显著降低人工维护频率。'],
+  ['语义地图','Semantic Map','在几何地图之上标注"客厅/厨房/地毯/宠物区"等语义标签，支持按语义下达任务。'],
+  ['具身智能','Embodied AI','强调智能体通过身体与环境交互来感知和行动，从"绕开世界"走向"改变世界"。'],
+  ['启发式函数','Heuristic','A* 中用于估计剩余距离的函数，引导搜索朝目标方向扩展，直接影响效率与最优性。'],
+  ['置信度','Confidence','对位姿估计或地图匹配结果可靠程度的量化，低于阈值时触发重定位或补扫。'],
+  ['增量更新','Incremental Update','只修改地图中发生变化的部分，避免家具小变动就全屋重建。'],
+  ['局部规划器','Local Planner','负责短距离实时避障与速度指令生成，与负责全局顺序的全局规划器配合工作。'],
+  ['任务规划','Task Planning','把"整理房间再清扫"这类多步骤目标分解为可执行动作序列，属于更高层决策。']
+];
+function renderGloss(kw){
+  const k=(kw||'').trim().toLowerCase();
+  const list=glossary.filter(g=>!k||(g[0]+g[1]+g[2]).toLowerCase().includes(k));
+  const box=document.getElementById('glossBox');
+  box.innerHTML=list.length?list.map(g=>'<div class="gl"><div class="t">'+g[0]+'</div><div class="en">'+g[1]+'</div><p>'+g[2]+'</p></div>').join(''):'<div class="gl"><div class="t">没有匹配的术语</div><p>换个关键词试试，例如 SLAM、回环、A*、虚拟墙。</p></div>';
+}
+document.getElementById('glossSearch').oninput=e=>renderGloss(e.target.value);
+renderGloss('');
+
+/* 常见问题 */
+renderCheck('buyCheck',[
+  ['我家最大连续面积有多大？','决定续航是否够用、是否需要断点续扫，比"总建筑面积"更有参考价值。'],
+  ['有几层、有没有超过 2 cm 的门槛？','涉及多层地图管理与越障能力，是选购时最容易被忽略的硬约束。'],
+  ['主要地面是瓷砖、木地板还是地毯？','影响滚刷类型、拖布升降与增压需求，也影响里程计漂移程度。'],
+  ['有宠物或长发成员吗？','若有，防缠绕结构优先级应高于峰值吸力参数。'],
+  ['基站放得下吗？','需左右各 ≥ 0.5 m、前方 ≥ 1.5 m，且靠近电源与便于换水的位置。'],
+  ['希望多久手动介入一次？','决定是否需要自动集尘、洗拖布与烘干，也决定长期使用的真实体验。']
+]);
+renderCheck('readingCheck',[
+  ['先看 01 应用场景，切换八个场景','理解"没有万能路线"这句话从何而来，顺手做完场景体检清单。'],
+  ['读 02 行动原理的演进时间线','把随机碰撞 → 弓字形 → 规划式 → 视觉导航这条主线连起来。'],
+  ['进 03 实验室跑两种算法','亲手对比步数与重复经过，比任何参数表都直观。'],
+  ['翻 04 创意玩法放松一下','看看路径美学、机器人日记，玩一局灰尘大作战。'],
+  ['用 05 词典与 06 数据看板查漏补缺','遇到不懂的术语即时检索，用口径对照表复核结论。'],
+  ['最后回到 07 延伸阅读','用六篇短文把整站内容串成一条完整的技术脉络。']
+]);
+renderAcc('faqAcc',[
+  ['规划式和随机碰撞，差距到底有多大？','在同一张地板上达到相近覆盖率时，规划式的步数通常只有随机碰撞的几分之一，重复经过次数差距更明显。原因不在硬件，而在于是否有地图与覆盖标记：前者按未清扫区域驱动行动，后者只能靠时间堆概率。你可以在实验室里用"效率对比"按钮亲自复现这个结论。'],
+  ['有了激光雷达，为什么还需要摄像头？','激光给出精确的几何距离，但缺少语义——它知道"这里有个东西"，不知道"这是拖鞋还是门槛"。摄像头与视觉识别补足物体类别，让机器能对不同障碍采取不同策略：绕开线缆、忽略地面阴影、识别脏污区域重点清扫。'],
+  ['为什么机器人有时会突然"重新扫一遍"？','常见原因是定位置信度下降：被搬动、轮子打滑、家具大幅变动，或回环检测触发了全局位姿修正。为避免漏扫，系统会选择重新确认部分区域的覆盖状态，看起来就像"又扫了一遍"。'],
+  ['虚拟墙和禁区是一回事吗？','作用类似、实现不同。虚拟墙早期常指红外或磁条配件形成的物理边界，如今多为 App 里画出的软件禁区线；禁区则是一个封闭区域，机器人整体不进入。两者都写在地图上，随地图一起保存与复用。'],
+  ['地图上明明是空的，它为什么绕着走？','可能是动态障碍（临时放下的鞋子、宠物）、地面反光造成的虚拟障碍、或传感器把深色地毯误判为落差。若反复在同一位置出现，擦净传感器并在 App 中检查该处是否被标记了禁区。'],
+  ['断点续扫会不会重复已扫过的区域？','规划式机型会保存覆盖标记与中断位置，回充后从断点继续，通常不会大面积重复。若期间地图被更新或机器人被搬动，则可能做一次局部重定位与补扫，属于正常的鲁棒性行为。'],
+  ['吸力帕数越大越干净吗？','帕数只是风机性能的一个维度，实际清洁效果还取决于吸口密封、滚刷结构、边刷设计与气路通畅程度。滤网堵塞时，标称再高的吸力也会大幅衰减。对有宠家庭，防缠绕结构往往比峰值吸力更影响体验。'],
+  ['拖地机型需要处理地毯吗？','需要。常见方案是地毯识别后自动抬升拖布或增压，并在纯拖模式下把地毯设为禁区，避免打湿地毯。若机型没有抬升机构，则需要人工铺设物理隔离或依赖虚拟墙。'],
+  ['为什么实验室用 BFS 而不是 A*？','因为实验室的栅格是等权的（走一格代价相同），BFS 在无权图上首次到达即为最短步数，实现简单且结果可复现。加入地毯、斜坡等差异化代价后，就需要带权搜索与代价地图，那时 A* 才体现出优势。'],
+  ['"效率"这一列是怎么算的？','记录表里的效率 = 可达格数 / 步数，数值越高说明每一步行进覆盖的新区域越多，越接近理想的"不重复"路径。它是路径质量的相对指标，与动画播放速度无关。']
+]);
+
+/* 数据看板柱状图 */
+const chartData=[['小户型',18,29],['大平层',52,88],['复式/层',30,52],['有宠',28,49],['有孩',25,44],['老人',26,40],['全屋地毯',50,86],['临街',24,41]];
+const cmax=Math.max(...chartData.flatMap(d=>[d[1],d[2]]));
+document.getElementById('chartBars').innerHTML=chartData.map(d=>
+  '<div class="cb"><div class="col" style="height:'+Math.round(d[1]/cmax*100)+'%"></div><div class="lb">'+d[0]+'</div></div>'+
+  '<div class="cb"><div class="col" style="height:'+Math.round(d[2]/cmax*100)+'%"></div><div class="lb"></div></div>'
+).join('');
 
 initGrid();initGame();
 window.addEventListener('resize',()=>{if(hi>0&&hi<=hpath.length)placeAt(heroRobot,hcells[hpath[hi-1][0]*HC+hpath[hi-1][1]]);dusts.forEach(d=>placeDust(d.el,d.r,d.c));placeAt(gRobot,gCells[gPos[0]][gPos[1]])});
