@@ -1024,9 +1024,27 @@
 
   /* ---------- 浏览器能力提示 ---------- */
   var compat=$('compat'), problems=[];
-  if(!SR) problems.push('当前浏览器不支持语音识别，请使用 Chrome 或 Edge 体验「语音转文字」与「跟读练习」。');
+  if(!SR) problems.push('当前浏览器不支持语音识别，请使用 Edge 或 Chrome 体验「语音转文字」与「跟读练习」。');
   if(!synth) problems.push('当前浏览器不支持语音合成，「文字转语音」将不可用。');
   if(problems.length){ compat.style.display='block'; compat.innerHTML=problems.join('<br>'); }
+
+  /* Chrome 使用 Google 云端识别，国内网络通常无法访问，主动提示改用 Edge */
+  (function(){
+    var ua=navigator.userAgent||'';
+    var isChrome=/Chrome\//i.test(ua) && !/Edg\//i.test(ua) && !/OPR\//i.test(ua);
+    var isEdge=/Edg\//i.test(ua);
+    if(isChrome && SR){
+      var tip=document.createElement('div');
+      tip.className='warn';
+      tip.style.display='block';
+      tip.style.borderColor='rgba(60,107,87,.35)';
+      tip.style.background='rgba(60,107,87,.08)';
+      tip.style.color='#315846';
+      tip.innerHTML='<b>识别提示：</b>检测到你正在使用 Chrome。Chrome 的语音识别需要连接 Google 服务，国内网络通常无法访问，可能长时间无文字返回。请改用 <b>Microsoft Edge</b> 打开本页，识别更稳定。';
+      var grid=document.getElementById('studio');
+      if(grid) grid.parentNode.insertBefore(tip, grid);
+    }
+  })();
 
   /* ---------- 历史记录（localStorage） ---------- */
   var HISTORY_KEY='echo_voice_history';
@@ -1088,7 +1106,7 @@
   /* ---------- 工作台：语音识别 ---------- */
   var mic=$('mic'), recLang=$('recLang'), recHint=$('recHint'), transcript=$('transcript');
   var toSpeak=$('toSpeak'), copyRec=$('copyRec'), saveRec=$('saveRec'), clearRec=$('clearRec');
-  var recognition=null, recognizing=false, finalText='', interimText='';
+  var recognition=null, recognizing=false, networkFailed=false, finalText='', interimText='';
 
   function renderTranscript(){
     var full=(finalText+interimText).trim();
@@ -1125,11 +1143,20 @@
         'no-speech':'没有听到声音，请再试一次。',
         'audio-capture':'无法访问麦克风，请检查权限。',
         'not-allowed':'麦克风权限被拒绝，请在浏览器设置中允许。',
-        'network':'识别服务网络异常，请稍后重试。'
+        'network':'',
+        'service-not-allowed':'当前浏览器禁用了语音识别服务。'
       }[e.error] || ('识别出错：'+e.error);
+      if(e.error==='network' || e.error==='service-not-allowed'){
+        networkFailed=true;
+        recognizing=false;
+        mic.classList.remove('on');
+        msg='识别服务连接失败。Chrome 的语音识别需连接 Google 服务，国内网络通常无法访问。请改用 Edge 浏览器重试。';
+      }
+      recHint.style.maxWidth='100%';
       recHint.textContent=msg;
     };
     recognition.onend=function(){
+      if(networkFailed){ mic.classList.remove('on'); return; }
       if(recognizing){
         try{ recognition.start(); }
         catch(err){ recognizing=false; mic.classList.remove('on'); recHint.textContent='已停止'; }
@@ -1148,6 +1175,7 @@
       return;
     }
     if(!recognition || recognition.lang!==recLang.value){ initRecognition(); }
+    networkFailed=false;
     finalText=''; interimText=''; renderTranscript();
     try{ recognition.start(); }
     catch(e){ recHint.textContent='启动失败：'+e.message; }
