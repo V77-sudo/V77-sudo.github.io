@@ -242,7 +242,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--dim);font-siz
     <div class="sim-lay reveal">
       <div class="sim-board">
         <div id="simGrid"><div class="sim-robot" id="simRobot"></div></div>
-        <div class="sim-note" style="margin-top:10px">提示：点击格子放置 / 清除家具障碍（木色方块）。算法会自动绕开它们。</div>
+        <div class="sim-note" style="margin-top:10px">提示：点击格子放置 / 清除家具障碍（木色方块），左上角起点不可设为障碍。算法会自动绕开障碍；被完全围死的格子机器人无法进入，不计入覆盖率。</div>
       </div>
       <div class="sim-side">
         <div><div class="stat-row"><span class="k">清扫覆盖率</span><span class="v" id="sCov">0%</span></div><div class="bar-wrap"><div class="bar" id="sBar"></div></div></div>
@@ -334,7 +334,11 @@ const COLS=18,ROWS=12,simGrid=document.getElementById('simGrid'),simRobot=docume
 let grid=[],cells=[],algo='smart',running=false,timer=null;
 function initGrid(){
   grid=Array.from({length:ROWS},()=>Array(COLS).fill(0));simGrid.querySelectorAll('.cell').forEach(x=>x.remove());cells=[];
-  for(let r=0;r<ROWS;r++){cells[r]=[];for(let c=0;c<COLS;c++){const d=document.createElement('div');d.className='cell';d.onclick=()=>{if(running)return;grid[r][c]=grid[r][c]?0:1;d.classList.toggle('ob')};simGrid.insertBefore(d,simRobot);cells[r][c]=d}}
+  for(let r=0;r<ROWS;r++){cells[r]=[];for(let c=0;c<COLS;c++){const d=document.createElement('div');d.className='cell';d.onclick=()=>{
+    if(running)return;
+    if(r===0&&c===0)return; // 起点始终保留，避免规划式无法起步
+    grid[r][c]=grid[r][c]?0:1;d.classList.toggle('ob');
+  };simGrid.insertBefore(d,simRobot);cells[r][c]=d}}
   setRandomObstacles(.10);grid[0][0]=0;cells[0][0].classList.remove('ob');placeAt(simRobot,cells[0][0]);resetStats();
 }
 function setRandomObstacles(p){
@@ -348,6 +352,11 @@ function ensureReachable(){
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!grid[r][c]&&!seen.has(r+','+c)){grid[r][c]=1;cells[r][c].classList.add('ob')}
 }
 function freeCount(){let n=0;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!grid[r][c])n++;return n}
+function reachableCount(){
+  const seen=new Set(['0,0']),q=[[0,0]],dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+  while(q.length){const cur=q.shift();for(const d of dirs){const nr=cur[0]+d[0],nc=cur[1]+d[1],k=nr+','+nc;if(nr>=0&&nr<ROWS&&nc>=0&&nc<COLS&&!grid[nr][nc]&&!seen.has(k)){seen.add(k);q.push([nr,nc])}}}
+  return seen.size;
+}
 function bfs(s,t){
   const q=[s],prev=new Map(),key=(r,c)=>r+','+c;prev.set(key(s[0],s[1]),null);const dirs=[[1,0],[-1,0],[0,1],[0,-1]];
   while(q.length){const cur=q.shift();if(cur[0]===t[0]&&cur[1]===t[1])break;
@@ -369,7 +378,7 @@ function randomPath(max){
   const path=[[0,0]];let cur=[0,0];const dirs=[[1,0],[-1,0],[0,1],[0,-1]];
   for(let i=0;i<max;i++){const d=dirs.slice().sort(()=>Math.random()-.5);let moved=false;
     for(const dir of d){const nr=cur[0]+dir[0],nc=cur[1]+dir[1];if(nr>=0&&nr<ROWS&&nc>=0&&nc<COLS&&!grid[nr][nc]){cur=[nr,nc];path.push(cur);moved=true;break}}
-    if(!moved)break;const uniq=new Set(path.map(p=>p.join(',')));if(uniq.size>=freeCount())break}
+    if(!moved)break;const uniq=new Set(path.map(p=>p.join(',')));if(uniq.size>=reachableCount())break}
   return path;
 }
 function resetStats(){
@@ -380,7 +389,7 @@ function resetStats(){
 function runAlgo(mode,onDone,speed){
   return new Promise(resolve=>{
     resetStats();document.getElementById('sState').textContent='清扫中…';document.getElementById('sState').style.color='var(--or2)';
-    const total=freeCount(),path=mode==='smart'?smartPath():randomPath(total*6);let i=0,steps=0;const seen=new Set(['0,0']);let rep=0;const sp=speed||(mode==='smart'?20:5);
+    const total=reachableCount(),path=mode==='smart'?smartPath():randomPath(total*8);let i=0,steps=0;const seen=new Set(['0,0']);let rep=0;const sp=speed||(mode==='smart'?20:5);
     timer=setInterval(()=>{
       if(i>=path.length){clearInterval(timer);running=false;document.getElementById('sState').textContent='完成✓';document.getElementById('sState').style.color='#4F9A72';
         const cov=Math.round(seen.size/total*100);if(onDone)onDone({steps,cov,rep});resolve({steps,cov,rep});return}
